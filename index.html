@@ -489,7 +489,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .ct-cat:hover .ct-tail{animation:ctWag .32s ease-in-out infinite alternate}
 @keyframes ctWag{0%{rotate:-10deg}100%{rotate:14deg}}
 [lang="ar"] .ct-send svg{scale:-1 1}
-.ct-ft{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:1.25rem;font-size:13px;line-height:1.7;color:var(--ink-3)}
+.ct-ft{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink-3)}
 .ct-ft a{padding:var(--s2) 0;transition:color .2s}@media (hover:hover){.ct-ft a:hover{color:var(--ink)}}
 /* v5.7: entrance, parallax, stamp, validation, sound toggle, pokeable props */
 .pr{transform:translate3d(calc(var(--mx,0)*var(--z,0px)),calc(var(--my,0)*var(--z,0px)),0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -920,13 +920,6 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
  </div>
  <div class="ct-narrow">
  <dl class="ct-list"><div><dt data-i18n="cdName"></dt><dd data-i18n="cdNameV"></dd></div><div><dt data-i18n="cdMail"></dt><dd><a href="mailto:abdoelafifey@gmail.com">abdoelafifey@gmail.com</a></dd></div><div><dt data-i18n="cdWork"></dt><dd><a href="#work" data-i18n="cdWorkV"></a></dd></div><div><dt data-i18n="cdPlace"></dt><dd data-i18n="cdPlaceV"></dd></div></dl>
- <svg class="ct-art" viewBox="0 0 700 360" role="img" data-i18n-aria="ctArt" aria-label="">
-  <defs><filter id="ctCr" filterUnits="userSpaceOnUse" x="0" y="0" width="700" height="360"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs>
-  <path class="kb" d="M44 332H230"/><path class="k" d="M40 320H662"/>
-  <g class="ct-cat" data-cursor="Meow"><path class="k" d="M138 318C126 282 136 246 172 240C206 240 220 276 212 318"/><ellipse class="k" cx="174" cy="214" rx="29" ry="26"/><path class="k" d="M152 196L150 172L170 190M192 190L204 172L204 200"/><path class="k dot" d="M164 212v.1M186 212v.1"/><path class="k" d="M171 224l3 3 3-3M158 228l-14-3M158 232l-13 5M190 228l14-3M190 232l13 5"/><path class="kr" d="M152 240Q176 254 200 240"/><path class="k" d="M156 318v-16M190 318v-16"/><g class="ct-tail"><path class="k" d="M212 312C246 310 258 282 242 262"/></g></g>
-  <g class="ct-me"><path class="k" d="M252 314C268 282 358 288 398 302C440 288 530 282 546 314C526 332 440 324 398 318C358 324 272 332 252 314Z"/><path class="k" d="M334 292C324 240 338 206 398 202C460 206 474 240 464 292"/><path class="k" d="M362 150C358 112 392 98 424 112C442 120 444 142 440 152C436 176 420 190 400 190C380 190 366 176 362 150Z"/><path class="k" d="M366 138C380 116 418 112 436 136"/><path class="k" d="M392 104C386 94 396 88 406 94"/><path class="kb" d="M356 152C350 96 450 96 444 152"/><path class="kb" d="M352 146h10v26h-10zM438 146h10v26h-10z"/><path class="k dot" d="M384 156v.1M416 156v.1"/><path class="k" d="M388 172Q400 182 412 172"/><path class="k" d="M344 238C328 270 348 292 380 294M456 238C472 270 452 292 420 294"/><path class="k" d="M366 286H434L442 314H358Z"/><path class="k dot" d="M400 300v.1"/></g>
-  <g><path class="k" d="M588 272h36q-3 16-8 22 7 10 6 24h-32q-1-14 6-24-5-6-8-22Z"/><path class="kr" d="M592 288h28"/><path class="k" d="M572 320h68"/><path class="kb steam" d="M598 258q-8-12 0-24t0-22"/><path class="kb steam s2" d="M614 258q8-12 0-24t0-22"/></g>
- </svg>
  <div class="ct-ft"><p style="margin:0"><span data-i18n="ftMade"></span><br><span id="ftY"></span></p><a href="#top" data-i18n="ftTop"></a></div>
 </div></div></section>
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" tabindex="-1">
