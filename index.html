@@ -15,7 +15,7 @@
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;
  --r-sm:8px;--r-md:16px;--r-lg:28px;--r-pill:999px;
  --t-greet:clamp(34px,1.6vw + 28px,48px);--t-display:clamp(22px,.8vw + 19px,28px);--t-body:clamp(16px,.2vw + 15px,17px);--t-label:13px;--t-nav:14px;
- --sec:clamp(72px,5vw + 40px,128px);--gutter:48px;--av:112px;--av-r:32px;--lamp-s:.8;--card-w:144px;--card-h:214px;--ease:cubic-bezier(.2,.8,.2,1)}
+ --sec:clamp(72px,5vw + 40px,128px);--gutter:48px;--ins:max(var(--gutter),calc((100% - 1280px) / 2));--av:112px;--av-r:32px;--lamp-s:.8;--card-w:144px;--card-h:214px;--ease:cubic-bezier(.2,.8,.2,1)}
 [data-theme="dark"]{--bg:#111010;--surface:#1B1A18;--ink:#F1EEE8;--ink-2:#B3AEA5;--ink-3:#8F8A81;--line:rgba(241,238,232,.13);
  --accent:#E8793F;--accent-text:#E8793F;--accent-soft:rgba(232,121,63,.15);--mark:rgba(232,121,63,.32);--ok:#4CB877;--glow:1}
 [dir="rtl"]{--dx:-1}
@@ -32,7 +32,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 
 /* ---------- navbar ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:20;height:72px;display:flex;align-items:center;gap:var(--s8);
- padding-inline:var(--gutter) calc(var(--gutter) + 120px * var(--lamp-s) + var(--s4));font-size:var(--t-nav);transition:height .4s var(--ease)}
+ padding-inline:var(--ins) calc(var(--ins) + 120px * var(--lamp-s) + var(--s4));font-size:var(--t-nav);transition:height .4s var(--ease)}
 header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;border-bottom:1px solid var(--line);
  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);background:color-mix(in srgb,var(--bg) 72%,transparent)}
 header.scrolled{height:56px}header.scrolled::before{opacity:1}
@@ -75,7 +75,7 @@ nav a:hover,.res:hover{background:var(--line)}
 @media (max-width:639px){header{height:64px}header.scrolled{height:56px}header.scrolled .sig{--u:21px}.sig{--u:24px}.menu span{display:none}.menu{width:36px;padding:0;justify-content:center}.sheet{top:60px}}
 
 /* ---------- lamp ---------- */
-.lampwrap{view-transition-name:lampwrap;position:fixed;top:0;inset-inline-end:var(--gutter);width:calc(120px * var(--lamp-s));z-index:30;pointer-events:none}
+.lampwrap{view-transition-name:lampwrap;position:fixed;top:0;inset-inline-end:var(--ins);width:calc(120px * var(--lamp-s));z-index:30;pointer-events:none}
 .lampscale{width:120px;transform:scale(var(--lamp-s));transform-origin:0 0;transition:translate .4s var(--ease)}
 html:has(header.scrolled) .lampscale,html:has(header.scrolled) .cone{translate:0 calc(50px - 112px * var(--lamp-s))}
 [dir="rtl"] .lampscale{transform-origin:100% 0}
@@ -96,12 +96,12 @@ html:has(header.scrolled) .lampscale,html:has(header.scrolled) .cone{translate:0
 @media (hover:hover){.lampwrap:has(.chain:hover) .tip{opacity:1;transform:none}}
 .lampwrap:has(.chain:focus-visible) .tip,.tip.nudge{opacity:1;transform:none}
 html:has(header.scrolled) .tip{translate:0 calc(50px - 112px * var(--lamp-s))}
-.cone{position:fixed;top:calc(116px * var(--lamp-s));inset-inline-end:var(--gutter);width:calc(120px * var(--lamp-s));height:0;z-index:1;pointer-events:none;opacity:var(--glow);transition:opacity .6s var(--ease),translate .4s var(--ease)}
+.cone{position:fixed;top:calc(116px * var(--lamp-s));inset-inline-end:var(--ins);width:calc(120px * var(--lamp-s));height:0;z-index:1;pointer-events:none;opacity:var(--glow);transition:opacity .6s var(--ease),translate .4s var(--ease)}
 .cone::before{content:"";position:absolute;left:50%;top:0;width:1000px;height:860px;transform:translateX(-50%);
  background:radial-gradient(ellipse 50% 90% at 50% 0,rgba(255,190,110,.24),rgba(255,170,90,.07) 45%,transparent 72%);clip-path:polygon(46.5% 0,53.5% 0,100% 100%,0 100%)}
 
 /* ---------- hero ---------- */
-main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margin:0 auto;padding:72px var(--gutter) var(--s12)}
+main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margin:0 auto;padding:72px var(--gutter) 0}
 .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:var(--s4);perspective:800px}
 .avatar{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:var(--av-r);overflow:hidden;background:#FDF5EC;border:1px solid var(--line);box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .5s var(--ease);cursor:pointer;backface-visibility:hidden}
 .avatar:active{transform:rotate(0) scale(.97)}
@@ -139,12 +139,11 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .tag em{color:var(--accent)}
 .tag .w{display:inline-block}
 [lang="ar"] .tag{font-family:var(--sans);font-weight:500;line-height:1.7;letter-spacing:0}
-[lang="ar"] .tag em{font-style:normal;color:var(--accent-text)}
+[lang="ar"] .tag em{font-style:normal;color:var(--accent-text);white-space:nowrap}
 .copy p{font-size:var(--t-body);line-height:1.65;color:var(--ink-2);margin-bottom:var(--s4);text-wrap:pretty}
 .copy p:last-child{margin-bottom:0}
 [lang="ar"] .copy p{line-height:1.85}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:1px 9px 1px 7px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--ink);font-weight:500;white-space:nowrap}
-[lang="ar"] .chip{padding-block:0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:0 9px 0 7px;line-height:1.5;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--ink);font-weight:500;white-space:nowrap}
 .chip{transition:transform .35s var(--ease),background .25s;cursor:default}
 .chip:hover{transform:translateY(-2px) rotate(-1.5deg);background:var(--mark)}
 .chip svg{width:14px;height:14px;color:var(--accent)}
@@ -152,7 +151,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 @keyframes wig{0%{transform:none}30%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(9deg) scale(1.1)}100%{transform:none}}
 .copy a,.copy button.poke{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}
 .copy a:hover,.copy button.poke:hover{text-decoration-color:var(--ink)}
-.copy button.poke{font-family:var(--serif);font-style:italic;font-size:1.15em;color:var(--accent-text);text-decoration-color:var(--accent-soft)}
+.copy button.poke{font-family:var(--serif);font-style:italic;font-size:1.15em;line-height:1;color:var(--accent-text);text-decoration-color:var(--accent-soft)}
 [lang="ar"] .copy button.poke{font-family:var(--sans);font-style:normal;font-size:1em;font-weight:600}
 .nw{white-space:nowrap}
 
@@ -170,7 +169,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
  box-shadow:0 18px 34px -20px rgba(0,0,0,.5);transition:transform .45s var(--ease),background .7s var(--ease)}
 .now:hover{transform:rotate(0) translateY(-3px)}
 .tape{position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;transform:rotate(-3deg);background:rgba(233,196,106,.55);border-inline:1px dashed rgba(0,0,0,.08)}
-.logo{width:44px;height:44px;border-radius:var(--r-sm);object-fit:cover;display:block;box-shadow:0 0 0 1px var(--line)}
+.logo{width:44px;height:44px;border-radius:var(--r-sm);object-fit:contain;padding:5px;background:#000;display:block;box-shadow:0 0 0 1px var(--line)}
 .now small{display:block;font-size:12px;color:var(--ink-3);line-height:1.4}
 [lang="ar"] .now small{font-size:13px}
 .now b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;font-family:"Geist",system-ui,sans-serif}
@@ -179,10 +178,10 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 
 
 /* ================= SELECTED WORK (retro computer) ================= */
-.work{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--sec) var(--gutter) var(--s12);overflow:hidden;scroll-margin-top:0}
+.work{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--sec) var(--ins) 0;overflow:hidden;scroll-margin-top:0}
 .work::before{content:"";position:absolute;inset:auto 0 0 0;height:62%;z-index:-1;pointer-events:none;
  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--ink) 5%,transparent) 55%,color-mix(in srgb,var(--ink) 9%,transparent))}
-.wk-top{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);max-width:1280px;width:100%;margin:0 auto;padding-inline-end:calc(120px * var(--lamp-s) + var(--s4))}
+.wk-top{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);width:100%}
 .wk-top b{color:var(--ink);font-weight:500}
 .hint-t{display:none}@media (hover:none),(max-width:1023px){.hint-h{display:none}.hint-t{display:inline}}
 [lang="ar"] .wk-top{font:500 13px/1.4 var(--sans);letter-spacing:0;text-transform:none}
@@ -226,11 +225,11 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 [lang="ar"] .wk-info .go{font:500 13px/1 var(--sans);text-transform:none}
 [dir="rtl"] .wk-info .go svg{transform:scaleX(-1)}
 /* disks */
-.wk-disks{display:grid;grid-template-columns:repeat(4,minmax(0,170px));justify-content:center;gap:var(--s2)}
+.wk-disks{display:grid;grid-template-columns:repeat(6,minmax(0,170px));justify-content:center;gap:var(--s2)}
 .disk{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
  background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink);font:500 12px/1 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;text-align:start;
  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:background .2s,color .2s,transform .25s var(--ease),box-shadow .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-[lang="ar"] .disk{font:500 13px/1 var(--sans);text-transform:none;letter-spacing:0}
+[lang="ar"] .disk.more{font:500 13px/1 var(--sans);text-transform:none;letter-spacing:0}
 .disk svg{flex:none;width:18px;height:18px}
 @media (hover:hover) and (min-width:1024px){.disk:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 10px -4px color-mix(in srgb,var(--ink) 25%,transparent)}.wk-info .go:hover{background:var(--surface)}}
 .disk:active{transform:scale(.97)}
@@ -243,15 +242,14 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .disk:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* note + feedback: envelope, letter, window desk, footer */
 :root{--marble:url("assets/ff7ca55dc17d.jpg");--hand:"Caveat","Aref Ruqaa",cursive}[lang="ar"]{--hand:"Aref Ruqaa","Caveat",serif}
-.nt,.sh{position:relative;z-index:2;--ins:max(var(--gutter),calc((100vw - 1280px)/2));padding:0 var(--ins) var(--sec);overflow-x:clip;--kraft:#F1E8D8;--kraft-l:#FBF6EC;--kraft-d:#DCCFB6;--paper:#FBF8F1;--paper-d:#EEE8DB;--pen:#1F2C57;--wax:#B8431B;--am-r:#B8472A;--am-b:#2F416D;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .6 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.nt,.sh{position:relative;z-index:2;padding:0 var(--ins) var(--sec);overflow-x:clip;--kraft:#F1E8D8;--kraft-l:#FBF6EC;--kraft-d:#DCCFB6;--paper:#FBF8F1;--paper-d:#EEE8DB;--pen:#1F2C57;--wax:#B8431B;--am-r:#B8472A;--am-b:#2F416D;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .6 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 [data-theme="dark"] .nt,[data-theme="dark"] .sh{--kraft:#E2D8C5;--kraft-l:#ECE4D4;--kraft-d:#C9BBA0;--paper:#F1ECE1;--paper-d:#E1D9C8}
-.nt-hd,.sh-hd{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:40px}
 .nt-hd .tag em,.sh-hd .tag em{font-style:italic;color:var(--accent)}[lang="ar"] .nt-hd .tag em,[lang="ar"] .sh-hd .tag em{font-style:normal}
 .sh{scroll-margin-top:56px}
 /* --- testimonials (index cards) --- */
 .sy{--ic:#FBF4E4;--icn:#2A1D12}
 .sy-wrap{position:relative}
-.sy-track{display:flex;align-items:flex-start;gap:clamp(1rem,2.4vw,1.75rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1.6rem .4rem 2.6rem;margin-inline:-.4rem;cursor:grab;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
+.sy-track{--syg:clamp(1rem,2.4vw,1.75rem);display:flex;align-items:stretch;gap:var(--syg);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1.6rem .4rem 2.6rem;margin-inline:-.4rem;cursor:grab;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
 [dir="rtl"] .sy-track{-webkit-mask-image:linear-gradient(to left,#000 90%,transparent);mask-image:linear-gradient(to left,#000 90%,transparent)}
 .sy-track::-webkit-scrollbar{display:none}
 .sy-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
@@ -282,7 +280,11 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 @media (prefers-reduced-motion:reduce){.sy-c{transition:none}}
 /* v6.6 clean paper + tape/clip */
 .sy{--ic:#F2E6C8;--icn:#33261A;--nz:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 .4 0 0 0 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");--bl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.011 .016' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .1 .3 0 0 0 -.1'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>")}
-.sy-track{padding-inline:2.4rem;margin-inline:-2.4rem;scroll-padding-inline:2.4rem}
+.sy-track{--sym:max(.4rem,calc(var(--syg) - .6rem));padding-inline:var(--sym);margin-inline:calc(-1 * var(--sym));scroll-padding-inline:var(--sym)}
+.sy-f{margin-top:auto}
+@media (min-width:701px){.sy-track,[dir="rtl"] .sy-track{-webkit-mask-image:none;mask-image:none}.sy-c{width:calc((100% - var(--syg)) / 2)}}
+@media (min-width:1200px){.sy-c{width:calc((100% - 2 * var(--syg)) / 3)}}
+[lang="ar"] .sy-q{background-position:0 -5px}
 .sy-c{background:var(--nz),var(--bl),linear-gradient(180deg,#F8F0DD,#F3E9D2);background-size:220px 220px,600px 600px,100% 100%;border-radius:3px 6px 4px 7px/5px 3px 6px 4px;box-shadow:0 1px 1px rgba(60,40,15,.12),0 2px 6px rgba(60,40,15,.07),0 22px 30px -20px rgba(60,40,15,.5),inset 0 0 20px rgba(140,98,40,.17),inset 0 0 0 1px rgba(120,84,40,.15);padding:2.5rem 2.2rem 1.9rem;color:var(--icn)}
 .sy-c:nth-child(even){background:var(--nz),var(--bl),linear-gradient(180deg,#F6EDD8,#F0E5CB);background-size:220px 220px,600px 600px,100% 100%}
 .sy-c::after{display:block;content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:url("assets/14b716a3bce6.webp") center/cover;mix-blend-mode:multiply;opacity:.36}
@@ -356,7 +358,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .nt-obj.rs .e-seal i,.nt-obj.rs .e-st i{animation:ntRs .42s cubic-bezier(.2,1.3,.4,1) both;transition:none}
 @keyframes ntRs{0%{opacity:0;scale:1.35}55%{opacity:1;scale:.94}100%{scale:1}}
 .nt-obj.opened .e-seal{pointer-events:none}
-.e-to{inset-inline-start:8%;bottom:10%;z-index:4;max-width:34%;margin:0;font:600 clamp(19px,calc(var(--w)*.05),27px)/1.25 var(--hand);color:var(--pen);rotate:-2deg;text-align:start;text-wrap:balance;pointer-events:none}
+.e-to{inset-inline-start:18%;bottom:6%;z-index:4;max-width:40%;white-space:nowrap;margin:0;font:600 clamp(14px,4vw,19px)/1.25 var(--hand);color:var(--pen);rotate:-2deg;text-align:start;text-wrap:balance;pointer-events:none}
 [lang="ar"] .e-to{font-size:clamp(17px,calc(var(--w)*.042),23px);line-height:1.55}
 .e-stamp{inset-inline-end:6.5%;bottom:16%;width:19%;z-index:4;rotate:2deg;filter:drop-shadow(0 1px 1px rgba(30,20,10,.35));pointer-events:none}
 .e-stamp svg,.e-pm svg{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
@@ -388,6 +390,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 [data-theme="dark"] .nt-pr{filter:var(--shl) brightness(.8) saturate(.92)}
 [data-theme="dark"] .nt-pr.hov{filter:var(--shh) brightness(.8) saturate(.92)}
 @media (max-width:700px){.nt-card{padding:1.8rem .6rem 8.2rem}.nt-op{width:11.5rem;inset-inline-end:.6rem;bottom:1.2rem}.nt-sp{width:4.2rem;inset-inline-start:.9rem;bottom:.6rem}.nt-wx{width:2.4rem;inset-inline-start:6rem;bottom:1.4rem}}
+@media (min-width:701px) and (max-width:1023px){.nt-card{padding-bottom:10.5rem}.nt-sp{width:5.6rem;inset-inline-start:1.4rem;bottom:.8rem}.nt-wx{width:3rem;inset-inline-start:8rem;bottom:1.8rem}}
 @media (prefers-reduced-motion:reduce){.nt-pr{transition:none!important}}
 .nt-hint{margin:var(--s6) 0 0;text-align:center;font-size:var(--t-label);color:var(--ink-3);min-height:44px;display:grid;place-items:center}
 .nt-hint[hidden],.nt-fold[hidden]{display:none}
@@ -396,12 +399,12 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 @media (hover:hover){.nt-fold:hover{transform:translateY(-2px);background:var(--bg)}}
 .nt-fold:disabled{opacity:.5;pointer-events:none}
 /* contact: chat on lined paper */
-.ct{position:relative;z-index:2;padding:var(--sec) var(--gutter) var(--s8);scroll-margin-top:56px;overflow-x:clip}
-.ct-in{max-width:68rem;margin:0 auto;--ink-s:#161513;--mut-s:#78726a;--blue-s:rgba(98,151,199,.3)}
+.ct{position:relative;z-index:2;padding:0 var(--ins) var(--s8);scroll-margin-top:calc(56px + var(--s8));overflow-x:clip}
+.ct-in{margin:0 auto;--ink-s:#161513;--mut-s:#78726a;--blue-s:rgba(98,151,199,.3)}
 .ct-narrow{max-width:38rem;margin-inline:auto}
-.ct-h{margin:0;font-size:14px;font-weight:500;color:var(--ink)}
+
 /* ahwa desk: flat-lay on marble */
-.ah{position:relative;isolation:isolate;margin-top:2rem;border-radius:28px;overflow:hidden;min-height:48rem;background:#EBDFCB var(--marble) center/cover;box-shadow:0 34px 60px -36px rgba(48,28,8,.6),inset 0 0 0 1px rgba(80,52,24,.12);--d:1;--slipimg:url("assets/cd3117391aa3.webp");--sh:drop-shadow(.2rem .42rem .34rem rgba(46,28,10,.3)) drop-shadow(0 .05rem .07rem rgba(46,28,10,.4));--shl:drop-shadow(.3rem .85rem .7rem rgba(46,28,10,.34)) drop-shadow(0 .06rem .08rem rgba(46,28,10,.4));transition:background-color .6s}
+.ah{position:relative;isolation:isolate;margin-top:0;border-radius:28px;overflow:hidden;min-height:48rem;background:#EBDFCB var(--marble) center/cover;box-shadow:0 34px 60px -36px rgba(48,28,8,.6),inset 0 0 0 1px rgba(80,52,24,.12);--d:1;--slipimg:url("assets/cd3117391aa3.webp");--sh:drop-shadow(.2rem .42rem .34rem rgba(46,28,10,.3)) drop-shadow(0 .05rem .07rem rgba(46,28,10,.4));--shl:drop-shadow(.3rem .85rem .7rem rgba(46,28,10,.34)) drop-shadow(0 .06rem .08rem rgba(46,28,10,.4));transition:background-color .6s}
 [lang="ar"] .ah{--d:-1}
 .ah::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 80% at 12% -6%,rgba(255,246,226,.55),transparent 62%),radial-gradient(130% 110% at 50% 50%,transparent 55%,rgba(70,42,14,.22))}
 [data-theme="dark"] .ah{background-color:#6E6154;background-blend-mode:multiply;--sh:drop-shadow(.2rem .42rem .38rem rgba(0,0,0,.55)) drop-shadow(0 .05rem .07rem rgba(0,0,0,.6));--shl:drop-shadow(.3rem .85rem .8rem rgba(0,0,0,.6)) drop-shadow(0 .06rem .08rem rgba(0,0,0,.6))}
@@ -451,6 +454,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:none;padding:.5rem .9rem;border-radius:999px;background:#161513;color:#F1EEE9;font-size:13px;font-weight:500;line-height:1.2;transition:transform .25s var(--ease),opacity .2s}
 .ct-btn:hover{transform:translateY(-1px)}
 .ct-card .ct-btn{width:100%}
+[dir="rtl"] .ct-go{display:inline-block;transform:scaleX(-1)}
 @media (min-width:520px){.ct-card .ct-btn{width:auto}}
 .ct-ic{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:#fff;color:var(--ink-s);box-shadow:0 1px 1px rgba(20,20,18,.06),0 4px 10px -6px rgba(20,20,18,.25);transition:scale .2s}
 .ct-ic:hover{scale:1.08}.ct-ic svg{display:block}
@@ -576,14 +580,14 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 @media (prefers-reduced-motion:reduce){.nt-stage,.nt-obj,.e-letter,.e-flap{transition-duration:.01ms!important;transition-delay:0s!important}.ct-group,.ct-line,.ct-compose,.ct-typing i,.ct-art .steam,.ah-steam{animation:none!important}}
 /* polaroids: stage + era timeline */
 @property --era{syntax:'<color>';inherits:true;initial-value:#C8551E}
-.pg{position:relative;z-index:2;padding:0 0 var(--sec);overflow:hidden;scroll-margin-top:0;--ins:max(var(--gutter),calc((100vw - 1280px)/2))}
-.pg-hd{padding:0 var(--ins);display:flex;flex-direction:column;gap:var(--s3);margin-bottom:40px}
+.pg{position:relative;z-index:2;padding:0 0 var(--sec);overflow:hidden;scroll-margin-top:0}
+.pg-hd{padding:0 var(--ins)}
 .pg-hd .tag em{font-style:italic;color:var(--accent)}
 [lang="ar"] .pg-hd .tag em{font-style:normal}
-.pg-d{font-size:var(--t-body);line-height:1.6;color:var(--ink-2);max-width:46ch;margin:0;text-wrap:balance}
+.pg-d{font-size:var(--t-body);line-height:1.6;color:var(--ink-2);max-width:46ch;margin:0;text-wrap:pretty}
 [lang="ar"] .pg-d{line-height:1.9}
 .pg-stage{--pw:min(230px,calc((100vw - 2*var(--gutter))/4.45));position:relative;width:calc(var(--pw)*4.3);height:calc(var(--pw)*1.4);margin:0 auto var(--s6)}
-.pz-slot{position:absolute;left:calc(var(--x)*var(--pw));top:calc(var(--y)*var(--pw));width:var(--pw);z-index:1}
+.pz-slot{position:absolute;inset-inline-start:calc(var(--x)*var(--pw));top:calc(var(--y)*var(--pw));width:var(--pw);z-index:1}
 .pz-slot:hover{z-index:10}
 .pz-fl{opacity:0}
 .pz-lift{rotate:var(--r);transition:translate .2s cubic-bezier(.2,0,0,1),rotate .2s cubic-bezier(.2,0,0,1)}
@@ -618,18 +622,18 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .pg-tab[aria-selected="true"] .y{color:var(--era)}
 @media (hover:hover){.pg-tab:hover{color:var(--ink)}}
 .pg-tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-@media (max-width:1023px){.pg-hd{margin-bottom:32px}}
+
 @media (max-width:719px){
  .pg-stage{--pw:min(170px,calc((100vw - 2*var(--gutter) - 12px)/2));width:calc(var(--pw)*2 + 12px);height:auto;display:grid;grid-template-columns:repeat(2,var(--pw));gap:14px 12px;margin-bottom:var(--s6)}
- .pz-slot{position:relative;left:auto;top:auto;width:var(--pw)}
+ .pz-slot{position:relative;inset-inline-start:auto;top:auto;width:var(--pw)}
  .pz-slot:nth-child(even){margin-top:14px}
  .pg-hd{margin-bottom:var(--s6)}
  .pg-tl{width:calc(100% - 2*var(--gutter))}
  .pg-tab{padding:6px 4px;font-size:12px}[lang="ar"] .pg-tab{font-size:13px}}
 
 /* experience */
-.xp{position:relative;z-index:2;padding:0 var(--gutter) var(--sec)}
-.xp-in{max-width:1280px;margin:0 auto}
+.xp{position:relative;z-index:2;padding:0 var(--ins) var(--sec)}
+.xp-in{width:100%}
 .xp-list{border-block-start:1px dashed var(--line)}
 .xr{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:var(--s8);padding:var(--s8) 0;border-block-end:1px dashed var(--line)}
 .xr-d{font:500 12px/1.6 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -644,9 +648,11 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 @media (max-width:639px){.xr{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s6) 0}.xr-t{grid-column:auto}}
 
 /* companies & products */
-.cl{position:relative;z-index:2;padding:var(--sec) var(--gutter);scroll-margin-top:0}
-.cl-in{max-width:1280px;margin:0 auto}
-.cl-hd{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s12)}
+.cl{position:relative;z-index:2;padding:var(--sec) var(--ins);scroll-margin-top:0}
+.cl-in{width:100%}
+.cl-hd,.pg-hd,.nt-hd,.sh-hd,.ct-hd{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s12)}
+@media (max-width:1023px){.cl-hd,.pg-hd,.nt-hd,.sh-hd,.ct-hd{margin-bottom:var(--s8)}}
+@media (max-width:719px){.cl-hd,.pg-hd,.nt-hd,.sh-hd,.ct-hd{margin-bottom:var(--s6)}}
 .cl::before{content:"";position:absolute;inset:0 0 auto 0;height:220px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 9%,transparent),transparent)}
 .cl-eb{font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .cl-eb b{color:var(--ink);font-weight:500}
@@ -654,7 +660,7 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .cl-h{font-weight:400;margin:0}
 .cl-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:168px;border-block-start:1px dashed var(--line);border-inline-start:1px dashed var(--line)}
 .lg{position:relative;display:flex;align-items:center;justify-content:center;border-block-end:1px dashed var(--line);border-inline-end:1px dashed var(--line);padding:var(--s4);-webkit-tap-highlight-color:transparent}
-.lg img{display:block;width:100%;max-width:160px;height:auto;aspect-ratio:5/2;object-fit:contain;filter:grayscale(1);opacity:.5;transition:filter .45s var(--ease),opacity .45s var(--ease)}
+.lg img{display:block;width:100%;max-width:160px;height:auto;aspect-ratio:5/2;object-fit:contain;scale:var(--k,1);filter:grayscale(1);opacity:.5;transition:filter .45s var(--ease),opacity .45s var(--ease)}
 [data-theme="dark"] .lg img{filter:grayscale(1) invert(1);opacity:.5}
 .lg.two{position:relative}.lg.two .c{position:absolute;inset:0;margin:auto;opacity:0}
 .lg.two .f{position:relative}
@@ -678,16 +684,16 @@ main{position:relative;z-index:2;max-width:calc(620px + 2 * var(--gutter));margi
 .phone{--pw:200px;position:relative;width:var(--pw);aspect-ratio:390/844;padding:9px;border-radius:calc(var(--pw)*.17);background:#151413;box-shadow:inset 0 0 0 1.5px #3a3835,0 30px 40px -24px rgba(0,0,0,.4)}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--pw)*.14);overflow:hidden}
 @media (max-width:1023px){
- .work{display:flex;flex-direction:column;align-items:center;gap:var(--s6);min-height:0;padding-bottom:var(--s12)}
+ .work{display:flex;flex-direction:column;align-items:center;gap:var(--s6);min-height:0;padding-bottom:0}
  .wk-top{align-self:stretch}
  .wk-mid{display:contents}.pc-wrap{order:1}.wk-disks{order:2}.wk-info{order:3}
  .wk-mid{--pcw:min(460px,80vw)}
  .wk-info{position:static;width:auto;max-width:420px;text-align:center}
  .wk-ticks{display:none}
- .wk-disks{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;width:100%}
+ .wk-disks{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;width:100%}
 }
 @media (max-width:639px){.work{padding-top:var(--sec)}.wk-mid{--pcw:min(360px,88vw)}
- .wk-top{flex-direction:column;align-items:flex-start;gap:6px;padding-inline-end:0}
+ .wk-top{flex-direction:column;align-items:flex-start;gap:6px}
  .wk-top .hint-t{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
  .wk-top .hint-t::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
  .wk-disks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;width:100%;margin:0;padding:0}
@@ -1076,9 +1082,9 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
 
 @media (max-width:1023px){main{padding-top:104px}.stackwrap{margin-inline-end:calc(120px * var(--lamp-s) + var(--s6))}}
 @media (max-width:639px){
- main{padding-top:140px;padding-bottom:var(--s8)}.top{margin-bottom:var(--s4)}
+ main{padding-top:140px}.top{margin-bottom:var(--s4)}
  .stackwrap{margin-inline-end:3px}
- .tag{margin-bottom:var(--s4)}
+ .tag:not(.cl-h){margin-bottom:var(--s4)}
  .row{flex-direction:column;align-items:stretch;gap:var(--s8);margin-top:var(--s6)}.cta{width:100%}.status{justify-content:center}
  .now{width:100%;transform:rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
@@ -1164,16 +1170,16 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
  <div class="cl-in">
   <div class="cl-hd rv"><span class="cl-eb"><b data-i18n="clEb"></b></span><h2 class="tag cl-h" id="clTitle" data-i18n="clTitle"></h2></div>
   <div class="cl-grid rv" id="clGrid" style="--rd:.06s">
-  <div class="lg rv" style="--rd:0.00s"><img src="assets/def68cfb5890.png" alt="Bit68" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.04s"><img src="assets/8e066fe78fdb.png" alt="Naqla" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.08s"><img src="assets/c66ad46af9e7.png" alt="SODIC" draggable="false" loading="lazy"></div>
-  <div class="lg two rv" style="--rd:0.12s"><img class="f" src="assets/079fe7519134.png" alt="Far Trading Co." draggable="false" loading="lazy"><img class="c" src="assets/817989a9a705.png" alt="" aria-hidden="true" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.16s"><img src="assets/7c5d3aed8951.png" alt="Nacita Autocare" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.20s"><img src="assets/f4719a54ff48.png" alt="Kizer" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.24s"><img src="assets/e4d4117bb107.png" alt="Marakez" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.28s"><img src="assets/af159f598c54.png" alt="WeRent" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.32s"><img src="assets/39aac6bc1094.png" alt="Scout" draggable="false" loading="lazy"></div>
-  <div class="lg rv" style="--rd:0.36s"><img src="assets/1d137e5cec1b.png" alt="Basata" draggable="false" loading="lazy"></div>
+  <div class="lg rv" style="--rd:0.00s"><img src="assets/def68cfb5890.png" alt="Bit68" draggable="false" loading="lazy" style="--k:1.17"></div>
+  <div class="lg rv" style="--rd:0.04s"><img src="assets/8e066fe78fdb.png" alt="Naqla" draggable="false" loading="lazy" style="--k:0.88"></div>
+  <div class="lg rv" style="--rd:0.08s"><img src="assets/c66ad46af9e7.png" alt="SODIC" draggable="false" loading="lazy" style="--k:0.97"></div>
+  <div class="lg two rv" style="--rd:0.12s"><img class="f" src="assets/079fe7519134.png" alt="Far Trading Co." draggable="false" loading="lazy" style="--k:1.02"><img class="c" src="assets/817989a9a705.png" alt="" aria-hidden="true" draggable="false" loading="lazy" style="--k:1.02"></div>
+  <div class="lg rv" style="--rd:0.16s"><img src="assets/7c5d3aed8951.png" alt="Nacita Autocare" draggable="false" loading="lazy" style="--k:1.09"></div>
+  <div class="lg rv" style="--rd:0.20s"><img src="assets/f4719a54ff48.png" alt="Kizer" draggable="false" loading="lazy" style="--k:0.86"></div>
+  <div class="lg rv" style="--rd:0.24s"><img src="assets/e4d4117bb107.png" alt="Marakez" draggable="false" loading="lazy" style="--k:0.98"></div>
+  <div class="lg rv" style="--rd:0.28s"><img src="assets/af159f598c54.png" alt="WeRent" draggable="false" loading="lazy" style="--k:1.13"></div>
+  <div class="lg rv" style="--rd:0.32s"><img src="assets/39aac6bc1094.png" alt="Scout" draggable="false" loading="lazy" style="--k:1.02"></div>
+  <div class="lg rv" style="--rd:0.36s"><img src="assets/1d137e5cec1b.png" alt="Basata" draggable="false" loading="lazy" style="--k:0.97"></div>
   <div class="lg seat rv" style="--rd:.44s"><p class="tag seat-t" data-i18n="clSeat"></p><a class="cta" href="#contact"><span data-i18n="cta"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
  </div>
@@ -1229,15 +1235,14 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
   <div class="nt-pr nt-sp" id="ntSp" aria-hidden="true"><img src="assets/b52d1b950138.webp" alt="" draggable="false"><i class="fc"></i></div>
   <div class="nt-pr nt-op" id="ntOp" aria-hidden="true"><img src="assets/056645a55caa.webp" alt="" draggable="false"><i class="tp"></i></div>
  </div>
- <div class="nt-hint"><span id="ntHint" data-i18n="ntHint"></span><span id="ntHint2" data-i18n="ntHint2" hidden></span><button type="button" class="nt-fold" id="ntFold" hidden data-i18n="ntFold"></button></div>
+ <div class="nt-hint"><span id="ntHint"><span class="hint-h" data-i18n="ntHintC"></span><span class="hint-t" data-i18n="ntHint"></span></span><span id="ntHint2" hidden><span class="hint-h" data-i18n="ntHint2C"></span><span class="hint-t" data-i18n="ntHint2"></span></span><button type="button" class="nt-fold" id="ntFold" hidden data-i18n="ntFold"></button></div>
 </section>
-<section class="ct" id="contact" aria-labelledby="ctTitle"><div class="ct-in">
- <h2 class="ct-h" id="ctTitle" data-i18n="ctH"></h2>
+<section class="ct" id="contact" aria-labelledby="ctTitle"><div class="ct-hd rv"><h2 class="tag cl-h" id="ctTitle" data-i18n="ctH"></h2></div><div class="ct-in">
  <div class="ah" id="ctSheet"><div class="ah-in">
   <ol class="ct-thread" id="ctThread" aria-live="polite">
    <li class="ct-group" id="ctG1" hidden><span class="ct-ava" aria-hidden="true"><img src="assets/21addce93954.jpg" alt=""></span><div class="ct-stack" id="ctStack">
     <div class="ct-line" hidden><span class="ct-b" data-i18n="cm1"></span></div>
-    <div class="ct-line ct-wk" hidden><span class="ct-b ct-inv"><span data-i18n="cm2"></span><a class="ct-card" href="#work"><span class="ct-doc" aria-hidden="true"><span></span><span></span><span></span></span><span class="ct-ctx"><b data-i18n="cmCard"></b><i data-i18n="cmCardM"></i></span><span class="ct-btn"><span data-i18n="cmView"></span> <span aria-hidden="true">↗</span></span></a></span></div>
+    <div class="ct-line ct-wk" hidden><span class="ct-b ct-inv"><span data-i18n="cm2"></span><a class="ct-card" href="#work"><span class="ct-doc" aria-hidden="true"><span></span><span></span><span></span></span><span class="ct-ctx"><b data-i18n="cmCard"></b><i data-i18n="cmCardM"></i></span><span class="ct-btn"><span data-i18n="cmView"></span> <span class="ct-go" aria-hidden="true">→</span></span></a></span></div>
     <div class="ct-line" hidden><span class="ct-b"><span data-i18n="cm3"></span> <a class="ml" href="mailto:abdoelafifey@gmail.com">abdoelafifey@gmail.com</a></span><button type="button" class="ct-ic" id="ctCopy" data-i18n-aria="cCopy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.5v-.2A1.8 1.8 0 0 0 8.7 1.5H3.8A1.8 1.8 0 0 0 2 3.3v4.9a1.8 1.8 0 0 0 1.8 1.8h.2"/></svg></button></div>
     <div class="ct-line" hidden><span class="ct-b" data-i18n="cm4"></span></div>
     <div class="ct-line ct-tp" id="ctTyp" hidden aria-hidden="true"><span class="ct-b ct-typing"><i></i><i></i><i></i></span></div>
@@ -1281,20 +1286,21 @@ const ICO_W=`<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.3" 
 const I18N={
  en:{sig:"Abdelrahman",work:"Work",about:"About",contact:"Contact",resume:"Résumé",menu:"Menu",cta:"Let’s work together",status:"Open to product design roles, in Egypt or abroad",
   cur:"Currently designing at",role:"Product Designer",since:"2025 — now",drag:"Drag",ph:"Your photo here",city:"Cairo",
-  tipDark:"Pull to call it a night",wkEb:"Selected work",wkTitle:`Twelve case studies, <em class="nw">up close</em>`,wkHint:"Pick a disk",wkHintT:"Tap a disk",wkAll:"See all work",wkOpen:"Open case study",wkMore:"All work",cRole:"Role",cPlat:"Platform",cMarket:"Market",cOverview:"Overview",cClose:"Close",clEb:"Worked with",clTitle:"Companies & products I’ve worked with",clSeat:"This seat’s saved for you.",xpEb:"Experience",xpTitle:"Product design, in-house and freelance",xp1d:"Jan 2025 — Now",xp1m:"Product Designer · Cairo · Full-time",xp1t:"I design mobile apps, dashboards and web products end to end, from requirements to implementation-ready interfaces. I build and maintain design systems, with components, tokens and interaction patterns, and work with product managers and developers on Arabic and English, RTL-ready experiences.",xp2d:"2024 — Now",xp2n:"Freelance",xp2m:"Product Designer · Alongside full-time work",xp2t:"Product design for independent clients: TAXA, Power Hives (mobile app, web and dashboards), Mithlath, and ProTeam (app and landing page).",xp3d:"Jun 2024 — Jan 2025",xp3m:"UI/UX Designer · Mansoura · Full-time",xp3t:"I designed mobile and web experiences for client projects across different business domains, from user flows and wireframes to prototypes and high-fidelity UI, and contributed reusable UI patterns.",xp4d:"Sep 2021 — Jul 2025",xp4n:"Mansoura University",xp4m:"Bachelor’s degree in Computer Science",pgTitle:"A few <em>polaroids</em>",pgD:"A few frames of my own. Slide along the line below to flip through the eras.",pzCap:"Caption goes here",pgEras:[["Childhood","—"],["College","2021"],["Lately","—"]],pgEraLbl:"Eras, from childhood to now",ntTitle:"I wrote you <em>something</em>",ntD:"Airmail, from Cairo: a small release note about me. Break the seal.",syTitle:"What people <em>say</em>",syD:"A few notes from the people I’ve worked with.",syLbl:"Testimonials",syPrev:"Previous",syNext:"Next",sySample:"Sample",ntSeal:"Break the seal",ntTo:"To: you, reading this",ntMono:"A",ntHint:"Tap the seal",ntHint2:"Tap the envelope to fold it back",ntHey:"Hey you,",ntP1:"Thanks for scrolling all the way down here. Most people don’t, so you’re already my favourite kind of visitor.",ntP2:"I’m a product designer. I like the quiet parts of a product: the empty state that explains itself, the form that remembers you, the screen that never needs a manual.",ntP3:"I design websites, mobile apps and dashboards, and lately I bring AI into my workflow to move faster without losing the care.",ntP4:"If that sounds like your team, I’d love to hear from you.",ntSignoff:"Always learning,",ntName:"— Abdelrahman",ctH:"Pull up a chair?",cOrder:"ORDER",cTable:"Table 05",rnT:"What’s new about me",rnNew:"New",rnImp:"Improved",rnFix:"Fixed",rnNext:"Next",rn1:"Product designer in Cairo, designing websites, mobile apps and dashboards.",rn2:"AI in my workflow, to move faster without losing the care.",rn3:"Screens that need a manual. If it needs explaining, it isn’t finished.",rn4:"Maybe working with your team.",cm1:"Ahlan! The tea’s on me. Hiring, or got something to build? Pull up a chair and tell me about it.",cm2:"Want to see what I’ve made?",cmCard:"Selected work",cmCardM:"5 projects, up close",cmView:"View work",cm3:"Email me at",cm4:"Or write your order on the slip.",cCopy:"Copy email address",cCopied:"Email copied",cDear:"What can I get you? A note, a question…",cFrom:"From:",cEm:"your@email.com",cSend:"Place order",cOk1:"Order received, thank you!",cNo1:"Not sent yet. One more step:",cStampF:"DRAFT",cOk2:"Your email app should open with it ready to send. If it doesn’t, write to",cOk2d:"I read every note. If you left your email, I’ll write back there.",cAgain:"Write another",cStamp:"RECEIVED",cErrEm:"That email doesn’t look right.",cHint:"Write a few words first",cCopyMsg:"Copy my message",cCopiedMsg:"Copied",cSnd:"Sound",cSndHint:"Tap for sound",cdName:"Name",cdNameV:"Abdelrahman Elafifey",cdMail:"Mail",cdWork:"Work",cdWorkV:"See selected work ↗",cdPlace:"Based in",cdPlaceV:"Cairo, Egypt",ctArt:"A hand-drawn doodle of me with headphones and a laptop, a cat and a glass of tea",cSub:"A note from your portfolio",ntFold:"Fold it back",cdWa:"WhatsApp",vList:"List view",vGrid:"Grid view",awT:"All work",awS:"Apps, websites and dashboards I have designed, across clients and industries.",fAll:"All",fMob:"Mobile",fWeb:"Web",fDash:"Dashboards",tM:"Mobile app",tW:"Website",tD:"Dashboard",tL:"Landing page",awPS:"Case study",cdWaV:"Send a message ↗",ftMade:"Designed by Abdelrahman.",ftTop:"Back to top ↑",tipLight:"Pull to turn the lights on",
+  tipDark:"Pull to call it a night",wkEb:"Selected work",wkTitle:`Twelve case studies, <em class="nw">up close</em>`,wkHint:"Pick a disk",wkHintT:"Tap a disk",wkAll:"See all work",wkOpen:"Open case study",wkMore:"All work",cRole:"Role",cPlat:"Platform",cMarket:"Market",cOverview:"Overview",cClose:"Close",clEb:"Worked with",clTitle:"Companies & products I’ve worked with",clSeat:"This seat’s saved for you.",xpEb:"Experience",xpTitle:"Product design, in-house and freelance",xp1d:"Jan 2025 — Now",xp1m:"Product Designer · Cairo · Full-time",xp1t:"I design mobile apps, dashboards and web products end to end, from requirements to implementation-ready interfaces. I build and maintain design systems, with components, tokens and interaction patterns, and work with product managers and developers on Arabic and English, RTL-ready experiences.",xp2d:"2024 — Now",xp2n:"Freelance",xp2m:"Product Designer · Alongside full-time work",xp2t:"Product design for independent clients: TAXA, Power Hives (mobile app, web and dashboards), Mithlath, and ProTeam (app and landing page).",xp3d:"Jun 2024 — Jan 2025",xp3m:"UI/UX Designer · Mansoura · Full-time",xp3t:"I designed mobile and web experiences for client projects across different business domains, from user flows and wireframes to prototypes and high-fidelity UI, and contributed reusable UI patterns.",xp4d:"Sep 2021 — Jul 2025",xp4n:"Mansoura University",xp4m:"Bachelor’s degree in Computer Science",pgTitle:"A few <em>polaroids</em>",pgD:"A few frames of my own. Slide along the line below to flip through the eras.",pzCap:"Caption goes here",pgEras:[["Childhood",""],["College","2021"],["Lately",""]],pgEraLbl:"Eras, from childhood to now",ntTitle:"I wrote you <em>something</em>",ntD:"Airmail, from Cairo: a small release note about me. Break the seal.",syTitle:"What people <em>say</em>",syD:"A few notes from the people I’ve worked with.",syLbl:"Testimonials",syPrev:"Previous",syNext:"Next",sySample:"Sample",ntSeal:"Break the seal",ntTo:"To: you, reading this",ntMono:"A",ntHint:"Tap the seal",ntHint2:"Tap the envelope to fold it back",ntHintC:"Click the seal",ntHint2C:"Click the envelope to fold it back",ntHey:"Hey you,",ntP1:"Thanks for scrolling all the way down here. Most people don’t, so you’re already my favourite kind of visitor.",ntP2:"I’m a product designer. I like the quiet parts of a product: the empty state that explains itself, the form that remembers you, the screen that never needs a manual.",ntP3:"I design websites, mobile apps and dashboards, and lately I bring AI into my workflow to move faster without losing the care.",ntP4:"If that sounds like your team, I’d love to hear from you.",ntSignoff:"Always learning,",ntName:"— Abdelrahman",ctH:"Pull up a chair?",cOrder:"ORDER",cTable:"Table 05",rnT:"What’s new about me",rnNew:"New",rnImp:"Improved",rnFix:"Fixed",rnNext:"Next",rn1:"Product designer in Cairo, designing websites, mobile apps and dashboards.",rn2:"AI in my workflow, to move faster without losing the care.",rn3:"Screens that need a manual. If it needs explaining, it isn’t finished.",rn4:"Maybe working with your team.",cm1:"Ahlan! The tea’s on me. Hiring, or got something to build? Pull up a chair and tell me about it.",cm2:"Want to see what I’ve made?",cmCard:"Selected work",cmCardM:"5 projects, up close",cmView:"View work",cm3:"Email me at",cm4:"Or write your order on the slip.",cCopy:"Copy email address",cCopied:"Email copied",cDear:"What can I get you? A note, a question…",cFrom:"From:",cEm:"your@email.com",cSend:"Place order",cOk1:"Order received, thank you!",cNo1:"Not sent yet. One more step:",cStampF:"DRAFT",cOk2:"Your email app should open with it ready to send. If it doesn’t, write to",cOk2d:"I read every note. If you left your email, I’ll write back there.",cAgain:"Write another",cStamp:"RECEIVED",cErrEm:"That email doesn’t look right.",cHint:"Write a few words first",cCopyMsg:"Copy my message",cCopiedMsg:"Copied",cSnd:"Sound",cSndHint:"Tap for sound",cdName:"Name",cdNameV:"Abdelrahman Elafifey",cdMail:"Mail",cdWork:"Work",cdWorkV:"See selected work →",cdPlace:"Based in",cdPlaceV:"Cairo, Egypt",ctArt:"A hand-drawn doodle of me with headphones and a laptop, a cat and a glass of tea",cSub:"A note from your portfolio",ntFold:"Fold it back",cdWa:"WhatsApp",vList:"List view",vGrid:"Grid view",awT:"All work",awS:"Apps, websites and dashboards I have designed, across clients and industries.",fAll:"All",fMob:"Mobile",fWeb:"Web",fDash:"Dashboards",tM:"Mobile app",tW:"Website",tD:"Dashboard",tL:"Landing page",awPS:"Case study",cdWaV:"Send a message ↗",ftMade:"Designed by Abdelrahman.",ftTop:"Back to top ↑",tipLight:"Pull to turn the lights on",
   tag:`I’m Abdelrahman, a product designer who owns <em>features end to end</em>, in Arabic and English.`,
-  copy:`<p>I design <span class="nw"><span class="chip">${ICO_M}mobile apps</span>,</span> <span class="nw"><span class="chip">${ICO_D}dashboards</span></span> and <span class="nw"><span class="chip">${ICO_W}websites</span></span> for clients in <span class="nw">Egypt 🇪🇬,</span> <span class="nw">Saudi Arabia 🇸🇦,</span> <span class="nw">Kuwait 🇰🇼,</span> <span class="nw">Jordan 🇯🇴</span> and <span class="nw">Canada 🇨🇦.</span> I work alongside product managers and developers, and I own the flows, not only the screens.</p>
+  copy:`<p>I design <span class="nw"><span class="chip">${ICO_M}mobile apps</span></span> <span class="nw"><span class="chip">${ICO_D}dashboards</span></span> and <span class="nw"><span class="chip">${ICO_W}websites</span></span> for clients in <span class="nw">Egypt 🇪🇬,</span> <span class="nw">Saudi Arabia 🇸🇦,</span> <span class="nw">Kuwait 🇰🇼,</span> <span class="nw">Jordan 🇯🇴</span> and <span class="nw">Canada 🇨🇦.</span> I work alongside product managers and developers, and I own the flows, not only the screens.</p>
   <p>Everything lives in one design system that works in Arabic and English, light and dark, so right-to-left is a design decision, not a patch. I bring AI into my workflow to move faster. <span class="nw">The decisions stay mine.</span> <button class="poke" id="poke">Pull the lamp</button> to see it switch.</p>`},
  ar:{sig:"عبدالرحمن",work:"الأعمال",about:"نبذة عني",contact:"تواصل",resume:"السيرة الذاتية",menu:"القائمة",cta:"لنعمل معًا",status:"متاح لفرص تصميم المنتجات، داخل مصر أو خارجها",
   cur:"أعمل حاليًا في",role:"مصمم منتجات",since:"منذ 2025",drag:"اسحب",ph:"مكان صورتك",city:"القاهرة",
-  tipDark:"اسحب السلسلة لإطفاء الضوء",wkEb:"أعمال مختارة",wkTitle:`اثنتا عشرة دراسة حالة <em class="nw">عن قرب</em>`,wkHint:"اختر قرصًا",wkHintT:"اضغط على قرص",wkAll:"عرض كل الأعمال",wkOpen:"عرض دراسة الحالة",wkMore:"كل الأعمال",cRole:"الدور",cPlat:"المنصة",cMarket:"السوق",cOverview:"نظرة عامة",cClose:"إغلاق",clEb:"عملتُ مع",clTitle:"شركات ومنتجات عملتُ معها",clSeat:"هذا المقعد محجوز لك.",xpEb:"الخبرة",xpTitle:"تصميم المنتجات، داخل الشركات ومستقلًّا",xp1d:"يناير 2025 — الآن",xp1m:"مصمم منتجات · القاهرة · دوام كامل",xp1t:"أصمّم تطبيقات الجوال ولوحات التحكم ومنتجات الويب من تحليل المتطلبات حتى واجهات جاهزة للتنفيذ. أبني أنظمة التصميم وأطوّرها بمكوّناتها ورموزها وأنماط تفاعلها، وأعمل مع مديري المنتج والمطوّرين على تجارب تدعم العربية والإنجليزية واتجاه الكتابة من اليمين إلى اليسار.",xp2d:"2024 — الآن",xp2n:"عمل حر",xp2m:"مصمم منتجات · إلى جانب العمل بدوام كامل",xp2t:"تصميم منتجات لعملاء مستقلين: <bdi>TAXA</bdi>، و<bdi>Power Hives</bdi> (التطبيق والموقع ولوحات التحكم)، و<bdi>Mithlath</bdi>، و<bdi>ProTeam</bdi> (التطبيق وصفحة الهبوط).",xp3d:"يونيو 2024 — يناير 2025",xp3m:"مصمم تجربة وواجهة المستخدم · المنصورة · دوام كامل",xp3t:"صمّمتُ تجارب للجوال والويب لمشاريع عملاء في مجالات مختلفة، من مسارات الاستخدام والمخططات الأولية إلى النماذج التفاعلية والواجهات عالية الدقة، وأسهمتُ في أنماط واجهة قابلة لإعادة الاستخدام.",xp4d:"سبتمبر 2021 — يوليو 2025",xp4n:"جامعة المنصورة",xp4m:"بكالوريوس علوم الحاسب",pgTitle:"لقطات <em>بولارويد</em>",pgD:"بعض اللقطات من حياتي. اسحب على الخط أدناه لتتنقّل بين المراحل.",pzCap:"مكان التعليق",pgEras:[["الطفولة","—"],["الجامعة","2021"],["مؤخرًا","—"]],pgEraLbl:"المراحل، من الطفولة إلى اليوم",ntTitle:"كتبتُ لك <em>شيئًا</em>",ntD:"بريد جوّي من القاهرة: ملاحظات إصدار صغيرة عنّي. اكسر الختم.",syTitle:"ماذا يقول <em>الناس</em>",syD:"بضع كلمات ممن عملتُ معهم.",syLbl:"آراء",syPrev:"السابق",syNext:"التالي",sySample:"نموذج",ntSeal:"اكسر الختم",ntTo:"إلى: من يقرأ هذا",ntMono:"ع",ntHint:"المس الختم",ntHint2:"المس الظرف لطيّ الرسالة",ntHey:"أهلًا بك،",ntP1:"شكرًا لأنك تابعتَ التمرير حتى هنا؛ فقليلون يفعلون، وهذا يجعلك من أحبّ الزوّار إليّ.",ntP2:"أنا مصمّم منتجات، وأحبّ الجوانب الهادئة في أي منتج: الحالة الفارغة التي تشرح نفسها، والنموذج الذي يتذكّرك، والشاشة التي لا تحتاج إلى دليل.",ntP3:"أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم، وأستعين أخيرًا بالذكاء الاصطناعي في عملي لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",ntP4:"إن كان هذا ما يبحث عنه فريقك، فيسعدني أن أسمع منك.",ntSignoff:"بكل ودّ،",ntName:"— عبدالرحمن",ctH:"تفضّل بالجلوس؟",cOrder:"طلب",cTable:"طاولة 05",rnT:"الجديد عنّي",rnNew:"جديد",rnImp:"تحسين",rnFix:"إصلاح",rnNext:"قادم",rn1:"مصمّم منتجات في القاهرة، أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم.",rn2:"الذكاء الاصطناعي في عملي، لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",rn3:"الشاشات التي تحتاج إلى دليل. ما يحتاج شرحًا لم يكتمل بعد.",rn4:"ربما العمل مع فريقك.",cm1:"أهلًا بك! الشاي على حسابي. هل تبحث عن مصمّم، أو لديك ما تريد بناءه؟ تفضّل واحكِ لي.",cm2:"تحب أن ترى ما صمّمته؟",cmCard:"أعمال مختارة",cmCardM:"5 مشاريع عن قرب",cmView:"شاهد الأعمال",cm3:"راسلني على",cm4:"أو اكتب طلبك على الورقة.",cCopy:"انسخ البريد الإلكتروني",cCopied:"تم نسخ البريد",cDear:"ماذا تطلب؟ ملاحظة، سؤال…",cFrom:"من:",cEm:"بريدك الإلكتروني",cSend:"أرسل الطلب",cOk1:"وصل طلبك، شكرًا لك!",cNo1:"لم تُرسل بعد. تبقّت خطوة:",cStampF:"مسودة",cOk2:"سيفتح تطبيق البريد ورسالتك جاهزة للإرسال. وإن لم يفتح، راسلني على",cOk2d:"أقرأ كل رسالة. وإن تركت بريدك سأرد عليك هناك.",cAgain:"اكتب رسالة أخرى",cStamp:"وصل",cErrEm:"يبدو أن البريد الإلكتروني غير صحيح.",cHint:"اكتب بضع كلمات أولًا",cCopyMsg:"انسخ رسالتي",cCopiedMsg:"تم النسخ",cSnd:"الصوت",cSndHint:"اضغط لتشغيل الصوت",cdName:"الاسم",cdNameV:"عبدالرحمن العفيفي",cdMail:"البريد",cdWork:"الأعمال",cdWorkV:"شاهد الأعمال المختارة ↗",cdPlace:"المقر",cdPlaceV:"القاهرة، مصر",ctArt:"رسمة بخط اليد لي مع سمّاعات رأس وحاسوب، وقطّة وكوب شاي",cSub:"رسالة من موقعك",ntFold:"اطوِ الرسالة",cdWa:"واتساب",vList:"عرض قائمة",vGrid:"عرض شبكة",awT:"كل الأعمال",awS:"تطبيقات ومواقع ولوحات تحكم صمّمتُها لعملاء من مجالات مختلفة.",fAll:"الكل",fMob:"جوال",fWeb:"ويب",fDash:"لوحات التحكم",tM:"تطبيق جوال",tW:"موقع إلكتروني",tD:"لوحة تحكم",tL:"صفحة هبوط",awPS:"دراسة حالة",cdWaV:"أرسل لي رسالة ↗",ftMade:"تصميم عبدالرحمن.",ftTop:"العودة للأعلى ↑",tipLight:"اسحب السلسلة لإضاءة المكان",
+  tipDark:"اسحب السلسلة لإطفاء الضوء",wkEb:"أعمال مختارة",wkTitle:`اثنتا عشرة دراسة حالة <em class="nw">عن قرب</em>`,wkHint:"اختر قرصًا",wkHintT:"اضغط على قرص",wkAll:"عرض كل الأعمال",wkOpen:"عرض دراسة الحالة",wkMore:"كل الأعمال",cRole:"الدور",cPlat:"المنصة",cMarket:"السوق",cOverview:"نظرة عامة",cClose:"إغلاق",clEb:"عملتُ مع",clTitle:"شركات ومنتجات عملتُ معها",clSeat:"هذا المقعد محجوز لك.",xpEb:"الخبرة",xpTitle:"تصميم المنتجات، داخل الشركات ومستقلًّا",xp1d:"يناير 2025 — الآن",xp1m:"مصمم منتجات · القاهرة · دوام كامل",xp1t:"أصمّم تطبيقات الجوال ولوحات التحكم ومنتجات الويب من تحليل المتطلبات حتى واجهات جاهزة للتنفيذ. أبني أنظمة التصميم وأطوّرها بمكوّناتها ورموزها وأنماط تفاعلها، وأعمل مع مديري المنتج والمطوّرين على تجارب تدعم العربية والإنجليزية واتجاه الكتابة من اليمين إلى اليسار.",xp2d:"2024 — الآن",xp2n:"عمل حر",xp2m:"مصمم منتجات · إلى جانب العمل بدوام كامل",xp2t:"تصميم منتجات لعملاء مستقلين: <bdi>TAXA</bdi>، و<bdi>Power Hives</bdi> (التطبيق والموقع ولوحات التحكم)، و<bdi>Mithlath</bdi>، و<bdi>ProTeam</bdi> (التطبيق وصفحة الهبوط).",xp3d:"يونيو 2024 — يناير 2025",xp3m:"مصمم تجربة وواجهة المستخدم · المنصورة · دوام كامل",xp3t:"صمّمتُ تجارب للجوال والويب لمشاريع عملاء في مجالات مختلفة، من مسارات الاستخدام والمخططات الأولية إلى النماذج التفاعلية والواجهات عالية الدقة، وأسهمتُ في أنماط واجهة قابلة لإعادة الاستخدام.",xp4d:"سبتمبر 2021 — يوليو 2025",xp4n:"جامعة المنصورة",xp4m:"بكالوريوس علوم الحاسب",pgTitle:"لقطات <em>بولارويد</em>",pgD:"بعض اللقطات من حياتي. اسحب على الخط أدناه لتتنقّل بين المراحل.",pzCap:"مكان التعليق",pgEras:[["الطفولة",""],["الجامعة","2021"],["مؤخرًا",""]],pgEraLbl:"المراحل، من الطفولة إلى اليوم",ntTitle:"كتبتُ لك <em>شيئًا</em>",ntD:"بريد جوّي من القاهرة: ملاحظات إصدار صغيرة عنّي. اكسر الختم.",syTitle:"ماذا يقول <em>الناس</em>",syD:"بضع كلمات ممن عملتُ معهم.",syLbl:"آراء",syPrev:"السابق",syNext:"التالي",sySample:"نموذج",ntSeal:"اكسر الختم",ntTo:"إلى: من يقرأ هذا",ntMono:"ع",ntHint:"المس الختم",ntHint2:"المس الظرف لطيّ الرسالة",ntHintC:"انقر على الختم",ntHint2C:"انقر على الظرف لطيّ الرسالة",ntHey:"أهلًا بك،",ntP1:"شكرًا لأنك تابعتَ التمرير حتى هنا؛ فقليلون يفعلون، وهذا يجعلك من أحبّ الزوّار إليّ.",ntP2:"أنا مصمّم منتجات، وأحبّ الجوانب الهادئة في أي منتج: الحالة الفارغة التي تشرح نفسها، والنموذج الذي يتذكّرك، والشاشة التي لا تحتاج إلى دليل.",ntP3:"أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم، وأستعين أخيرًا بالذكاء الاصطناعي في عملي لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",ntP4:"إن كان هذا ما يبحث عنه فريقك، فيسعدني أن أسمع منك.",ntSignoff:"بكل ودّ،",ntName:"— عبدالرحمن",ctH:"تفضّل بالجلوس؟",cOrder:"طلب",cTable:"طاولة 05",rnT:"الجديد عنّي",rnNew:"جديد",rnImp:"تحسين",rnFix:"إصلاح",rnNext:"قادم",rn1:"مصمّم منتجات في القاهرة، أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم.",rn2:"الذكاء الاصطناعي في عملي، لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",rn3:"الشاشات التي تحتاج إلى دليل. ما يحتاج شرحًا لم يكتمل بعد.",rn4:"ربما العمل مع فريقك.",cm1:"أهلًا بك! الشاي على حسابي. هل تبحث عن مصمّم، أو لديك ما تريد بناءه؟ تفضّل واحكِ لي.",cm2:"تحب أن ترى ما صمّمته؟",cmCard:"أعمال مختارة",cmCardM:"5 مشاريع عن قرب",cmView:"شاهد الأعمال",cm3:"راسلني على",cm4:"أو اكتب طلبك على الورقة.",cCopy:"انسخ البريد الإلكتروني",cCopied:"تم نسخ البريد",cDear:"ماذا تطلب؟ ملاحظة، سؤال…",cFrom:"من:",cEm:"بريدك الإلكتروني",cSend:"أرسل الطلب",cOk1:"وصل طلبك، شكرًا لك!",cNo1:"لم تُرسل بعد. تبقّت خطوة:",cStampF:"مسودة",cOk2:"سيفتح تطبيق البريد ورسالتك جاهزة للإرسال. وإن لم يفتح، راسلني على",cOk2d:"أقرأ كل رسالة. وإن تركت بريدك سأرد عليك هناك.",cAgain:"اكتب رسالة أخرى",cStamp:"وصل",cErrEm:"يبدو أن البريد الإلكتروني غير صحيح.",cHint:"اكتب بضع كلمات أولًا",cCopyMsg:"انسخ رسالتي",cCopiedMsg:"تم النسخ",cSnd:"الصوت",cSndHint:"اضغط لتشغيل الصوت",cdName:"الاسم",cdNameV:"عبدالرحمن العفيفي",cdMail:"البريد",cdWork:"الأعمال",cdWorkV:"شاهد الأعمال المختارة ←",cdPlace:"المقر",cdPlaceV:"القاهرة، مصر",ctArt:"رسمة بخط اليد لي مع سمّاعات رأس وحاسوب، وقطّة وكوب شاي",cSub:"رسالة من موقعك",ntFold:"اطوِ الرسالة",cdWa:"واتساب",vList:"عرض قائمة",vGrid:"عرض شبكة",awT:"كل الأعمال",awS:"تطبيقات ومواقع ولوحات تحكم صمّمتُها لعملاء من مجالات مختلفة.",fAll:"الكل",fMob:"جوال",fWeb:"ويب",fDash:"لوحات التحكم",tM:"تطبيق جوال",tW:"موقع إلكتروني",tD:"لوحة تحكم",tL:"صفحة هبوط",awPS:"دراسة حالة",cdWaV:"أرسل لي رسالة ↗",ftMade:"تصميم عبدالرحمن.",ftTop:"العودة للأعلى ↑",tipLight:"اسحب السلسلة لإضاءة المكان",
   tag:`أنا عبدالرحمن، مصمم منتجات أتولّى تصميم <em>الميزة كاملةً</em> من أول فكرة حتى التسليم، بالعربية والإنجليزية.`,
-  copy:`<p>أصمّم <span class="chip">${ICO_M}تطبيقات الجوال</span> <span class="nw">و<span class="chip">${ICO_D}لوحات التحكم</span></span> <span class="nw">و<span class="chip">${ICO_W}المواقع الإلكترونية</span></span> لعملاء في <span class="nw">مصر 🇪🇬</span> <span class="nw">والسعودية 🇸🇦</span> <span class="nw">والكويت 🇰🇼</span> <span class="nw">والأردن 🇯🇴</span> <span class="nw">وكندا 🇨🇦.</span> أعمل إلى جانب مديري المنتج والمطوّرين، وأتحمّل مسؤولية مسارات الاستخدام كاملة، لا الشاشات وحدها.</p>
-  <p>كل ما أبنيه يعيش في نظام تصميم واحد يعمل بالعربية والإنجليزية، وفي الوضعين الفاتح والداكن، فاتجاه الكتابة من اليمين إلى اليسار قرار تصميمي لا إصلاح لاحق. وأدمج الذكاء الاصطناعي في سير عملي لأنجز أسرع. <span class="nw">أما القرارات فتبقى لي.</span> <button class="poke" id="poke">اسحب سلسلة المصباح</button> لترى ذلك.</p>`}
+  copy:`<p>أصمّم <span class="chip">${ICO_M}تطبيقات الجوال</span> <span class="nw">و<span class="chip">${ICO_D}لوحات التحكم</span></span> <span class="nw">و<span class="chip">${ICO_W}المواقع الإلكترونية</span></span> لعملاء في <span class="nw">مصر 🇪🇬</span> <span class="nw">والسعودية 🇸🇦</span> <span class="nw">والكويت 🇰🇼</span> <span class="nw">والأردن 🇯🇴</span> <span class="nw">وكندا 🇨🇦.</span> أعمل إلى جانب مديري المنتج والمطوّرين، وأتحمّل مسؤولية مسارات الاستخدام كاملة، <span class="nw">لا الشاشات وحدها.</span></p>
+  <p>كل ما أبنيه يعيش في نظام تصميم واحد يعمل بالعربية والإنجليزية، وفي الوضعين الفاتح والداكن، فاتجاه الكتابة من اليمين إلى اليسار قرار تصميمي <span class="nw">لا إصلاح لاحق.</span> وأدمج الذكاء الاصطناعي في سير عملي لأنجز أسرع. <span class="nw">أما القرارات فتبقى لي.</span> <span class="nw"><button class="poke" id="poke">اسحب سلسلة المصباح</button> لترى ذلك.</span></p>`}
 };
 const GREETS={en:[["Hello,","English"],["أهلًا،","Arabic"],["Bonjour,","French"],["Hola,","Spanish"],["こんにちは、","Japanese"],["Ciao,","Italian"],["안녕하세요,","Korean"],["Hallo,","German"],["Olá,","Portuguese"],["你好，","Chinese"],["Merhaba,","Turkish"],["Привет,","Russian"],["नमस्ते,","Hindi"]],
  ar:[["أهلًا،","العربية"],["Hello,","الإنجليزية"],["Bonjour,","الفرنسية"],["Hola,","الإسبانية"],["こんにちは、","اليابانية"],["Ciao,","الإيطالية"],["안녕하세요,","الكورية"],["Hallo,","الألمانية"],["Olá,","البرتغالية"],["你好，","الصينية"],["Merhaba,","التركية"],["Привет,","الروسية"],["नमस्ते,","الهندية"]]};
 
+{const g=document.getElementById("clGrid");if(g&&window.ResizeObserver){let lc=0;new ResizeObserver(()=>{const c=getComputedStyle(g).gridTemplateColumns.split(" ").length;if(c!==lc){lc=c;clDots()}}).observe(g)}}
 function clDots(){const g=$("#clGrid");if(!g)return;g.querySelectorAll(".cl-dot").forEach(d=>d.remove());
  const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length,units=g.children.length+1,rows=Math.ceil(units/cols);
  for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){const d=document.createElement("i");d.className="cl-dot";d.style.left=(c/cols*100)+"%";d.style.top=(r/rows*100)+"%";g.appendChild(d)}}
@@ -1364,7 +1370,7 @@ function pgGo(i,o={}){if(i===pgI&&!o.force)return;if(pgSeen&&i!==pgI)SFX.note(i)
  document.querySelectorAll(".pg-tab").forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1});
  if(!o.keep)pgTx=pgX(i);if(!pgRaf)pgRaf=requestAnimationFrame(pgTick);pgSwap(i,o.first)}
 function pgRender(){const E=I18N[lang].pgEras,tb=$("#pgTabs");if(!tb)return;tb.setAttribute("aria-label",I18N[lang].pgEraLbl);
- tb.innerHTML=E.map((e,i)=>`<button type="button" class="pg-tab" role="tab" aria-selected="${i===pgI}" tabindex="${i===pgI?0:-1}" style="left:${pgX(i)/PG_W*100}%" data-i="${i}"><span>${e[0]}</span><span class="y">${e[1]}</span></button>`).join("");
+ tb.innerHTML=E.map((e,i)=>`<button type="button" class="pg-tab" role="tab" aria-selected="${i===pgI}" tabindex="${i===pgI?0:-1}" style="left:${pgX(i)/PG_W*100}%" data-i="${i}"><span>${e[0]}</span>${e[1]?`<span class="y">${e[1]}</span>`:""}</button>`).join("");
  tb.querySelectorAll(".pg-tab").forEach(b=>{b.addEventListener("click",()=>pgGo(+b.dataset.i));b.addEventListener("keydown",e=>{const rtl=lang==="ar";let n=pgI;if(e.key==="ArrowRight")n+=rtl?-1:1;else if(e.key==="ArrowLeft")n+=rtl?1:-1;else if(e.key==="Home")n=0;else if(e.key==="End")n=2;else return;e.preventDefault();n=Math.max(0,Math.min(2,n));pgGo(n);tb.querySelectorAll(".pg-tab")[n].focus()})});
  $("#pgTl").style.setProperty("--era",PG_ERAS[pgI].c);pgCx=pgTx=pgX(pgI);pgDraw();
  const st=$("#pgStage");st.innerHTML=pgSlots(pgI);if(pgSeen){st.querySelectorAll(".pz-fl").forEach(e=>e.style.opacity=1)}else if(REDUCED){st.querySelectorAll(".pz-fl").forEach(e=>e.style.opacity=1)}}
@@ -1375,10 +1381,10 @@ function pgRender(){const E=I18N[lang].pgEras,tb=$("#pgTabs");if(!tb)return;tb.s
  tr.addEventListener("pointerdown",e=>{pgDrag=true;tr.setPointerCapture(e.pointerId);const x=Math.max(lo(),Math.min(hi(),tx(e)));pgTx=x;pgGo(near(x),{keep:true})});
  const tl=$("#pgTl");tl.addEventListener("pointermove",e=>{if(!pgDrag&&e.pointerType!=="mouse")return;const x=Math.max(lo(),Math.min(hi(),tx(e)));pgTx=x;if(!pgRaf)pgRaf=requestAnimationFrame(pgTick);pgGo(near(x),{keep:true})});
  tl.addEventListener("pointerleave",e=>{if(pgDrag||e.pointerType!=="mouse")return;pgTx=pgX(pgI);if(!pgRaf)pgRaf=requestAnimationFrame(pgTick)});const up=()=>{if(!pgDrag)return;pgDrag=false;pgTx=pgX(pgI);if(!pgRaf)pgRaf=requestAnimationFrame(pgTick)};tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up)})();
-function ctUpd(){const L=I18N[lang],loc=lang==="ar"?"ar-EG":"en-GB",now=new Date();
+function ctUpd(){const L=I18N[lang],loc=lang==="ar"?"ar-EG-u-nu-latn":"en-GB",now=new Date(),tz="Africa/Cairo";
  const y=$("#ftY");if($("#ftY2"))$("#ftY2").textContent="© "+now.getFullYear()+" "+(lang==="ar"?"عبدالرحمن العفيفي":"Abdelrahman Elafifey");if(y)y.textContent="© "+now.getFullYear()+" "+(lang==="ar"?"عبدالرحمن العفيفي":"Abdelrahman Elafifey");
- const d=$("#ntDate");if(d)d.textContent=now.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"})+(lang==="ar"?"، ":", ")+now.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"});
- const p=$("#ntPmTime");if(p)p.textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+ const d=$("#ntDate");if(d)d.textContent=now.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric",timeZone:tz})+(lang==="ar"?"، ":", ")+now.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit",timeZone:tz});
+ const p=$("#ntPmTime");if(p)p.textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:tz})}
 (function(){const st=$("#ntStage");if(!st)return;
  const sv=$("#ntStampSvg");let holes="";for(let x=6;x<=74;x+=8){holes+=`<circle cx="${x}" cy="0" r="2.6"/><circle cx="${x}" cy="100" r="2.6"/>`}for(let y=6;y<=94;y+=8){holes+=`<circle cx="0" cy="${y}" r="2.6"/><circle cx="80" cy="${y}" r="2.6"/>`}
  sv.innerHTML=`<defs><mask id="stm"><rect width="80" height="100" fill="#fff"/><g fill="#000">${holes}</g></mask><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C46B"/><stop offset=".55" stop-color="#E9783F"/><stop offset="1" stop-color="#9B3A5C"/></linearGradient></defs><g mask="url(#stm)"><rect width="80" height="100" fill="#FBF7EE"/><rect x="7" y="7" width="66" height="76" fill="url(#stg)"/><circle cx="52" cy="38" r="9" fill="#FFE29A" opacity=".95"/><path d="M7 66l16-20 16 20Z M26 66l12-15 12 15Z M44 66l9-11 9 11Z" fill="#5A1F3A"/><path d="M7 66h66v17H7Z" fill="#3A1530"/><path d="M14 74q8-3 14 0M40 77q8-3 14 0" stroke="#E9783F" stroke-width="1" fill="none" opacity=".7"/><path d="M34 71l8-12v12Z" fill="#FBF0DA"/><path d="M33 72h12l-2 3H35Z" fill="#2A0F25"/><text x="10" y="94" font-family="Geist Mono,monospace" font-weight="600" font-size="6.5" fill="#6B3A1E" letter-spacing=".8">EGYPT</text><text x="70" y="95" text-anchor="end" font-family="Instrument Serif,serif" font-size="13" fill="#6B3A1E">5</text></g>`;
@@ -1744,7 +1750,7 @@ const HOME=WORK.map((p,i)=>i).filter(i=>WORK[i].home);let wkI=0;const wkScr=$("#
 function screenHTML(p){return p.img?`<div class="scr-img" style="--h:${p.hue}"><img src="${p.img}" alt="${p.name}" draggable="false"></div>`:
  `<div class="scr-mock" style="--h:${p.hue}"><div class="mp"></div><div class="mp"></div><div class="mp"></div><span>${p.name}</span></div>`}
 function infoHTML(i){const p=WORK[i],d=p[lang],t=I18N[lang];
- return `<h3>${p.name}</h3><div class="yr">${d.role}${d.market?" · "+d.market:""}</div><p>${d.line}</p><button class="go" data-open="${i}">${t.wkOpen} ${ARR}</button>`}
+ return `<h3>${p.name}</h3><div class="yr">${d.role}${d.market?"\u00A0·\u00A0"+d.market:""}</div><p>${d.line}</p><button class="go" data-open="${i}">${t.wkOpen} ${ARR}</button>`}
 function ticks(){["#tkL","#tkR"].forEach(sel=>{const el=$(sel);if(!el.children.length)el.innerHTML="<i></i>".repeat(17);
  [...el.children].forEach((x,k)=>{const on=k===HOME.indexOf(wkI)*2+2;x.classList.toggle("on",on);x.style.setProperty("--w",(on?60:8+((k*37+wkI*53)%7)*7)+"px")})})}
 function renderWork(){const t=I18N[lang];{const c=$("#wkCnt");if(c)c.textContent=String(HOME.length).padStart(2,"0")}
