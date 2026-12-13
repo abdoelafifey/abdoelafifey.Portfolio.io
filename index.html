@@ -1092,6 +1092,7 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
 .cs-shots{--pd:clamp(20px,3vw,32px);padding:var(--pd)}
 .cs-shot{width:calc((100% + 2 * var(--pd) - 96px) / 4)}
 .pin,.cs-finds .pn{background:var(--accent)}
+@media (max-width:559px){.cs-finds{grid-template-columns:1fr}}
 @media (max-width:639px){
  .cs-figs.png,.cs-shots{--phm:min(152px,calc((100vw - 2 * var(--gutter) - 32px) / 2.3));flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:var(--s4)}
  .cs-figs.png::-webkit-scrollbar,.cs-shots::-webkit-scrollbar{display:none}
