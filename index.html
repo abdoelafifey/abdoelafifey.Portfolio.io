@@ -1158,13 +1158,148 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
 .cs-video video{cursor:pointer}
 /* lifecycle keeps its arrows on small screens and scrolls sideways */
 @media (max-width:759px){.cs-life-w{overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s2);scrollbar-width:none;overscroll-behavior-x:contain}.cs-life-w::-webkit-scrollbar{display:none}.cs-life-w .cs-life{min-width:680px}}
+
+/* design systems page */
+#syspage{display:none}
+html.route-sys #syspage{display:block}
+html.route-sys #home,html.route-sys #allw,html.route-sys .case{display:none}
+.sp{position:relative;z-index:2;padding:calc(72px + clamp(48px,7vw,96px)) var(--ins) var(--sec)}
+.sp .cs-bc{margin-bottom:var(--s8)}
+.sp-h{font-family:var(--serif);font-size:clamp(40px,5vw,64px);line-height:1.15;letter-spacing:-.01em;font-weight:400;margin:0 0 var(--s4);text-wrap:balance}
+.sp-h em{color:var(--accent);font-style:italic}
+[lang="ar"] .sp-h em{font-style:normal;color:var(--accent-text)}
+.sp-lead{font-size:var(--t-body);line-height:1.65;color:var(--ink-2);max-width:60ch;margin:0 0 var(--s12);text-wrap:pretty}
+[lang="ar"] .sp-lead{line-height:1.95}
+.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
+.sp-card{position:relative;display:flex;flex-direction:column;gap:var(--s6);padding:var(--s8);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .25s,transform .25s var(--ease)}
+@media (hover:hover){.sp-card:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-3px)}}
+.sp-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sp-card .nm{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
+.sp-card .ln{margin:0;color:var(--ink-2);font-size:var(--t-body);line-height:1.6;max-width:44ch}
+[lang="ar"] .sp-card .ln{line-height:1.9}
+.sp-strip{display:flex;height:44px;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.sp-strip i{flex:1}
+.sp-mini{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.02em}
+[lang="ar"] .sp-mini{text-transform:none;letter-spacing:0;font-size:14px}
+.sp-mini b{color:var(--ink);font-weight:500}
+.sp-go{display:inline-flex;align-items:center;gap:8px;font:500 var(--t-ui) var(--sans);margin-top:auto}
+.sp-go svg{width:16px;height:16px}
+[dir="rtl"] .sp-go svg{transform:scaleX(-1)}
+.sp-sec{margin-top:var(--sec)}
+.sp-sec>h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.2;margin:0 0 var(--s3)}
+.sp-sec>p.d{color:var(--ink-2);font-size:var(--t-body);line-height:1.65;max-width:62ch;margin:0 0 var(--s8);text-wrap:pretty}
+[lang="ar"] .sp-sec>p.d{line-height:1.95}
+.sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sp-stats>div{padding:var(--s6) var(--s4);border-inline-start:1px solid var(--line)}
+.sp-stats>div:first-child{border-inline-start:0;padding-inline-start:0}
+.sp-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,56px);line-height:1}
+.sp-stats span{display:block;margin-top:var(--s2);font-size:var(--t-caption);color:var(--ink-3)}
+@media (max-width:640px){.sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-stats>div:nth-child(odd){border-inline-start:0;padding-inline-start:0}.sp-stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.sp-lay{display:flex;align-items:stretch;gap:var(--s3);flex-wrap:wrap}
+.sp-lay .b{flex:1 1 180px;padding:var(--s6);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sp-lay .b small{display:block;font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase}
+[lang="ar"] .sp-lay .b small{font-family:var(--sans);text-transform:none;font-size:14px}
+.sp-lay .b strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;margin:var(--s2) 0}
+.sp-lay .b span{font-size:var(--t-caption);color:var(--ink-2);line-height:1.5}
+.sp-lay .a{align-self:center;color:var(--ink-3);flex:0 0 auto}
+.sp-lay .a svg{width:20px;height:20px;display:block}
+[dir="rtl"] .sp-lay .a svg{transform:scaleX(-1)}
+@media (max-width:700px){.sp-lay .a{display:none}}
+.sp-cols{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.sp-cols span{padding:6px 12px;border-radius:99px;font:500 var(--t-caption) var(--mono);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.sp-cols span b{color:var(--ink);font-weight:500}
+.sp-sg{margin-bottom:var(--s8)}
+.sp-sg h4{margin:0 0 var(--s3);font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+[lang="ar"] .sp-sg h4{font-family:var(--sans);text-transform:none;font-size:14px;letter-spacing:0}
+.sp-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:var(--s3)}
+.sp-sw>div{border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+.sp-sw .c{height:60px;position:relative;background-image:linear-gradient(135deg,var(--l) 0 50%,var(--d) 50% 100%)}
+.sp-sw .c.one{background-image:none;background-color:var(--l)}
+.sp-sw .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;text-align:start}
+.sp-sw .t b{font:500 12px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.sp-sw .t span{font:400 11px var(--mono);color:var(--ink-3)}[lang="ar"] .sp-sw .t span{font-family:var(--sans);font-size:12px}[lang="ar"] .sp-sw .t span bdi{font:400 11px "Geist Mono",ui-monospace,monospace}
+.sp-tr{border-top:1px solid var(--line)}
+.sp-tr>div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) auto;gap:var(--s4);align-items:baseline;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.sp-tr .n{font:500 12px var(--mono);color:var(--ink-3);direction:ltr;text-align:start}
+.sp-tr .s{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.2;color:var(--ink)}
+.sp-tr .v{font:400 12px var(--mono);color:var(--ink-3);direction:ltr;white-space:nowrap}
+@media (max-width:640px){.sp-sp>div{grid-template-columns:116px minmax(0,1fr) 48px}.sp-tr>div{grid-template-columns:1fr auto;gap:var(--s2)}.sp-tr .n{grid-column:1/-1}}
+.sp-two>div{min-width:0}.sp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12)}
+@media (max-width:900px){.sp-two{grid-template-columns:1fr;gap:var(--s8)}}
+.sp-sp>div{display:grid;grid-template-columns:168px minmax(0,1fr) 52px;gap:var(--s3);align-items:center;padding:6px 0;direction:ltr}
+.sp-sp .n{font:500 12px var(--mono);color:var(--ink-3)}
+.sp-sp i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.sp-sp .v{font:400 12px var(--mono);color:var(--ink-3);text-align:end}
+.sp-rd{display:flex;flex-wrap:wrap;gap:var(--s4);direction:ltr}
+.sp-rd>div{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}
+.sp-rd i{display:block;width:64px;height:64px;background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sp-rd span{font:500 12px var(--mono);color:var(--ink-3)}
+.sp-rd em{font:400 11px var(--mono);color:var(--ink-3);font-style:normal}
+.sp-demo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--s12);align-items:start}
+@media (max-width:900px){.sp-demo{grid-template-columns:1fr;gap:var(--s8)}}
+.sp-ins{display:flex;flex-direction:column;gap:var(--s6)}
+.sp-tg{display:inline-flex;align-items:center;gap:var(--s3);align-self:flex-start;height:44px;padding:0 20px 0 14px;border-radius:99px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:500 var(--t-ui) var(--sans);cursor:pointer}
+.sp-tg i{width:30px;height:18px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sp-tg i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .2s var(--ease)}
+.sp-tg[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.sp-tg[aria-pressed="true"] i{background:var(--accent)}
+.sp-tg[aria-pressed="true"] i::after{transform:translateX(12px)}
+[dir="rtl"] .sp-tg[aria-pressed="true"] i::after{transform:translateX(-12px)}
+.sp-tg:focus-visible,.sp-pt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sp-pt{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sp-pt button{height:36px;padding:0 14px;border-radius:99px;background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);font:500 13px var(--sans);cursor:pointer;transition:box-shadow .2s,color .2s}
+.sp-pt button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+@media (hover:hover){.sp-pt button:hover{color:var(--ink)}}
+.sp-rd2{min-height:168px;padding:var(--s6);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sp-rd2 .e{color:var(--ink-3);font-size:var(--t-body);line-height:1.6;margin:0}
+[lang="ar"] .sp-rd2 .e{line-height:1.9}
+.sp-rd2 h5{margin:0 0 var(--s4);font-family:var(--serif);font-weight:400;font-size:24px}
+.sp-rd2 dl{margin:0;display:flex;flex-direction:column;gap:var(--s3)}
+.sp-rd2 dt{font:500 13px var(--mono);color:var(--ink);text-align:start;overflow-wrap:anywhere}
+.sp-rd2 dd{margin:2px 0 0;font:400 12px var(--mono);color:var(--ink-3);text-align:start}[lang="ar"] .sp-rd2 dd{font-family:var(--sans);font-size:13px}[lang="ar"] .sp-rd2 dd bdi{font:400 12px "Geist Mono",ui-monospace,monospace}
+.sp-rd2 .sq{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px var(--line)}
+.sp-nx{display:flex;gap:var(--s3);flex-wrap:wrap}
+/* demo phone */
+.dm{--k-frame:#1A1917;width:300px;max-width:100%;margin-inline:auto;background:var(--k-bg);color:var(--k-t1);border-radius:40px;border:7px solid var(--k-frame);padding:18px 16px 22px;font-family:var(--sans);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:background .3s,color .3s}
+[data-theme="dark"] .dm{--k-frame:#34322E}
+.dm [data-p]{transition:outline-color .15s}
+.sp-demo.on .dm [data-p]{cursor:pointer}
+@media (hover:hover){.sp-demo.on .dm [data-p]:hover{outline:2px dashed var(--accent);outline-offset:2px}}
+.dm .sel{outline:2px solid var(--accent)!important;outline-offset:2px}
+.dm-bar{display:flex;align-items:center;justify-content:space-between;font:500 11px var(--mono);color:var(--k-t2);direction:ltr}
+.dm-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dm-hd b{font-size:18px;font-weight:600;line-height:1.3}
+.dm-hd svg{width:20px;height:20px;color:var(--k-t2);flex:none}
+.dm-card{background:var(--k-surf);border-radius:var(--k-r);box-shadow:inset 0 0 0 1px var(--k-bd);padding:12px;display:flex;flex-direction:column;gap:10px}
+.dm-img{height:112px;border-radius:calc(var(--k-r) - 2px);background:var(--k-brs);display:flex;align-items:center;justify-content:center;color:var(--k-pri)}
+.dm-img svg{width:84px;height:auto}
+.dm-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dm-ti{font-size:16px;font-weight:600;line-height:1.3;margin:0}
+.dm-sub{font-size:13px;color:var(--k-t2);line-height:1.4;margin:0}
+.dm-pr{font-size:16px;font-weight:700;color:var(--k-t-brand)}
+.dm-pr small{font-size:12px;font-weight:500;color:var(--k-t3)}
+.dm-bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--k-oks);color:var(--k-ok)}
+.dm-bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dm-btn{display:flex;align-items:center;justify-content:center;height:var(--k-bh);border-radius:var(--k-r);background:var(--k-pri);color:var(--k-on);font-size:15px;font-weight:600}
+.dm-in{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:calc(var(--k-r) - 2px);box-shadow:inset 0 0 0 1px var(--k-bd);color:var(--k-t3);font-size:14px}
+.dm-in svg{width:18px;height:18px}
+.dm-bar2{height:8px;border-radius:99px;background:var(--k-mut);overflow:hidden}
+.dm-bar2 i{display:block;height:100%;width:58%;background:var(--k-slots);border-radius:99px;margin-inline-end:auto}
+.dm-glass{box-shadow:inset 0 0 0 1px var(--k-glassb),0 4px 16px rgba(0,0,0,.07)!important;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:99px;background:var(--k-glass);box-shadow:inset 0 0 0 1px var(--k-glassb);font-size:13px;color:var(--k-t1)}
+.dm-glass svg{width:16px;height:16px;color:var(--k-slots)}
+.dm-w{--k-r:12px;--k-bh:48px;--k-bg:#FFFFFF;--k-surf:#FFFFFF;--k-t1:#111827;--k-t2:#4B5565;--k-t3:#9CA3AF;--k-bd:#E5E7EB;--k-pri:#5C2FA2;--k-on:#FFFFFF;--k-t-brand:#4C2588;--k-brs:#F7F5FA;--k-ok:#16A34A;--k-oks:#ECFDF5}
+[data-theme="dark"] .dm-w{--k-bg:#0A0F1A;--k-surf:#111827;--k-t1:#F9FAFB;--k-t2:#9CA3AF;--k-t3:#6B7280;--k-bd:#374151;--k-pri:#885ECA;--k-on:#FFFFFF;--k-t-brand:#B197D8;--k-brs:#1F0E3A;--k-ok:#16A34A;--k-oks:#156534}
+[data-theme="dark"] .dm-w .dm-bd{color:#ECFDF5}
+.dm-p{--k-r:14px;--k-bh:52px;--k-bg:#FFFFFF;--k-surf:#FFFFFF;--k-t1:#0A0A0A;--k-t2:#4F574B;--k-t3:#666E61;--k-bd:#E1E5DC;--k-pri:#62A112;--k-on:#0A0A0A;--k-t-brand:#3F7310;--k-brs:#E8F3D9;--k-ok:#0B7A55;--k-oks:#E2F4EC;--k-mut:#E9ECE5;--k-slots:#1B64D0;--k-glass:rgba(255,255,255,.62);--k-glassb:rgba(255,255,255,.75)}
+[data-theme="dark"] .dm-p{--k-bg:#0B0D0A;--k-surf:#151813;--k-t1:#F2F4EF;--k-t2:#AAB2A4;--k-t3:#8D9587;--k-bd:#2D3329;--k-pri:#80BA36;--k-on:#0A0A0A;--k-t-brand:#8FCB4E;--k-brs:#1E2C12;--k-ok:#3CC48F;--k-oks:#11291F;--k-mut:#252A21;--k-slots:#5A9BFF;--k-glass:rgba(28,32,25,.62);--k-glassb:rgba(255,255,255,.1)}
+.dm-p{background-image:radial-gradient(120% 60% at 80% 0%,var(--k-brs),transparent 70%)}
 </style>
 </head>
 <body>
 <div class="cone" aria-hidden="true"></div>
 <header id="hdr">
   <a class="sig" href="#" id="sig" aria-label="Abdelrahman Elafifey" data-i18n-aria="aSig"><img class="wm en l" src="assets/50b18efa9da7.png" alt="Abdelrahman Elafifey"><img class="wm en d" src="assets/ceb9c4532ff8.png" alt="" aria-hidden="true"><img class="wm ar l" src="assets/51ca9100bdb7.png" alt="عبدالرحمن العفيفي"><img class="wm ar d" src="assets/471df07cce33.png" alt="" aria-hidden="true"></a>
-  <nav><a href="#/work" data-i18n="work"></a><a href="#about" data-i18n="about"></a><a href="#contact" data-i18n="contact"></a></nav>
+  <nav><a href="#/work" data-i18n="work"></a><a href="#/systems" data-i18n="systems"></a><a href="#about" data-i18n="about"></a><a href="#contact" data-i18n="contact"></a></nav>
   <div class="hdr-r">
     <a class="res" href="Abdelrahman_Elafifey_CV.pdf" target="_blank" rel="noopener" data-i18n="resume"></a>
     <span class="clock" data-clock></span>
@@ -1173,7 +1308,7 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Menu" data-i18n-aria="menu"><i></i><span data-i18n="menu"></span></button>
   </div>
   <div class="sheet" id="sheet">
-    <a href="#/work" data-i18n="work"></a><a href="#about" data-i18n="about"></a><a href="#contact" data-i18n="contact"></a><a href="Abdelrahman_Elafifey_CV.pdf" target="_blank" rel="noopener" data-i18n="resume"></a>
+    <a href="#/work" data-i18n="work"></a><a href="#/systems" data-i18n="systems"></a><a href="#about" data-i18n="about"></a><a href="#contact" data-i18n="contact"></a><a href="Abdelrahman_Elafifey_CV.pdf" target="_blank" rel="noopener" data-i18n="resume"></a>
     <span class="clock" data-clock></span>
   </div>
 </header>
@@ -1345,6 +1480,7 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
  <div class="wp-c"><div class="aw-in" id="awIn"></div>
  <div class="ct-ft"><p style="margin:0"><span data-i18n="ftMade"></span><br><span id="ftY2"></span></p><a href="#awTitle" data-i18n="ftTop"></a></div></div>
 </div>
+<div class="sp" id="syspage" role="main" aria-labelledby="spTitle"><div id="dspIn"></div></div>
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" tabindex="-1">
   <nav class="cs-idx" id="csIdx" aria-label="Sections" data-i18n-aria="aSec" hidden></nav>
   <div class="case-in" id="caseIn"></div>
@@ -1355,13 +1491,13 @@ const ICO_M=`<svg viewBox="0 0 16 16" fill="none"><rect x="4.5" y="1.5" width="7
 const ICO_D=`<svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="2.5" width="13" height="11" rx="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6h13M6 6v7.5" stroke="currentColor" stroke-width="1.4"/></svg>`;
 const ICO_W=`<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.4"/><path d="M1.7 8h12.6M8 1.7c2 2 2.6 4 2.6 6.3S10 12.3 8 14.3C6 12.3 5.4 10.3 5.4 8S6 3.7 8 1.7Z" stroke="currentColor" stroke-width="1.4"/></svg>`;
 const I18N={
- en:{sig:"Abdelrahman",work:"Work",about:"About",contact:"Contact",resume:"Résumé",menu:"Menu",cta:"Let’s work together",status:"Open to product design roles, in Egypt or abroad",
+ en:{sig:"Abdelrahman",work:"Work",systems:"Systems",about:"About",contact:"Contact",resume:"Résumé",menu:"Menu",cta:"Let’s work together",status:"Open to product design roles, in Egypt or abroad",
   cur:"Currently designing at",role:"Product Designer",since:"2025 — now",drag:"Drag",ph:"Your photo here",city:"Cairo",
   tipDark:"Pull to call it a night",aLang:"Switch language",aSig:"Abdelrahman Elafifey",aChain:"Pull to switch light and dark mode",aFace:"Abdelrahman, cartoon portrait with glasses",aSec:"Sections",aQm:"Decrease quantity",aQp:"Increase quantity",wkEb:"Selected work",wkHint:"Pick a disk",wkHintT:"Tap a disk",wkAll:"See all work",wkOpen:"Open case study",wkMore:"All work",cRole:"Role",cPlat:"Platform",cMarket:"Market",cOverview:"Overview",cClose:"Close",clEb:"Worked with",clTitle:"Companies & products I’ve worked with",clSeat:"This seat’s saved for you.",xpEb:"Experience",xpTitle:"Product design, in-house and freelance",xp1d:"Jan 2025 — Now",xp1m:"Product Designer · Cairo · Full-time",xp1t:"I design mobile apps, dashboards and web products end to end, from requirements to implementation-ready interfaces. I build and maintain design systems, with components, tokens and interaction patterns, and work with product managers and developers on Arabic and English, RTL-ready experiences.",xp2d:"2024 — Now",xp2n:"Freelance",xp2m:"Product Designer · Alongside full-time work",xp2t:"Product design for independent clients: TAXA, Power Hives (mobile app, web and dashboards), Mithlath, and ProTeam (app and landing page).",xp3d:"Jun 2024 — Jan 2025",xp3m:"UI/UX Designer · Mansoura · Full-time",xp3t:"I designed mobile and web experiences for client projects across different business domains, from user flows and wireframes to prototypes and high-fidelity UI, and contributed reusable UI patterns.",xp4d:"Sep 2021 — Jul 2025",xp4n:"Mansoura University",xp4m:"Bachelor’s degree in Computer Science",pgTitle:"A few <em>polaroids</em>",pgD:"A few frames of my own. Slide along the line below to flip through the eras.",pzCap:"Caption goes here",pgEras:[["Childhood",""],["College","2021"],["Lately",""]],pgEraLbl:"Eras, from childhood to now",ntTitle:"I wrote you <em>something</em>",ntD:"Airmail, from Cairo: a small release note about me. Break the seal.",syTitle:"What people <em>say</em>",syD:"A few notes from the people I’ve worked with.",syLbl:"Testimonials",syPrev:"Previous",syNext:"Next",sySample:"Sample",ntSeal:"Break the seal",ntTo:"To: you, reading this",ntMono:"A",ntHint:"Tap the seal",ntHint2:"Tap the envelope to fold it back",ntHintC:"Click the seal",ntHint2C:"Click the envelope to fold it back",ntHey:"Hey you,",ntP1:"Thanks for scrolling all the way down here. Most people don’t, so you’re already my favorite kind of visitor.",ntP2:"I’m a product designer. I like the quiet parts of a product: the empty state that explains itself, the form that remembers you, the screen that never needs a manual.",ntP3:"I design websites, mobile apps and dashboards, and lately I bring AI into my workflow to move faster without losing the care.",ntP4:"If that sounds like your team, I’d love to hear from you.",ntSignoff:"Always learning,",ntName:"— Abdelrahman",ctH:"Pull up a chair?",cOrder:"ORDER",cTable:"Table 05",rnT:"What’s new about me",rnNew:"New",rnImp:"Improved",rnFix:"Fixed",rnNext:"Next",rn1:"Product designer in Cairo, designing websites, mobile apps and dashboards.",rn2:"AI in my workflow, to move faster without losing the care.",rn3:"Screens that need a manual. If it needs explaining, it isn’t finished.",rn4:"Maybe working with your team.",cm1:"Ahlan! The tea’s on me. Hiring, or got something to build? Pull up a chair and tell me about it.",cm2:"Want to see what I’ve made?",cmCard:"Selected work",cmCardM:"{n} projects, up close",cmView:"View work",cm3:"Email me at",cm4:"Or write your order on the slip.",cCopy:"Copy email address",cCopied:"Email copied",cDear:"What can I get you? A note, a question…",cFrom:"From:",cEm:"your@email.com",cSend:"Place order",cOk1:"Order received, thank you!",cNo1:"Not sent yet. One more step:",cStampF:"DRAFT",cOk2:"Your email app should open with it ready to send. If it doesn’t, write to",cOk2d:"I read every note. If you left your email, I’ll write back there.",cAgain:"Write another",cStamp:"RECEIVED",cErrEm:"That email doesn’t look right.",cHint:"Write a few words first",cCopyMsg:"Copy my message",cCopiedMsg:"Copied",cSnd:"Sound",cSndHint:"Tap for sound",cdName:"Name",cdNameV:"Abdelrahman Elafifey",cdMail:"Mail",cdWork:"Work",cdWorkV:"See selected work →",cdPlace:"Based in",cdPlaceV:"Cairo, Egypt",ctArt:"A hand-drawn doodle of me with headphones and a laptop, a cat and a glass of tea",cSub:"A note from your portfolio",ntFold:"Fold it back",cdWa:"WhatsApp",vList:"List view",vGrid:"Grid view",awT:"All work",awS:"Apps, websites and dashboards I have designed, across clients and industries.",fAll:"All",fMob:"Mobile",fWeb:"Web",fDash:"Dashboards",tM:"Mobile app",tW:"Website",tD:"Dashboard",tL:"Landing page",awPS:"Case study",cdWaV:"Send a message ↗",ftMade:"Designed by Abdelrahman.",ftTop:"Back to top ↑",tipLight:"Pull to turn the lights on",
   tag:`I’m Abdelrahman, a product designer who owns <em>features end to end</em>, in Arabic and English.`,
   copy:`<p>I design <span class="nw"><span class="chip">${ICO_M}mobile apps</span></span> <span class="nw"><span class="chip">${ICO_D}dashboards</span></span> and <span class="nw"><span class="chip">${ICO_W}websites</span></span> for clients in <span class="nw">Egypt 🇪🇬,</span> <span class="nw">Saudi Arabia 🇸🇦,</span> <span class="nw">Kuwait 🇰🇼,</span> <span class="nw">Jordan 🇯🇴</span> and <span class="nw">Canada 🇨🇦.</span> I work alongside product managers and developers, and I own the flows, not only the screens.</p>
   <p>Everything lives in one design system that works in Arabic and English, light and dark, so right-to-left is a design decision, not a patch. I bring AI into my workflow to move faster. <span class="nw">The decisions stay mine.</span> <button class="poke" id="poke">Pull the lamp</button> to see it switch.</p>`},
- ar:{sig:"عبدالرحمن",work:"الأعمال",about:"نبذة عني",contact:"تواصل",resume:"السيرة الذاتية",menu:"القائمة",cta:"لنعمل معًا",status:"متاح لفرص تصميم المنتجات، داخل مصر أو خارجها",
+ ar:{sig:"عبدالرحمن",work:"الأعمال",systems:"الأنظمة",about:"نبذة عني",contact:"تواصل",resume:"السيرة الذاتية",menu:"القائمة",cta:"لنعمل معًا",status:"متاح لفرص تصميم المنتجات، داخل مصر أو خارجها",
   cur:"أعمل حاليًا في",role:"مصمم منتجات",since:"منذ 2025",drag:"اسحب",ph:"مكان صورتك",city:"القاهرة",
   tipDark:"اسحب السلسلة لإطفاء الضوء",aLang:"تغيير اللغة",aSig:"عبدالرحمن العفيفي",aChain:"اسحب السلسلة للتبديل بين الوضعين الفاتح والداكن",aFace:"عبدالرحمن، صورة كرتونية بنظارة",aSec:"أقسام الصفحة",aQm:"إنقاص الكمية",aQp:"زيادة الكمية",wkEb:"أعمال مختارة",wkHint:"اختر قرصًا",wkHintT:"اضغط على قرص",wkAll:"عرض كل الأعمال",wkOpen:"عرض دراسة الحالة",wkMore:"كل الأعمال",cRole:"الدور",cPlat:"المنصة",cMarket:"السوق",cOverview:"نظرة عامة",cClose:"إغلاق",clEb:"عملتُ مع",clTitle:"شركات ومنتجات عملتُ معها",clSeat:"هذا المقعد محجوز لك.",xpEb:"الخبرة",xpTitle:"تصميم المنتجات، داخل الشركات ومستقلًّا",xp1d:"يناير 2025 — الآن",xp1m:"مصمم منتجات · القاهرة · دوام كامل",xp1t:"أصمّم تطبيقات الجوال ولوحات التحكم ومنتجات الويب من تحليل المتطلبات حتى واجهات جاهزة للتنفيذ. أبني أنظمة التصميم وأطوّرها بمكوّناتها ورموزها وأنماط تفاعلها، وأعمل مع مديري المنتج والمطوّرين على تجارب تدعم العربية والإنجليزية واتجاه الكتابة من اليمين إلى اليسار.",xp2d:"2024 — الآن",xp2n:"عمل حر",xp2m:"مصمم منتجات · إلى جانب العمل بدوام كامل",xp2t:"تصميم منتجات لعملاء مستقلين: <bdi>TAXA</bdi>، و<bdi>Power Hives</bdi> (التطبيق والموقع ولوحات التحكم)، و<bdi>Mithlath</bdi>، و<bdi>ProTeam</bdi> (التطبيق وصفحة الهبوط).",xp3d:"يونيو 2024 — يناير 2025",xp3m:"مصمم تجربة وواجهة المستخدم · المنصورة · دوام كامل",xp3t:"صمّمتُ تجارب للجوال والويب لمشاريع عملاء في مجالات مختلفة، من مسارات الاستخدام والمخططات الأولية إلى النماذج التفاعلية والواجهات عالية الدقة، وأسهمتُ في أنماط واجهة قابلة لإعادة الاستخدام.",xp4d:"سبتمبر 2021 — يوليو 2025",xp4n:"جامعة المنصورة",xp4m:"بكالوريوس علوم الحاسب",pgTitle:"لقطات <em>بولارويد</em>",pgD:"بعض اللقطات من حياتي. اسحب على الخط أدناه لتتنقّل بين المراحل.",pzCap:"مكان التعليق",pgEras:[["الطفولة",""],["الجامعة","2021"],["مؤخرًا",""]],pgEraLbl:"المراحل، من الطفولة إلى اليوم",ntTitle:"كتبتُ لك <em>شيئًا</em>",ntD:"بريد جوّي من القاهرة: ملاحظات إصدار صغيرة عنّي. اكسر الختم.",syTitle:"ماذا يقول <em>الناس</em>",syD:"بضع كلمات ممن عملتُ معهم.",syLbl:"آراء",syPrev:"السابق",syNext:"التالي",sySample:"نموذج",ntSeal:"اكسر الختم",ntTo:"إلى: من يقرأ هذا",ntMono:"ع",ntHint:"المس الختم",ntHint2:"المس الظرف لطيّ الرسالة",ntHintC:"انقر على الختم",ntHint2C:"انقر على الظرف لطيّ الرسالة",ntHey:"أهلًا بك،",ntP1:"شكرًا لأنك تابعتَ التمرير حتى هنا؛ فقليلون يفعلون، وهذا يجعلك من أحبّ الزوّار إليّ.",ntP2:"أنا مصمّم منتجات، وأحبّ الجوانب الهادئة في أي منتج: الحالة الفارغة التي تشرح نفسها، والنموذج الذي يتذكّرك، والشاشة التي لا تحتاج إلى دليل.",ntP3:"أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم، وأستعين أخيرًا بالذكاء الاصطناعي في عملي لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",ntP4:"إن كان هذا ما يبحث عنه فريقك، فيسعدني أن أسمع منك.",ntSignoff:"بكل ودّ،",ntName:"— عبدالرحمن",ctH:"تفضّل بالجلوس؟",cOrder:"طلب",cTable:"طاولة 05",rnT:"الجديد عنّي",rnNew:"جديد",rnImp:"تحسين",rnFix:"إصلاح",rnNext:"قادم",rn1:"مصمّم منتجات في القاهرة، أصمّم مواقع وتطبيقات جوّال ولوحات تحكّم.",rn2:"الذكاء الاصطناعي في عملي، لأتحرّك أسرع دون أن أفقد العناية بالتفاصيل.",rn3:"الشاشات التي تحتاج إلى دليل. ما يحتاج شرحًا لم يكتمل بعد.",rn4:"ربما العمل مع فريقك.",cm1:"أهلًا بك! الشاي على حسابي. هل تبحث عن مصمّم، أو لديك ما تريد بناءه؟ تفضّل واحكِ لي.",cm2:"هل تحب أن ترى ما صمّمته؟",cmCard:"أعمال مختارة",cmCardM:"{n} مشاريع عن قرب",cmView:"شاهد الأعمال",cm3:"راسلني على",cm4:"أو اكتب طلبك على الورقة.",cCopy:"انسخ البريد الإلكتروني",cCopied:"تم نسخ البريد",cDear:"ماذا تطلب؟ ملاحظة، سؤال…",cFrom:"من:",cEm:"بريدك الإلكتروني",cSend:"أرسل الطلب",cOk1:"وصل طلبك، شكرًا لك!",cNo1:"لم تُرسل بعد. تبقّت خطوة:",cStampF:"مسودة",cOk2:"سيفتح تطبيق البريد ورسالتك جاهزة للإرسال. وإن لم يفتح، راسلني على",cOk2d:"أقرأ كل رسالة. وإن تركت بريدك سأرد عليك هناك.",cAgain:"اكتب رسالة أخرى",cStamp:"وصل",cErrEm:"يبدو أن البريد الإلكتروني غير صحيح.",cHint:"اكتب بضع كلمات أولًا",cCopyMsg:"انسخ رسالتي",cCopiedMsg:"تم النسخ",cSnd:"الصوت",cSndHint:"اضغط لتشغيل الصوت",cdName:"الاسم",cdNameV:"عبدالرحمن العفيفي",cdMail:"البريد",cdWork:"الأعمال",cdWorkV:"شاهد الأعمال المختارة ←",cdPlace:"المقر",cdPlaceV:"القاهرة، مصر",ctArt:"رسمة بخط اليد لي مع سمّاعات رأس وحاسوب، وقطّة وكوب شاي",cSub:"رسالة من موقعك",ntFold:"اطوِ الرسالة",cdWa:"واتساب",vList:"عرض قائمة",vGrid:"عرض شبكة",awT:"كل الأعمال",awS:"تطبيقات ومواقع ولوحات تحكم صمّمتُها لعملاء من مجالات مختلفة.",fAll:"الكل",fMob:"جوال",fWeb:"ويب",fDash:"لوحات التحكم",tM:"تطبيق جوال",tW:"موقع إلكتروني",tD:"لوحة تحكم",tL:"صفحة هبوط",awPS:"دراسة حالة",cdWaV:"أرسل لي رسالة ↗",ftMade:"تصميم عبدالرحمن.",ftTop:"العودة للأعلى ↑",tipLight:"اسحب السلسلة لإضاءة المكان",
   tag:`أنا عبدالرحمن، مصمم منتجات أتولّى تصميم <em>الميزة كاملةً</em> من أول فكرة حتى التسليم، بالعربية والإنجليزية.`,
@@ -1591,7 +1727,7 @@ function render(first){const t=I18N[lang];root.lang=lang;root.dir=lang==="ar"?"r
   [$("#tag"),$("#copy")].forEach(e=>e.animate([{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],{duration:500,easing:EASE}))}
  $("#langBtn").innerHTML=lang==="en"?"<b>EN</b> <span>/ ع</span>":"<span>EN /</span> <b>ع</b>";
  $("#poke").addEventListener("click",()=>{SFX.beads();const tp=$("#tip");tp.classList.add("nudge");swing(9);setTimeout(()=>tp.classList.remove("nudge"),1800)});
- setGreet(false);setTip();tick();renderWork();clDots();pgRender();syRender();ctUpd();if(root.classList.contains("route-work"))awRender();if(root.classList.contains("route-case")&&curCase>=0)openCase(curCase,"keep")}
+ setGreet(false);setTip();tick();renderWork();clDots();pgRender();syRender();ctUpd();if(root.classList.contains("route-work"))awRender();dsRender();if(root.classList.contains("route-case")&&curCase>=0)openCase(curCase,"keep")}
 const h1=$(".hello h1"),gl=$("#greetLang");
 function mkG(g){const e=document.createElement("span");e.className="g";e.textContent=g;e.dir=/[\u0600-\u06FF]/.test(g)?"rtl":"ltr";return e}
 function setGreet(a=true){const [g,l]=GREETS[lang][gi%GREETS[lang].length],old=h1.querySelector(".g:not(.out)"),n=mkG(g);
@@ -1996,12 +2132,189 @@ addEventListener("popstate",()=>{const h=location.hash;if(h.startsWith("#work/")
  list.addEventListener("pointerleave",()=>{pv.classList.remove("on");cur=-1});
  addEventListener("scroll",()=>{pv.classList.remove("on");cur=-1},{passive:true});
 })();
+/* design systems pages */
+const DS={
+ werent:{name:"WeRent",
+  en:{line:"Car rental app for Saudi Arabia. Light and dark modes, Arabic and English, one set of components.",
+   lead:"A token-first system for the WeRent app. Raw colors sit in one layer, meaning sits in the next, and components take their color from the mode, so a state looks the same wherever it appears.",
+   lay:[["Primitives","Colors","54 raw colors. No screen points at them."],["Semantic","Semantic Colors","49 roles in Light and Dark: surface, text, border, action, status, icon."],["Component","Component Colors","38 roles for component parts, also in Light and Dark."]],
+   other:[["Spacing",25],["Sizing",25],["Radius",8],["Border",6],["Effects",14],["Typography",27],["Motion",5],["Grid & Breakpoints",17]],
+   semT:"Semantic spacing",why:"Switching mode swaps values and never touches a component. The type scale and the font family variables carry both English and Arabic, so the Arabic layouts use the same system and are not a patch on top.",
+   tsub:"Sizes come from the Typography collection. Weights available: 400, 500, 600, 700. Line heights: 1.2, 1.5, 1.75.",
+   fonts:"Modulus Pro for English, DIN Next LT W23 for Arabic. The live demo uses the site fonts."},
+  ar:{line:"تطبيق تأجير سيارات في السعودية. وضعان فاتح وداكن، عربي وإنجليزي، ومجموعة مكوّنات واحدة.",
+   lead:"نظام قائم على الـ tokens لتطبيق WeRent. الألوان الخام في طبقة، والمعنى في طبقة بعدها، والمكوّنات تأخذ لونها من الوضع، فتبدو الحالة نفسها في كل مكان.",
+   lay:[["أساسية","Colors","٥٤ لونًا خامًا. لا تشير إليها الشاشات مباشرة."],["دلالية","Semantic Colors","٤٩ دورًا في الوضعين الفاتح والداكن: سطح، نص، حد، إجراء، حالة، أيقونة."],["مكوّنات","Component Colors","٣٨ دورًا لأجزاء المكوّنات، في الوضعين أيضًا."]],
+   other:[["Spacing",25],["Sizing",25],["Radius",8],["Border",6],["Effects",14],["Typography",27],["Motion",5],["Grid & Breakpoints",17]],
+   semT:"المسافات الدلالية",why:"تبديل الوضع يغيّر القيم فقط ولا يلمس أي مكوّن. ومتغيّرات الخط والمقاييس تخدم الإنجليزية والعربية معًا، فالتصاميم العربية على النظام نفسه وليست إضافة فوقه.",
+   tsub:"المقاسات من مجموعة Typography. الأوزان المتاحة: 400 و500 و600 و700. ارتفاعات السطر: 1.2 و1.5 و1.75.",
+   fonts:"خط Modulus Pro للإنجليزية وDIN Next LT W23 للعربية. العرض الحي يستخدم خطوط الموقع."},
+  stats:[268,11,50,68],variants:568,
+  colors:[
+   ["act",[["color/action/primary","#5C2FA2","#885ECA"],["color/action/primary-hover","#4C2588","#B197D8"],["color/action/primary-pressed","#3C1C6E","#D3C6E6"],["color/action/secondary","#00D5C1","#1DEDD9"],["color/action/secondary-hover","#00B2A2","#73E8DD"],["color/surface/brand","#F7F5FA","#1F0E3A"],["color/text/brand","#4C2588","#B197D8"]]],
+   ["sur",[["color/background/default","#FFFFFF","#0A0F1A"],["color/background/subtle","#F9FAFB","#111827"],["color/surface/default","#FFFFFF","#111827"],["color/surface/elevated","#FFFFFF","#1F2937"],["color/background/inverse","#111827","#FFFFFF"]]],
+   ["txt",[["color/text/primary","#111827","#F9FAFB"],["color/text/secondary","#4B5565","#9CA3AF"],["color/text/tertiary","#9CA3AF","#6B7280"],["color/text/disabled","#D1D5DB","#4B5565"],["color/text/inverse","#FFFFFF","#FFFFFF"],["color/text/link","#5C2FA2","#B197D8"],["color/border/default","#E5E7EB","#374151"],["color/border/focus","#5C2FA2","#885ECA"]]],
+   ["sta",[["color/status/success","#16A34A","#16A34A"],["color/status/warning","#D97706","#D97706"],["color/status/error","#DC2626","#DC2626"],["color/status/info","#3B82F6","#3B82F6"],["color/status/success-subtle","#ECFDF5","#156534"],["color/status/error-subtle","#FEF2F2","#991B1B"]]]],
+  type:[["typography/size/display",48],["typography/size/h1",36],["typography/size/h2",30],["typography/size/h3",24],["typography/size/h4",20],["typography/size/body-lg",18],["typography/size/body",16],["typography/size/body-sm",14],["typography/size/caption",12],["typography/size/overline",10]],
+  space:[["spacing/2",2],["spacing/4",4],["spacing/8",8],["spacing/12",12],["spacing/16",16],["spacing/24",24],["spacing/32",32],["spacing/48",48],["spacing/64",64],["spacing/96",96],["spacing/128",128]],
+  semsp:[["spacing/page",24],["spacing/section",64],["spacing/component",16],["spacing/content",12],["spacing/inline",8],["spacing/stack",4]],
+  radius:[["xs",2],["sm",4],["md",8],["lg",12],["xl",16],["2xl",24],["full",9999]],
+  extra:{k:"motion",t:[["duration/instant",100],["duration/fast",150],["duration/normal",250],["duration/slow",400],["duration/slower",600]]},
+  tv:{"radius/lg":"12","radius/md":"8","spacing/component":"16","typography/size/body":"16","typography/size/body-sm":"14","typography/weight/semibold":"600","typography/weight/bold":"700"},
+  parts:[
+   {id:"bg",ks:["color/background/default"],r:["App background","خلفية التطبيق"]},
+   {id:"card",ks:["color/surface/default","color/border/default","radius/lg","spacing/component"],r:["Card surface, border, corner and padding","سطح البطاقة وحدّها وزواياها وحشوها"]},
+   {id:"img",ks:["color/surface/brand","color/action/primary"],r:["Image area and car glyph","منطقة الصورة ورسم السيارة"]},
+   {id:"title",ks:["color/text/primary","typography/size/body","typography/weight/semibold"],r:["Card title","عنوان البطاقة"]},
+   {id:"sub",ks:["color/text/secondary","typography/size/body-sm"],r:["Supporting text","النص المساعد"]},
+   {id:"price",ks:["color/text/brand","typography/weight/bold"],r:["Price","السعر"]},
+   {id:"badge",ks:["color/status/success","color/status/success-subtle"],r:["Status badge","شارة الحالة"]},
+   {id:"btn",ks:["color/action/primary","color/text/inverse","radius/lg"],r:["Primary button","الزر الأساسي"]},
+   {id:"in",ks:["color/border/default","color/text/tertiary","radius/md"],r:["Input field","حقل الإدخال"]}],
+  demo:{en:{t:"Rent a car",ti:"Toyota Camry 2024",sub:"Automatic · 5 seats · Riyadh",pr:"180",un:"SAR / day",bd:"Available",btn:"Book now",ph:"Pickup date"},ar:{t:"استأجر سيارة",ti:"تويوتا كامري 2024",sub:"أوتوماتيك · 5 مقاعد · الرياض",pr:"180",un:"ر.س / يوم",bd:"متاحة",btn:"احجز الآن",ph:"تاريخ الاستلام"}}},
+ powerhives:{name:"Power Hives",
+  en:{line:"Power bank rental app for Saudi Arabia. Arabic first, light and dark, with a glass layer for sheets and chips.",
+   lead:"The system behind the Power Hives app and website. One primitive layer feeds the color roles, and the roles go beyond generic UI: station pins, inventory, data freshness and glass surfaces are named tokens too.",
+   lay:[["Primitives","Primitives","107 raw values: the green scale, neutrals and signal colors."],["Color roles","Color","44 roles in Light and Dark, including pin, inventory, freshness and glass."]],
+   other:[["Spacing",13],["Radius",6],["Size",12],["Effects",4],["Typography",3],["Prototype",1]],
+   semT:"Sizes and layout",why:"The product has its own vocabulary, so the tokens do too: a pin is available, limited, unavailable or a return point, and each has a role. Every spacing, radius and size value is even, so nothing ends up on an odd pixel.",
+   tsub:"The type styles are grouped as Display, Text, Numbers, Expressive and Web, with a parallel Currency set. Sizes below come from the app and website styles.",
+   fonts:"IBM Plex Sans Arabic for the whole system. The live demo uses the site fonts."},
+  ar:{line:"تطبيق تأجير شواحن في السعودية. العربية أولًا، وضعان فاتح وداكن، وطبقة زجاجية للأوراق والشارات.",
+   lead:"النظام خلف تطبيق Power Hives وموقعه. طبقة خام واحدة تغذّي أدوار الألوان، والأدوار تتجاوز الواجهة العامة: دبابيس المحطات والمخزون وحداثة البيانات والأسطح الزجاجية كلها tokens بأسماء.",
+   lay:[["أساسية","Primitives","١٠٧ قيم خام: تدرّج الأخضر والرماديات وألوان الإشارة."],["أدوار الألوان","Color","٤٤ دورًا في الوضعين الفاتح والداكن، تشمل الدبوس والمخزون والحداثة والزجاج."]],
+   other:[["Spacing",13],["Radius",6],["Size",12],["Effects",4],["Typography",3],["Prototype",1]],
+   semT:"المقاسات والتخطيط",why:"للمنتج مفرداته الخاصة، فللـ tokens مفرداتها: الدبوس متاح أو محدود أو غير متاح أو نقطة إرجاع، ولكل حالة دور. وكل قيم المسافات والزوايا والمقاسات زوجية، فلا شيء يقع على بكسل فردي.",
+   tsub:"أنماط النص مجمّعة في Display وText وNumbers وExpressive وWeb، مع مجموعة موازية للعملة. المقاسات أدناه من أنماط التطبيق والموقع.",
+   fonts:"خط IBM Plex Sans Arabic للنظام كله. العرض الحي يستخدم خطوط الموقع."},
+  stats:[190,8,60,55],variants:220,
+  colors:[
+   ["act",[["primary/default","#62A112","#80BA36"],["primary/pressed","#4F8A0E","#62A112"],["primary/subtle","#E8F3D9","#1E2C12"],["primary/on-subtle","#2F560D","#B3DD82"],["primary/on","#0A0A0A","#0A0A0A"],["text/link","#3F7310","#8FCB4E"]]],
+   ["sur",[["bg/default","#FFFFFF","#0B0D0A"],["surface/default","#FFFFFF","#151813"],["surface/subtle","#F4F6F1","#1C2019"],["surface/muted","#E9ECE5","#252A21"],["surface/inverse","#0A0A0A","#F2F4EF"],["glass/bg","#FFFFFF@0.62","#1C2019@0.62"],["glass/border","#FFFFFF@0.75","#FFFFFF@0.10"]]],
+   ["txt",[["text/primary","#0A0A0A","#F2F4EF"],["text/secondary","#4F574B","#AAB2A4"],["text/tertiary","#666E61","#8D9587"],["border/default","#E1E5DC","#2D3329"],["border/strong","#848C7F","#727B6C"],["border/focus","#1B64D0","#5A9BFF"]]],
+   ["sta",[["status/success","#0B7A55","#3CC48F"],["status/warning","#9A5200","#F2B24C"],["status/danger","#C42B1C","#FF7A6B"],["status/info","#1B64D0","#5A9BFF"],["pin/available","#62A112","#80BA36"],["pin/limited","#F5A524","#F5A524"],["pin/unavailable","#9AA294","#5E6658"],["pin/return","#1B64D0","#5A9BFF"],["inventory/banks","#3F7310","#8FCB4E"],["inventory/slots","#1B64D0","#5A9BFF"]]]],
+  type:[["Web/Hero",88],["Web/H1",56],["Numbers/amount-hero",48],["Display/display",32],["Display/title-1",24],["Display/title-2",20],["Text/body-lg",16],["Text/body",14],["Text/button",16],["Text/caption",12]],
+  space:[["space/0-5",2],["space/1",4],["space/2",8],["space/3",12],["space/4",16],["space/5",20],["space/6",24],["space/8",32],["space/10",40],["space/12",48],["space/16",64]],
+  semsp:[["size/touch-min",44],["size/button-sm",40],["size/button",52],["size/nav-bar",56],["size/bottom-nav",64],["space/safe-bottom",34],["space/tab-bar-clearance",120]],
+  radius:[["xs",6],["sm",10],["md",14],["lg",20],["xl",28],["full",9999]],
+  extra:{k:"effects",t:[["blur/glass",22],["blur/sheet",30],["opacity/disabled",40],["opacity/pressed",88]]},
+  tv:{"radius/md":"14","size/button":"52","space/4":"16"},
+  parts:[
+   {id:"bg",ks:["bg/default"],r:["App background","خلفية التطبيق"]},
+   {id:"card",ks:["surface/default","border/default","radius/md","space/4"],r:["Station card","بطاقة المحطة"]},
+   {id:"title",ks:["text/primary"],r:["Station name","اسم المحطة"]},
+   {id:"sub",ks:["text/secondary"],r:["Supporting text","النص المساعد"]},
+   {id:"badge",ks:["pin/available","primary/subtle"],r:["Availability, same role as the map pin","التوفّر، بنفس دور دبوس الخريطة"]},
+   {id:"bar",ks:["inventory/slots","surface/muted"],r:["Free slots meter","مؤشر الفتحات الفارغة"]},
+   {id:"glass",ks:["glass/bg","glass/border"],r:["Glass chip","شارة زجاجية"]},
+   {id:"btn",ks:["primary/default","primary/on","radius/md","size/button"],r:["Primary button","الزر الأساسي"]}],
+  demo:{en:{ti:"Mall station · Level 1",sub:"120 m away",bd:"Available",sl:"7 of 12 slots free",gl:"Return here",btn:"Rent a charger",hd:"Nearby stations"},ar:{ti:"محطة المول · الدور الأول",sub:"على بعد ١٢٠ م",bd:"متاحة",sl:"٧ من ١٢ فتحة فارغة",gl:"يمكن الإرجاع هنا",btn:"استأجر شاحنًا",hd:"المحطات القريبة"}}}
+};
+const DSK=["werent","powerhives"];
+const DST={
+ en:{ttlE:"systems",sub:"How I structure tokens, components and modes so a product can grow without drifting. Two systems from my own projects, with the real token names and values from Figma.",
+  vars:"Variables",cols:"Collections",txs:"Text styles",cmp:"Component sets",open:"Open the system",arch:"How it is layered",archD:"Each layer only reads from the one before it.",
+  clr:"Color",clrD:"Every token below is a role, not a raw value. Each swatch is split: the light value on top, the dark value below.",
+  grp:{act:"Brand and action",sur:"Surfaces",txt:"Text and borders",sta:"Status and product roles"},
+  typ:"Type",spc:"Spacing and shape",spcD:"The spacing scale, then the radius scale, straight from the variable collections.",
+  sp:"Spacing",rd:"Radius",demo:"Live demo",demoD:"A real component built from these tokens. It follows the site's light and dark switch and its language. Turn Inspect on, then tap a part of the phone, or pick one below, to see the tokens behind it.",
+  insp:"Inspect",hint:"Pick a part of the phone, or turn Inspect on and tap it.",light:"Light",dark:"Dark",tokens:"Parts",
+  home:"Home",sys:"Systems",other:"See",all:"All systems",vr:"variants",mot:"Motion",eff:"Effects",touch:"Sizes and layout",lay:"Other collections",aria:"Phone demo"},
+ ar:{ttlE:"التصميم",sub:"كيف أنظّم الـ tokens والمكوّنات والأوضاع حتى ينمو المنتج دون أن يفقد اتساقه. نظامان من مشاريعي، بأسماء وقيم الـ tokens الحقيقية من Figma.",
+  vars:"متغيّر",cols:"مجموعة",txs:"نمط نص",cmp:"مجموعة مكوّنات",open:"افتح النظام",arch:"كيف هو مبني",archD:"كل طبقة تقرأ من التي قبلها فقط.",
+  clr:"الألوان",clrD:"كل token هنا دور وليس قيمة خام. كل عيّنة مقسومة: القيمة الفاتحة في الأعلى والداكنة في الأسفل.",
+  grp:{act:"الهوية والإجراءات",sur:"الأسطح",txt:"النصوص والحدود",sta:"الحالات وأدوار المنتج"},
+  typ:"الخطوط",spc:"المسافات والأشكال",spcD:"مقياس المسافات ثم مقياس الزوايا، مباشرة من مجموعات المتغيّرات.",
+  sp:"المسافات",rd:"الزوايا",demo:"عرض حي",demoD:"مكوّن حقيقي مبني من هذه الـ tokens. يتبع مفتاح الفاتح والداكن في الموقع ولغته. فعّل الفحص ثم المس جزءًا من الهاتف، أو اختر من الأزرار أدناه، لترى الـ tokens خلفه.",
+  insp:"فحص",hint:"اختر جزءًا من الهاتف، أو فعّل الفحص ثم المسه.",light:"فاتح",dark:"داكن",tokens:"الأجزاء",
+  home:"الرئيسية",sys:"الأنظمة",other:"شاهد",all:"كل الأنظمة",vr:"متغيّر",mot:"الحركة",eff:"التأثيرات",touch:"المقاسات والتخطيط",lay:"مجموعات أخرى",aria:"عرض الهاتف"}};
+const DSARR='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DSN=n=>lang==="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(n);
+const dsCC=s=>{const m=String(s).split("@");if(m.length<2)return m[0];const h=m[0].replace("#","");return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${m[1]})`};
+const dsAt=s=>String(s).replace("@"," @");
+let dsInsp=false,dsPart=null;
+function dsFind(sy,k){for(const g of sy.colors)for(const r of g[1])if(r[0]===k)return r;return null}
+function dsCar(){return '<svg viewBox="0 0 96 48" fill="none" aria-hidden="true"><path d="M8 34v-8c0-3 2-5 5-6l10-3 9-8c1-1 3-2 5-2h20c3 0 5 1 7 3l8 8 9 2c3 1 5 3 5 6v8c0 2-1 3-3 3h-5a9 9 0 0 1-18 0H35a9 9 0 0 1-18 0h-6c-2 0-3-1-3-3Z" fill="currentColor" opacity=".16"/><path d="M8 34v-8c0-3 2-5 5-6l10-3 9-8c1-1 3-2 5-2h20c3 0 5 1 7 3l8 8 9 2c3 1 5 3 5 6v8c0 2-1 3-3 3h-5M17 37h-6c-2 0-3-1-3-3M35 37h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="38" r="6.5" stroke="currentColor" stroke-width="2.4"/><circle cx="70" cy="38" r="6.5" stroke="currentColor" stroke-width="2.4"/></svg>'}
+function dsPhone(key){const sy=DS[key],d=sy.demo[lang],ar=lang==="ar";
+ const bar='<div class="dm-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>';
+ const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+ const cal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
+ const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+ const lab=DST[lang].aria;
+ if(key==="werent")return `<div class="dm dm-w" data-p="bg" role="img" aria-label="${lab}">${bar}<div class="dm-hd"><span style="display:flex;transform:${ar?"scaleX(-1)":"none"}">${chev}</span><b style="font-size:17px">${d.t}</b><span style="width:20px"></span></div>
+  <div class="dm-card" data-p="card"><div class="dm-img" data-p="img">${dsCar()}</div><div class="dm-row"><p class="dm-ti" data-p="title">${d.ti}</p><span class="dm-bd" data-p="badge">${d.bd}</span></div><p class="dm-sub" data-p="sub">${d.sub}</p><div class="dm-row"><span class="dm-pr" data-p="price">${DSN(d.pr)} <small>${d.un}</small></span></div></div>
+  <div class="dm-in" data-p="in"><span>${d.ph}</span>${cal}</div><div class="dm-btn" data-p="btn">${d.btn}</div></div>`;
+ return `<div class="dm dm-p" data-p="bg" role="img" aria-label="${lab}">${bar}<div class="dm-hd"><b style="font-size:17px">${d.hd}</b><span style="width:20px"></span></div>
+  <div class="dm-card" data-p="card"><div class="dm-row"><p class="dm-ti" data-p="title">${d.ti}</p><span class="dm-bd" data-p="badge">${d.bd}</span></div><p class="dm-sub" data-p="sub">${d.sub}</p>
+  <div class="dm-bar2" data-p="bar"><i></i></div><p class="dm-sub" data-p="sub">${d.sl}</p></div>
+  <div class="dm-glass" data-p="glass">${pin}<span>${d.gl}</span></div><div class="dm-btn" data-p="btn" style="margin-top:auto">${d.btn}</div></div>`}
+function dsRead(key,id){const sy=DS[key],T=DST[lang],p=sy.parts.find(x=>x.id===id);if(!p)return `<p class="e">${T.hint}</p>`;
+ const dk=document.documentElement.dataset.theme==="dark";
+ const rows=p.ks.map(k=>{const c=dsFind(sy,k);let v;
+  if(c){v=`<span class="sq" style="background:${dsCC(dk?c[2]:c[1])}"></span>${T.light} <bdi dir="ltr">${dsAt(c[1])}</bdi> · ${T.dark} <bdi dir="ltr">${dsAt(c[2])}</bdi>`}
+  else{v=sy.tv[k]||"—"}
+  return `<dt><bdi dir="ltr">${k}</bdi></dt><dd>${v}</dd>`}).join("");
+ return `<h5>${p.r[ar_()]}</h5><dl>${rows}</dl>`}
+const ar_=()=>lang==="ar"?1:0;
+function dsDemo(key){const sy=DS[key],T=DST[lang];
+ const chips=sy.parts.map(p=>`<button type="button" data-pp="${p.id}" aria-pressed="${p.id===dsPart}">${p.r[ar_()]}</button>`).join("");
+ return `<div class="sp-demo${dsInsp?" on":""}" data-ds="${key}"><div>${dsPhone(key)}</div><div class="sp-ins"><button type="button" class="sp-tg" aria-pressed="${dsInsp}" data-insp><i></i>${T.insp}</button><div class="sp-pt" role="group" aria-label="${T.tokens}">${chips}</div><div class="sp-rd2" id="dsRd" aria-live="polite">${dsRead(key,dsPart)}</div></div></div>`}
+function dsSel(w,key,id){dsPart=id===dsPart?null:id;w.querySelectorAll(".dm.sel,.dm .sel").forEach(e=>e.classList.remove("sel"));
+ if(dsPart)w.querySelectorAll(`.dm[data-p="${dsPart}"],.dm [data-p="${dsPart}"]`).forEach(e=>e.classList.add("sel"));
+ w.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pp===dsPart));
+ w.querySelector("#dsRd").innerHTML=dsRead(key,dsPart)}
+function dsIndex(){const T=DST[lang],ar=lang==="ar";
+ const cards=DSK.map(k=>{const s=DS[k],d=s[lang];const sw=s.colors[0][1].concat(s.colors[1][1]).slice(0,8).map(c=>`<i style="background:linear-gradient(135deg,${dsCC(c[1])} 50%,${dsCC(c[2])} 50%)"></i>`).join("");
+  return `<a class="sp-card" href="#/systems/${k}"><h3 class="nm">${s.name}</h3><p class="ln">${d.line}</p><div class="sp-strip" aria-hidden="true">${sw}</div>
+  <div class="sp-mini"><span><b>${DSN(s.stats[0])}</b> ${T.vars}</span><span><b>${DSN(s.stats[1])}</b> ${T.cols}</span><span><b>${DSN(s.stats[2])}</b> ${T.txs}</span><span><b>${DSN(s.stats[3])}</b> ${T.cmp}</span></div><span class="sp-go">${T.open}${DSARR}</span></a>`}).join("");
+ return `<nav class="cs-bc" aria-label="${ar?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><span aria-current="page">${T.sys}</span></nav>
+ <h2 class="sp-h" id="spTitle">${ar?`أنظمة <em>${T.ttlE}</em>`:`Design <em>${T.ttlE}</em>`}</h2><p class="sp-lead">${T.sub}</p><div class="sp-grid">${cards}</div>
+ <section class="sp-sec"><h3>${T.demo} · <bdi dir="ltr">WeRent</bdi></h3><p class="d">${T.demoD}</p>${dsDemo("werent")}</section>`}
+function dsDetail(key){const s=DS[key],d=s[lang],T=DST[lang],ar=lang==="ar",ok=DSK.find(x=>x!==key),o=DS[ok];
+ const lay=d.lay.map(l=>`<div class="b"><small>${l[0]}</small><strong><bdi dir="ltr">${l[1]}</bdi></strong><span>${l[2]}</span></div>`).join(`<span class="a">${DSARR}</span>`);
+ const oth=d.other.map(c=>`<span><b>${c[0]}</b> ${DSN(c[1])}</span>`).join("");
+ const stat=[[s.stats[0],T.vars],[s.stats[1],T.cols],[s.stats[2],T.txs],[s.stats[3],T.cmp+" · "+DSN(s.variants)+" "+T.vr]].map(x=>`<div><b>${DSN(x[0])}</b><span>${x[1]}</span></div>`).join("");
+ const sw=s.colors.map(g=>`<div class="sp-sg"><h4>${T.grp[g[0]]}</h4><div class="sp-sw">${g[1].map(c=>`<div><div class="c" style="--l:${dsCC(c[1])};--d:${dsCC(c[2])}"></div><div class="t"><b><bdi dir="ltr">${c[0]}</bdi></b><span>${T.light} <bdi dir="ltr">${dsAt(c[1])}</bdi></span><span>${T.dark} <bdi dir="ltr">${dsAt(c[2])}</bdi></span></div></div>`).join("")}</div></div>`).join("");
+ const sample=key==="powerhives"?(ar?"استأجر شاحنًا":"Rent a charger"):(ar?"احجز سيارتك":"Book your car");
+ const bar=(t,w)=>`<div><span class="n">${t[0]}</span><i style="width:${w}%"></i><span class="v">${t[1]}</span></div>`;
+ const tr=s.type.map(t=>`<div><span class="n">${t[0]}</span><span class="s" style="font-size:min(${t[1]}px,9vw)">${sample}</span><span class="v">${t[1]}px</span></div>`).join("");
+ const mx=a=>Math.max(...a.map(t=>t[1])),sp=s.space.map(t=>bar(t,Math.max(t[1]/mx(s.space)*100,1.5))).join(""),sp2=s.semsp.map(t=>bar(t,Math.max(t[1]/mx(s.semsp)*100,1.5))).join("");
+ const rd=s.radius.map(t=>`<div><i style="border-radius:${Math.min(t[1],32)}px"></i><span>${t[0]}</span><em>${t[1]>200?"full":t[1]}</em></div>`).join("");
+ const ex=s.extra.t.map(t=>bar([t[0],t[1]+(s.extra.k==="motion"?"ms":"")],t[1]/mx(s.extra.t)*100)).join("");
+ return `<nav class="cs-bc" aria-label="${ar?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><a href="#/systems">${T.sys}</a><span aria-hidden="true">/</span><span aria-current="page">${s.name}</span></nav>
+ <h2 class="sp-h" id="spTitle">${s.name}</h2><p class="sp-lead">${d.lead}</p><div class="sp-stats">${stat}</div>
+ <section class="sp-sec"><h3>${T.arch}</h3><p class="d">${T.archD} ${d.why}</p><div class="sp-lay">${lay}</div><div class="sp-cols" aria-label="${T.lay}">${oth}</div></section>
+ <section class="sp-sec"><h3>${T.demo}</h3><p class="d">${T.demoD}</p>${dsDemo(key)}</section>
+ <section class="sp-sec"><h3>${T.clr}</h3><p class="d">${T.clrD}</p>${sw}</section>
+ <section class="sp-sec"><h3>${T.typ}</h3><p class="d">${d.tsub} ${d.fonts}</p><div class="sp-tr">${tr}</div></section>
+ <section class="sp-sec"><h3>${T.spc}</h3><p class="d">${T.spcD}</p><div class="sp-two"><div><div class="sp-sg"><h4>${T.sp}</h4><div class="sp-sp">${sp}</div></div><div class="sp-sg"><h4>${d.semT}</h4><div class="sp-sp">${sp2}</div></div></div><div><div class="sp-sg"><h4>${T.rd}</h4><div class="sp-rd">${rd}</div></div><div class="sp-sg"><h4>${s.extra.k==="motion"?T.mot:T.eff}</h4><div class="sp-sp">${ex}</div></div></div></div></section>
+ <section class="sp-sec"><div class="sp-nx"><a class="cs-btn" href="#/systems/${ok}">${T.other} <bdi dir="ltr">${o.name}</bdi></a><a class="cs-btn ghost" href="#/systems">${T.all}</a></div></section>`}
+function dsRender(){if(!root.classList.contains("route-sys"))return;const k=location.hash.replace(/\/$/,"").split("/")[2];const body=DS[k]?dsDetail(k):dsIndex();
+ $("#dspIn").innerHTML=body+`<div class="ct-ft" style="margin-top:var(--s12)"><p style="margin:0">${I18N[lang].ftMade}<br>${$("#ftY2").textContent}</p><a href="#" data-top>${I18N[lang].ftTop}</a></div>`;
+ {const w=document.querySelector("#dspIn .sp-demo");if(w&&dsPart)w.querySelectorAll(`.dm[data-p="${dsPart}"],.dm [data-p="${dsPart}"]`).forEach(e=>e.classList.add("sel"))}
+ document.title=(DS[k]?DS[k].name:(lang==="ar"?"أنظمة التصميم":"Design systems"))+" — "+(lang==="ar"?"عبدالرحمن العفيفي":"Abdelrahman Elafifey")}
+function dsHdr(on){document.querySelectorAll('header a[href="#/systems"]').forEach(a=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function enterSys(h,push){if(root.classList.contains("route-case"))leaveCase();if(root.classList.contains("route-work"))leaveWork(null,false);
+ const was=root.classList.contains("route-sys");if(!was||location.hash!==h)dsPart=null;root.classList.add("route-sys");if(push&&location.hash!==h)history.pushState({r:"sys"},"",h);
+ dsHdr(true);dsRender();if(!was&&SFX.whoosh)SFX.whoosh(.45);scrollTo(0,0)}
+function leaveSys(){if(!root.classList.contains("route-sys"))return;root.classList.remove("route-sys");dsHdr(false);document.title=DOC_TITLE}
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const h=a.getAttribute("href");
+ if(h&&h.startsWith("#/systems")){e.preventDefault();enterSys(h,true);return}
+ if(root.classList.contains("route-sys")&&h&&h[0]==="#")leaveSys()},true);
+addEventListener("popstate",()=>{const h=location.hash;if(h.startsWith("#/systems"))enterSys(h,false);else leaveSys()});
+{const p=$("#dspIn");p.addEventListener("click",e=>{const w=e.target.closest(".sp-demo");if(!w)return;const key=w.dataset.ds;
+ if(e.target.closest("[data-insp]")){dsInsp=!dsInsp;document.querySelectorAll(".sp-demo").forEach(x=>x.classList.toggle("on",dsInsp));document.querySelectorAll("[data-insp]").forEach(b=>b.setAttribute("aria-pressed",dsInsp));return}
+ const b=e.target.closest("[data-pp]");if(b){dsSel(w,key,b.dataset.pp);return}
+ if(dsInsp){const el=e.target.closest(".dm [data-p]")||e.target.closest(".dm");if(el)dsSel(w,key,el.dataset.p)}});
+ new MutationObserver(()=>{if(root.classList.contains("route-sys")){const r=document.getElementById("dsRd");const w=r&&r.closest(".sp-demo");if(w)r.innerHTML=dsRead(w.dataset.ds,dsPart)}}).observe(root,{attributes:true,attributeFilter:["data-theme"]})}
+
 /* reveal on scroll */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{threshold:.05,rootMargin:"0px 0px -2% 0px"});
 document.querySelectorAll(".rv").forEach(el=>rvIO.observe(el));addEventListener("resize",()=>{clDots();pgRender();ctUpd();syUpd()});
 
 render(true);
 if(location.hash==='#/work'||location.hash==='#work-all')enterWork(false);
+if(location.hash.startsWith('#/systems'))enterSys(location.hash,false);
 if(location.hash.startsWith('#work/')){const k=WORK.findIndex(p=>'#work/'+p.id===location.hash);if(k>=0){if(HOME.includes(k))wkI=k;renderWork();openCase(k,false)}}
 /* entrance */
 function splitWords(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
