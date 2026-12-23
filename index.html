@@ -1159,140 +1159,172 @@ html.vt,html.vt *,html.vt *::before,html.vt *::after{transition:none!important}
 /* lifecycle keeps its arrows on small screens and scrolls sideways */
 @media (max-width:759px){.cs-life-w{overflow-x:auto;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s2);scrollbar-width:none;overscroll-behavior-x:contain}.cs-life-w::-webkit-scrollbar{display:none}.cs-life-w .cs-life{min-width:680px}}
 
-/* design systems page */
+/* design systems pages */
 #syspage{display:none}
 html.route-sys #syspage{display:block}
 html.route-sys #home,html.route-sys #allw,html.route-sys .case{display:none}
-.sp{position:relative;z-index:2;padding:calc(72px + clamp(48px,7vw,96px)) var(--ins) var(--sec)}
+.sp{position:relative;z-index:2;padding:calc(72px + clamp(48px,7vw,96px)) var(--ins) var(--sec);--we:#F1ECF8;--we2:#5C2FA2;--ph:#E3F0D0;--ph2:#62A112}
+[data-theme="dark"] .sp{--we:#1F0E3A;--we2:#B197D8;--ph:#1E2C12;--ph2:#80BA36}
+.sp img{display:block;max-width:100%;height:auto}
 .sp .cs-bc{margin-bottom:var(--s8)}
-.sp-h{font-family:var(--serif);font-size:clamp(40px,5vw,64px);line-height:1.15;letter-spacing:-.01em;font-weight:400;margin:0 0 var(--s4);text-wrap:balance}
-.sp-h em{color:var(--accent);font-style:italic}
-[lang="ar"] .sp-h em{font-style:normal;color:var(--accent-text)}
-.sp-lead{font-size:var(--t-body);line-height:1.65;color:var(--ink-2);max-width:60ch;margin:0 0 var(--s12);text-wrap:pretty}
-[lang="ar"] .sp-lead{line-height:1.95}
-.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
-.sp-card{position:relative;display:flex;flex-direction:column;gap:var(--s6);padding:var(--s8);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .25s,transform .25s var(--ease)}
-@media (hover:hover){.sp-card:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-3px)}}
-.sp-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.sp-card .nm{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1;margin:0}
-.sp-card .ln{margin:0;color:var(--ink-2);font-size:var(--t-body);line-height:1.6;max-width:44ch}
-[lang="ar"] .sp-card .ln{line-height:1.9}
-.sp-strip{display:flex;height:44px;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.sp-strip i{flex:1}
-.sp-mini{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.02em}
-[lang="ar"] .sp-mini{text-transform:none;letter-spacing:0;font-size:14px}
-.sp-mini b{color:var(--ink);font-weight:500}
-.sp-go{display:inline-flex;align-items:center;gap:8px;font:500 var(--t-ui) var(--sans);margin-top:auto}
-.sp-go svg{width:16px;height:16px}
-[dir="rtl"] .sp-go svg{transform:scaleX(-1)}
+.sp-h{font-family:var(--serif);font-size:clamp(42px,5.4vw,72px);line-height:1.08;letter-spacing:-.015em;font-weight:400;margin:0 0 var(--s4);text-wrap:balance}
+[lang="ar"] .sp-h{line-height:1.35;letter-spacing:0}
+.sp-lead{font-size:clamp(17px,.5vw + 14px,20px);line-height:1.6;color:var(--ink-2);max-width:58ch;margin:0;text-wrap:pretty}
+[lang="ar"] .sp-lead{line-height:1.9}
+/* index */
+.sp-list{display:grid;gap:clamp(48px,6vw,88px);margin-top:clamp(40px,5vw,64px)}
+.sp-it{display:block;color:var(--ink);text-decoration:none}
+.sp-it:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:28px}
+.sp-it .ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s8);align-items:baseline;margin-top:var(--s6)}
+.sp-it h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.15;margin:0}
+.sp-it p{margin:0;color:var(--ink-2);font-size:var(--t-body);line-height:1.6;max-width:56ch}
+[lang="ar"] .sp-it p{line-height:1.9}
+.sp-it .go{display:inline-flex;align-items:center;gap:8px;font:500 var(--t-ui) var(--sans);white-space:nowrap}
+.sp-it .go svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+[dir="rtl"] .sp-it .go svg{transform:scaleX(-1)}
+@media (hover:hover){.sp-it:hover .go svg{transform:translateX(4px)}[dir="rtl"] .sp-it:hover .go svg{transform:scaleX(-1) translateX(4px)}.sp-it:hover .rise{transform:translateY(-10px)}}
+@media (max-width:639px){.sp-it .ft{grid-template-columns:1fr}.sp-it .go{margin-top:var(--s2)}}
+/* stage */
+.sp-st{position:relative;overflow:hidden;border-radius:28px;direction:ltr}
+.sp-st.we{background:var(--we)}.sp-st.ph{background:var(--ph)}
+.ph-i{display:block;border-radius:12.2%/5.65%;overflow:hidden;box-shadow:0 0 0 1px rgba(20,16,30,.09),0 30px 50px -28px rgba(20,16,30,.45)}
+.ph-i img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+[data-theme="dark"] .ph-i{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 50px -28px #000}
+.sp-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);padding:clamp(28px,4.6vw,64px) clamp(20px,5vw,72px) 0;height:clamp(300px,42vw,560px)}
+.rise{transition:transform .6s var(--ease)}
+.sp-four>:nth-child(even){margin-top:clamp(20px,3.4vw,48px)}
+@media (max-width:639px){.sp-four{grid-template-columns:repeat(2,minmax(0,1fr));height:340px}.sp-four>:nth-child(n+3){display:none}}
+.sp-duo{height:clamp(300px,42vw,560px)}
+.sp-duo .scr{position:absolute;left:7%;right:7%;top:13%;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(20,30,10,.1),0 30px 60px -30px rgba(20,30,10,.5)}
+.sp-duo .scr img{width:100%}
+.sp-duo .ph-i{position:absolute;width:21%;left:12%;top:26%}
+@media (max-width:639px){.sp-duo .scr{left:20px;right:-240px}.sp-duo .ph-i{width:42%;left:32px;top:24%}}
+.th-d{display:none!important}[data-theme="dark"] .th-l{display:none!important}[data-theme="dark"] .th-d{display:block!important}
+/* detail */
+.sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,4vw,56px) 0 clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.sp-stats>div{padding:var(--s4) var(--s4) 0 0}[dir="rtl"] .sp-stats>div{padding:var(--s4) 0 0 var(--s4)}
+.sp-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.1}
+.sp-stats span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-3)}
+@media (max-width:639px){.sp-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s4)}}
 .sp-sec{margin-top:var(--sec)}
-.sp-sec>h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.2;margin:0 0 var(--s3)}
-.sp-sec>p.d{color:var(--ink-2);font-size:var(--t-body);line-height:1.65;max-width:62ch;margin:0 0 var(--s8);text-wrap:pretty}
-[lang="ar"] .sp-sec>p.d{line-height:1.95}
-.sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sp-stats>div{padding:var(--s6) var(--s4);border-inline-start:1px solid var(--line)}
-.sp-stats>div:first-child{border-inline-start:0;padding-inline-start:0}
-.sp-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,56px);line-height:1}
-.sp-stats span{display:block;margin-top:var(--s2);font-size:var(--t-caption);color:var(--ink-3)}
-@media (max-width:640px){.sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-stats>div:nth-child(odd){border-inline-start:0;padding-inline-start:0}.sp-stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
-.sp-lay{display:flex;align-items:stretch;gap:var(--s3);flex-wrap:wrap}
-.sp-lay .b{flex:1 1 180px;padding:var(--s6);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.sp-lay .b small{display:block;font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase}
-[lang="ar"] .sp-lay .b small{font-family:var(--sans);text-transform:none;font-size:14px}
-.sp-lay .b strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;margin:var(--s2) 0}
-.sp-lay .b span{font-size:var(--t-caption);color:var(--ink-2);line-height:1.5}
-.sp-lay .a{align-self:center;color:var(--ink-3);flex:0 0 auto}
-.sp-lay .a svg{width:20px;height:20px;display:block}
-[dir="rtl"] .sp-lay .a svg{transform:scaleX(-1)}
-@media (max-width:700px){.sp-lay .a{display:none}}
-.sp-cols{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.sp-cols span{padding:6px 12px;border-radius:99px;font:500 var(--t-caption) var(--mono);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
-.sp-cols span b{color:var(--ink);font-weight:500}
-.sp-sg{margin-bottom:var(--s8)}
-.sp-sg h4{margin:0 0 var(--s3);font:500 var(--t-caption) var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
-[lang="ar"] .sp-sg h4{font-family:var(--sans);text-transform:none;font-size:14px;letter-spacing:0}
-.sp-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:var(--s3)}
-.sp-sw>div{border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
-.sp-sw .c{height:60px;position:relative;background-image:linear-gradient(135deg,var(--l) 0 50%,var(--d) 50% 100%)}
-.sp-sw .c.one{background-image:none;background-color:var(--l)}
-.sp-sw .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;text-align:start}
-.sp-sw .t b{font:500 12px var(--mono);color:var(--ink);overflow-wrap:anywhere}
-.sp-sw .t span{font:400 11px var(--mono);color:var(--ink-3)}[lang="ar"] .sp-sw .t span{font-family:var(--sans);font-size:12px}[lang="ar"] .sp-sw .t span bdi{font:400 11px "Geist Mono",ui-monospace,monospace}
-.sp-tr{border-top:1px solid var(--line)}
-.sp-tr>div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) auto;gap:var(--s4);align-items:baseline;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
-.sp-tr .n{font:500 12px var(--mono);color:var(--ink-3);direction:ltr;text-align:start}
-.sp-tr .s{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.2;color:var(--ink)}
-.sp-tr .v{font:400 12px var(--mono);color:var(--ink-3);direction:ltr;white-space:nowrap}
-@media (max-width:640px){.sp-sp>div{grid-template-columns:116px minmax(0,1fr) 48px}.sp-tr>div{grid-template-columns:1fr auto;gap:var(--s2)}.sp-tr .n{grid-column:1/-1}}
-.sp-two>div{min-width:0}.sp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12)}
-@media (max-width:900px){.sp-two{grid-template-columns:1fr;gap:var(--s8)}}
-.sp-sp>div{display:grid;grid-template-columns:168px minmax(0,1fr) 52px;gap:var(--s3);align-items:center;padding:6px 0;direction:ltr}
-.sp-sp .n{font:500 12px var(--mono);color:var(--ink-3)}
-.sp-sp i{display:block;height:12px;border-radius:3px;background:var(--accent)}
-.sp-sp .v{font:400 12px var(--mono);color:var(--ink-3);text-align:end}
-.sp-rd{display:flex;flex-wrap:wrap;gap:var(--s4);direction:ltr}
-.sp-rd>div{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}
-.sp-rd i{display:block;width:64px;height:64px;background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.sp-rd span{font:500 12px var(--mono);color:var(--ink-3)}
-.sp-rd em{font:400 11px var(--mono);color:var(--ink-3);font-style:normal}
-.sp-demo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--s12);align-items:start}
-@media (max-width:900px){.sp-demo{grid-template-columns:1fr;gap:var(--s8)}}
-.sp-ins{display:flex;flex-direction:column;gap:var(--s6)}
-.sp-tg{display:inline-flex;align-items:center;gap:var(--s3);align-self:flex-start;height:44px;padding:0 20px 0 14px;border-radius:99px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:500 var(--t-ui) var(--sans);cursor:pointer}
-.sp-tg i{width:30px;height:18px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
-.sp-tg i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .2s var(--ease)}
-.sp-tg[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
-.sp-tg[aria-pressed="true"] i{background:var(--accent)}
-.sp-tg[aria-pressed="true"] i::after{transform:translateX(12px)}
-[dir="rtl"] .sp-tg[aria-pressed="true"] i::after{transform:translateX(-12px)}
-.sp-tg:focus-visible,.sp-pt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sp-pt{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.sp-pt button{height:36px;padding:0 14px;border-radius:99px;background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);font:500 13px var(--sans);cursor:pointer;transition:box-shadow .2s,color .2s}
-.sp-pt button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
-@media (hover:hover){.sp-pt button:hover{color:var(--ink)}}
-.sp-rd2{min-height:168px;padding:var(--s6);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.sp-rd2 .e{color:var(--ink-3);font-size:var(--t-body);line-height:1.6;margin:0}
-[lang="ar"] .sp-rd2 .e{line-height:1.9}
-.sp-rd2 h5{margin:0 0 var(--s4);font-family:var(--serif);font-weight:400;font-size:24px}
-.sp-rd2 dl{margin:0;display:flex;flex-direction:column;gap:var(--s3)}
-.sp-rd2 dt{font:500 13px var(--mono);color:var(--ink);text-align:start;overflow-wrap:anywhere}
-.sp-rd2 dd{margin:2px 0 0;font:400 12px var(--mono);color:var(--ink-3);text-align:start}[lang="ar"] .sp-rd2 dd{font-family:var(--sans);font-size:13px}[lang="ar"] .sp-rd2 dd bdi{font:400 12px "Geist Mono",ui-monospace,monospace}
-.sp-rd2 .sq{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px var(--line)}
-.sp-nx{display:flex;gap:var(--s3);flex-wrap:wrap}
-/* demo phone */
-.dm{--k-frame:#1A1917;width:300px;max-width:100%;margin-inline:auto;background:var(--k-bg);color:var(--k-t1);border-radius:40px;border:7px solid var(--k-frame);padding:18px 16px 22px;font-family:var(--sans);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:background .3s,color .3s}
-[data-theme="dark"] .dm{--k-frame:#34322E}
-.dm [data-p]{transition:outline-color .15s}
-.sp-demo.on .dm [data-p]{cursor:pointer}
-@media (hover:hover){.sp-demo.on .dm [data-p]:hover{outline:2px dashed var(--accent);outline-offset:2px}}
-.dm .sel{outline:2px solid var(--accent)!important;outline-offset:2px}
-.dm-bar{display:flex;align-items:center;justify-content:space-between;font:500 11px var(--mono);color:var(--k-t2);direction:ltr}
-.dm-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dm-hd b{font-size:18px;font-weight:600;line-height:1.3}
-.dm-hd svg{width:20px;height:20px;color:var(--k-t2);flex:none}
-.dm-card{background:var(--k-surf);border-radius:var(--k-r);box-shadow:inset 0 0 0 1px var(--k-bd);padding:12px;display:flex;flex-direction:column;gap:10px}
-.dm-img{height:112px;border-radius:calc(var(--k-r) - 2px);background:var(--k-brs);display:flex;align-items:center;justify-content:center;color:var(--k-pri)}
-.dm-img svg{width:84px;height:auto}
-.dm-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dm-ti{font-size:16px;font-weight:600;line-height:1.3;margin:0}
-.dm-sub{font-size:13px;color:var(--k-t2);line-height:1.4;margin:0}
-.dm-pr{font-size:16px;font-weight:700;color:var(--k-t-brand)}
-.dm-pr small{font-size:12px;font-weight:500;color:var(--k-t3)}
-.dm-bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--k-oks);color:var(--k-ok)}
-.dm-bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.dm-btn{display:flex;align-items:center;justify-content:center;height:var(--k-bh);border-radius:var(--k-r);background:var(--k-pri);color:var(--k-on);font-size:15px;font-weight:600}
-.dm-in{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:calc(var(--k-r) - 2px);box-shadow:inset 0 0 0 1px var(--k-bd);color:var(--k-t3);font-size:14px}
-.dm-in svg{width:18px;height:18px}
-.dm-bar2{height:8px;border-radius:99px;background:var(--k-mut);overflow:hidden}
-.dm-bar2 i{display:block;height:100%;width:58%;background:var(--k-slots);border-radius:99px;margin-inline-end:auto}
-.dm-glass{box-shadow:inset 0 0 0 1px var(--k-glassb),0 4px 16px rgba(0,0,0,.07)!important;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:99px;background:var(--k-glass);box-shadow:inset 0 0 0 1px var(--k-glassb);font-size:13px;color:var(--k-t1)}
-.dm-glass svg{width:16px;height:16px;color:var(--k-slots)}
-.dm-w{--k-r:12px;--k-bh:48px;--k-bg:#FFFFFF;--k-surf:#FFFFFF;--k-t1:#111827;--k-t2:#4B5565;--k-t3:#9CA3AF;--k-bd:#E5E7EB;--k-pri:#5C2FA2;--k-on:#FFFFFF;--k-t-brand:#4C2588;--k-brs:#F7F5FA;--k-ok:#16A34A;--k-oks:#ECFDF5}
-[data-theme="dark"] .dm-w{--k-bg:#0A0F1A;--k-surf:#111827;--k-t1:#F9FAFB;--k-t2:#9CA3AF;--k-t3:#6B7280;--k-bd:#374151;--k-pri:#885ECA;--k-on:#FFFFFF;--k-t-brand:#B197D8;--k-brs:#1F0E3A;--k-ok:#16A34A;--k-oks:#156534}
-[data-theme="dark"] .dm-w .dm-bd{color:#ECFDF5}
-.dm-p{--k-r:14px;--k-bh:52px;--k-bg:#FFFFFF;--k-surf:#FFFFFF;--k-t1:#0A0A0A;--k-t2:#4F574B;--k-t3:#666E61;--k-bd:#E1E5DC;--k-pri:#62A112;--k-on:#0A0A0A;--k-t-brand:#3F7310;--k-brs:#E8F3D9;--k-ok:#0B7A55;--k-oks:#E2F4EC;--k-mut:#E9ECE5;--k-slots:#1B64D0;--k-glass:rgba(255,255,255,.62);--k-glassb:rgba(255,255,255,.75)}
-[data-theme="dark"] .dm-p{--k-bg:#0B0D0A;--k-surf:#151813;--k-t1:#F2F4EF;--k-t2:#AAB2A4;--k-t3:#8D9587;--k-bd:#2D3329;--k-pri:#80BA36;--k-on:#0A0A0A;--k-t-brand:#8FCB4E;--k-brs:#1E2C12;--k-ok:#3CC48F;--k-oks:#11291F;--k-mut:#252A21;--k-slots:#5A9BFF;--k-glass:rgba(28,32,25,.62);--k-glassb:rgba(255,255,255,.1)}
-.dm-p{background-image:radial-gradient(120% 60% at 80% 0%,var(--k-brs),transparent 70%)}
+.sp-sec>.hd{max-width:680px;margin-bottom:clamp(28px,3.4vw,44px)}
+.sp-sec h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.14;margin:0 0 var(--s3);text-wrap:balance}
+[lang="ar"] .sp-sec h3{line-height:1.45}
+.sp-sec .hd p{color:var(--ink-2);font-size:var(--t-body);line-height:1.65;margin:0;text-wrap:pretty}
+[lang="ar"] .sp-sec .hd p{line-height:1.95}
+.tk{font:500 13px/1.5 "Geist Mono",ui-monospace,monospace;unicode-bidi:isolate;direction:ltr;overflow-wrap:anywhere}
+.sq{display:inline-block;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);flex:none}
+/* segmented + switches */
+.sg{display:inline-flex;padding:4px;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.sg button{height:36px;padding:0 16px;border:0;border-radius:99px;background:transparent;color:var(--ink-2);font:500 14px var(--sans);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.sg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.sg button:not([aria-pressed="true"]):hover{color:var(--ink)}}
+.sp button:focus-visible,.sp input:focus-visible+.bar i,.sp [tabindex="0"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ct-g{display:grid;gap:var(--s6);align-content:start}
+.ct-g .f{display:grid;gap:var(--s2);justify-items:start}
+.ct-g .f>span{font-size:14px;color:var(--ink-3)}
+/* player */
+.pl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.pl .sp-st{display:grid;place-items:center;padding:clamp(28px,4vw,52px) 20px}
+.pl .ph-i{width:min(300px,78%)}
+.pl.flp{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:860px){.pl,.pl.flp{grid-template-columns:1fr}.pl .sp-st{order:-1}}
+.vals{margin:0;border-top:1px solid var(--line)}
+.vals>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.vals .sq{width:22px;height:22px;border-radius:6px;transition:background .35s}
+.vals dt{margin:0}.vals dd{margin:0;color:var(--ink-3)}.vals dd.tk{font-weight:400}
+/* compare */
+.cmp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media (max-width:760px){.cmp2{grid-template-columns:1fr}}
+.cmp2 .sp-st{display:grid;place-items:center;padding:clamp(28px,4vw,56px) 20px}
+.cp{position:relative;direction:ltr;--p:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cp.ph-i{width:min(320px,80%)}
+.cp img{pointer-events:none}
+.cp .b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:inset(0 0 0 var(--p))}
+.cp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);pointer-events:none}
+.cp .bar i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#1A1917;box-shadow:0 6px 18px rgba(0,0,0,.28);display:grid;place-items:center}
+.cp.wd{border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.cp.wd img{width:100%}
+@media (max-width:639px){.cp.wd img{aspect-ratio:4/5;object-fit:cover;object-position:center}.cp.wd .b{object-position:center}}
+.cap{margin:var(--s3) 0 0;font-size:14px;line-height:1.55;color:var(--ink-3)}
+/* card variants */
+.cv{width:min(420px,92%)}.cv img{width:100%;filter:drop-shadow(0 22px 26px rgba(30,16,60,.16))}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 16px var(--sans);text-align:start;cursor:pointer}
+.sw i{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s var(--ease)}
+.sw[aria-checked="true"] i{background:var(--accent)}
+.sw[aria-checked="true"] i::after{transform:translateX(18px)}[dir="rtl"] .sw[aria-checked="true"] i::after{transform:translateX(-18px)}
+/* modes panel */
+.md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:760px){.md{grid-template-columns:1fr}}
+.md>div{padding:clamp(20px,3vw,40px)}
+.md h4{margin:0 0 var(--s4);font:500 16px var(--sans)}
+.md .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0}
+.md .r .sq{width:30px;height:30px;border-radius:8px}
+.md .r .tk:last-child{opacity:.66;font-weight:400}
+/* rules */
+.ru{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);border-top:1px solid var(--line)}
+.ru>div{padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+.ru h4{margin:0 0 6px;font:500 17px/1.4 var(--sans)}
+.ru p{margin:0;color:var(--ink-2);font-size:var(--t-body);line-height:1.6}[lang="ar"] .ru p{line-height:1.9}
+@media (max-width:760px){.ru{grid-template-columns:1fr}}
+/* inspector */
+.ins .ph-i{position:relative;overflow:visible;cursor:crosshair;width:min(340px,86%)}
+.ins .ph-i img{aspect-ratio:auto;border-radius:12.2%/5.65%}
+.ins .ol{position:absolute;pointer-events:none;border-radius:6px;box-shadow:0 0 0 2px #E8601C,0 0 0 5px rgba(232,96,28,.22);transition:left .16s,top .16s,width .16s,height .16s}
+.ins .ol b{position:absolute;bottom:100%;left:-2px;margin-bottom:6px;padding:3px 8px;border-radius:6px;background:#C04A0E;color:#fff;font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;white-space:nowrap}
+.ins .ol.lo b{bottom:auto;top:100%;margin:6px 0 0}.ins .ol.ri b{left:auto;right:-2px}
+.rd h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2;margin:0 0 4px;direction:ltr;text-align:start}
+[dir="rtl"] .rd h4{text-align:right}
+.rd{min-height:380px}
+.rd .sb{margin:0 0 var(--s4);font-size:14px;color:var(--ink-3)}
+.ch{padding:12px 0;border-top:1px solid var(--line)}
+.ch small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:6px}
+.ch .ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;direction:ltr}
+[dir="rtl"] .ch .ln{justify-content:flex-end}
+.ch .ln svg{width:12px;height:12px;color:var(--ink-3);flex:none}
+.ch .tk.p{padding:4px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:7px}
+.ch .tk.v{color:var(--ink-3);font-weight:400}
+.nv{display:flex;gap:var(--s2);margin-top:var(--s6)}
+.nv button{height:40px;padding:0 16px;border:0;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+@media (hover:hover){.nv button:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+/* pins */
+.pn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media (max-width:1000px){.pn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pn{grid-template-columns:1fr}}
+.pn .bx{border-radius:24px;background:#F4F6F1;padding:28px 14px 14px;display:grid;gap:22px;justify-items:center}
+.pn .bx .p{height:118px;width:auto}.pn .bx .w{width:100%;border-radius:12px}
+.pn h4{margin:var(--s4) 0 var(--s2);font:500 17px var(--sans)}
+.pn .ln{display:grid;gap:4px;justify-items:start}
+.pn .ln .tk{color:var(--ink-3);display:inline-flex;gap:8px;align-items:center}.pn .ln .tk:first-child{color:var(--ink)}
+/* states */
+.ss{display:grid;border-top:1px solid var(--line)}
+.ss button{display:grid;gap:0;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink-2);text-align:start;font:500 16px/1.4 var(--sans);cursor:pointer}
+.ss button span{display:grid;grid-template-rows:0fr;font-weight:400;font-size:15px;line-height:1.6;color:var(--ink-2);transition:grid-template-rows .3s var(--ease)}
+.ss button span i{font-style:normal;overflow:hidden}
+.ss button[aria-pressed="true"]{color:var(--ink)}.ss button[aria-pressed="true"] span{grid-template-rows:1fr}
+@media (hover:hover){.ss button:hover{color:var(--ink)}}
+.wg{width:min(420px,92%);filter:drop-shadow(0 26px 34px rgba(20,30,8,.28))}
+.wg img{width:100%}
+/* three products */
+.tp{display:grid;grid-template-columns:1.62fr 1fr;gap:clamp(16px,2vw,28px)}
+.tp .w1{border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.tp .w1 img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tp .w1.full{grid-column:1/-1}
+.tp .sp-st{border-radius:24px;display:grid;place-items:start center;padding:32px 20px 0;aspect-ratio:1/1.02}.tp .sp-st .ph-i{width:min(260px,66%)}
+@media (max-width:760px){.tp{grid-template-columns:1fr}.tp .w1 img{height:auto}}
+.bt{border-radius:28px;overflow:hidden;background:#F4F6F1;padding:clamp(16px,3vw,40px)}.bt img{width:100%}
+/* ramps */
+.rp{display:grid;gap:14px}
+.rp>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s4);align-items:center}
+.rp .rw{display:flex;gap:3px;direction:ltr}
+.rp .rw i{flex:1;height:clamp(40px,5vw,64px);position:relative;box-shadow:inset 0 0 0 1px rgba(127,127,127,.18)}
+.rp .rw i:first-child{border-radius:12px 0 0 12px}.rp .rw i:last-child{border-radius:0 12px 12px 0}
+.rp .rw i.u::after{content:"";position:absolute;left:50%;bottom:8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--o)}
+@media (max-width:639px){.rp>div{grid-template-columns:1fr;gap:6px}}
+.sp-nx{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--sec)}
+@media (prefers-reduced-motion:reduce){.rise,.ins .ol,.ss button span{transition:none}}
+[dir="rtl"] :is(.vals dt,.md .r .tk:nth-child(2)){text-align:right}
 </style>
 </head>
 <body>
@@ -1727,7 +1759,7 @@ function render(first){const t=I18N[lang];root.lang=lang;root.dir=lang==="ar"?"r
   [$("#tag"),$("#copy")].forEach(e=>e.animate([{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],{duration:500,easing:EASE}))}
  $("#langBtn").innerHTML=lang==="en"?"<b>EN</b> <span>/ ع</span>":"<span>EN /</span> <b>ع</b>";
  $("#poke").addEventListener("click",()=>{SFX.beads();const tp=$("#tip");tp.classList.add("nudge");swing(9);setTimeout(()=>tp.classList.remove("nudge"),1800)});
- setGreet(false);setTip();tick();renderWork();clDots();pgRender();syRender();ctUpd();if(root.classList.contains("route-work"))awRender();dsRender();if(root.classList.contains("route-case")&&curCase>=0)openCase(curCase,"keep")}
+ setGreet(false);setTip();tick();renderWork();clDots();pgRender();syRender();ctUpd();if(root.classList.contains("route-work"))awRender();if(dsS)dsS.lg=lang;dsRender();if(root.classList.contains("route-case")&&curCase>=0)openCase(curCase,"keep")}
 const h1=$(".hello h1"),gl=$("#greetLang");
 function mkG(g){const e=document.createElement("span");e.className="g";e.textContent=g;e.dir=/[\u0600-\u06FF]/.test(g)?"rtl":"ltr";return e}
 function setGreet(a=true){const [g,l]=GREETS[lang][gi%GREETS[lang].length],old=h1.querySelector(".g:not(.out)"),n=mkG(g);
@@ -2133,180 +2165,161 @@ addEventListener("popstate",()=>{const h=location.hash;if(h.startsWith("#work/")
  addEventListener("scroll",()=>{pv.classList.remove("on");cur=-1},{passive:true});
 })();
 /* design systems pages */
-const DS={
- werent:{name:"WeRent",
-  en:{line:"Car rental app for Saudi Arabia. Light and dark modes, Arabic and English, one set of components.",
-   lead:"A token-first system for the WeRent app. Raw colors sit in one layer, meaning sits in the next, and components take their color from the mode, so a state looks the same wherever it appears.",
-   lay:[["Primitives","Colors","54 raw colors. No screen points at them."],["Semantic","Semantic Colors","49 roles in Light and Dark: surface, text, border, action, status, icon."],["Component","Component Colors","38 roles for component parts, also in Light and Dark."]],
-   other:[["Spacing",25],["Sizing",25],["Radius",8],["Border",6],["Effects",14],["Typography",27],["Motion",5],["Grid & Breakpoints",17]],
-   semT:"Semantic spacing",why:"Switching mode swaps values and never touches a component. The type scale and the font family variables carry both English and Arabic, so the Arabic layouts use the same system and are not a patch on top.",
-   tsub:"Sizes come from the Typography collection. Weights available: 400, 500, 600, 700. Line heights: 1.2, 1.5, 1.75.",
-   fonts:"Modulus Pro for English, DIN Next LT W23 for Arabic. The live demo uses the site fonts."},
-  ar:{line:"تطبيق تأجير سيارات في السعودية. وضعان فاتح وداكن، عربي وإنجليزي، ومجموعة مكوّنات واحدة.",
-   lead:"نظام قائم على الـ tokens لتطبيق WeRent. الألوان الخام في طبقة، والمعنى في طبقة بعدها، والمكوّنات تأخذ لونها من الوضع، فتبدو الحالة نفسها في كل مكان.",
-   lay:[["أساسية","Colors","٥٤ لونًا خامًا. لا تشير إليها الشاشات مباشرة."],["دلالية","Semantic Colors","٤٩ دورًا في الوضعين الفاتح والداكن: سطح، نص، حد، إجراء، حالة، أيقونة."],["مكوّنات","Component Colors","٣٨ دورًا لأجزاء المكوّنات، في الوضعين أيضًا."]],
-   other:[["Spacing",25],["Sizing",25],["Radius",8],["Border",6],["Effects",14],["Typography",27],["Motion",5],["Grid & Breakpoints",17]],
-   semT:"المسافات الدلالية",why:"تبديل الوضع يغيّر القيم فقط ولا يلمس أي مكوّن. ومتغيّرات الخط والمقاييس تخدم الإنجليزية والعربية معًا، فالتصاميم العربية على النظام نفسه وليست إضافة فوقه.",
-   tsub:"المقاسات من مجموعة Typography. الأوزان المتاحة: 400 و500 و600 و700. ارتفاعات السطر: 1.2 و1.5 و1.75.",
-   fonts:"خط Modulus Pro للإنجليزية وDIN Next LT W23 للعربية. العرض الحي يستخدم خطوط الموقع."},
-  stats:[268,11,50,68],variants:568,
-  colors:[
-   ["act",[["color/action/primary","#5C2FA2","#885ECA"],["color/action/primary-hover","#4C2588","#B197D8"],["color/action/primary-pressed","#3C1C6E","#D3C6E6"],["color/action/secondary","#00D5C1","#1DEDD9"],["color/action/secondary-hover","#00B2A2","#73E8DD"],["color/surface/brand","#F7F5FA","#1F0E3A"],["color/text/brand","#4C2588","#B197D8"]]],
-   ["sur",[["color/background/default","#FFFFFF","#0A0F1A"],["color/background/subtle","#F9FAFB","#111827"],["color/surface/default","#FFFFFF","#111827"],["color/surface/elevated","#FFFFFF","#1F2937"],["color/background/inverse","#111827","#FFFFFF"]]],
-   ["txt",[["color/text/primary","#111827","#F9FAFB"],["color/text/secondary","#4B5565","#9CA3AF"],["color/text/tertiary","#9CA3AF","#6B7280"],["color/text/disabled","#D1D5DB","#4B5565"],["color/text/inverse","#FFFFFF","#FFFFFF"],["color/text/link","#5C2FA2","#B197D8"],["color/border/default","#E5E7EB","#374151"],["color/border/focus","#5C2FA2","#885ECA"]]],
-   ["sta",[["color/status/success","#16A34A","#16A34A"],["color/status/warning","#D97706","#D97706"],["color/status/error","#DC2626","#DC2626"],["color/status/info","#3B82F6","#3B82F6"],["color/status/success-subtle","#ECFDF5","#156534"],["color/status/error-subtle","#FEF2F2","#991B1B"]]]],
-  type:[["typography/size/display",48],["typography/size/h1",36],["typography/size/h2",30],["typography/size/h3",24],["typography/size/h4",20],["typography/size/body-lg",18],["typography/size/body",16],["typography/size/body-sm",14],["typography/size/caption",12],["typography/size/overline",10]],
-  space:[["spacing/2",2],["spacing/4",4],["spacing/8",8],["spacing/12",12],["spacing/16",16],["spacing/24",24],["spacing/32",32],["spacing/48",48],["spacing/64",64],["spacing/96",96],["spacing/128",128]],
-  semsp:[["spacing/page",24],["spacing/section",64],["spacing/component",16],["spacing/content",12],["spacing/inline",8],["spacing/stack",4]],
-  radius:[["xs",2],["sm",4],["md",8],["lg",12],["xl",16],["2xl",24],["full",9999]],
-  extra:{k:"motion",t:[["duration/instant",100],["duration/fast",150],["duration/normal",250],["duration/slow",400],["duration/slower",600]]},
-  tv:{"radius/lg":"12","radius/md":"8","spacing/component":"16","typography/size/body":"16","typography/size/body-sm":"14","typography/weight/semibold":"600","typography/weight/bold":"700"},
-  parts:[
-   {id:"bg",ks:["color/background/default"],r:["App background","خلفية التطبيق"]},
-   {id:"card",ks:["color/surface/default","color/border/default","radius/lg","spacing/component"],r:["Card surface, border, corner and padding","سطح البطاقة وحدّها وزواياها وحشوها"]},
-   {id:"img",ks:["color/surface/brand","color/action/primary"],r:["Image area and car glyph","منطقة الصورة ورسم السيارة"]},
-   {id:"title",ks:["color/text/primary","typography/size/body","typography/weight/semibold"],r:["Card title","عنوان البطاقة"]},
-   {id:"sub",ks:["color/text/secondary","typography/size/body-sm"],r:["Supporting text","النص المساعد"]},
-   {id:"price",ks:["color/text/brand","typography/weight/bold"],r:["Price","السعر"]},
-   {id:"badge",ks:["color/status/success","color/status/success-subtle"],r:["Status badge","شارة الحالة"]},
-   {id:"btn",ks:["color/action/primary","color/text/inverse","radius/lg"],r:["Primary button","الزر الأساسي"]},
-   {id:"in",ks:["color/border/default","color/text/tertiary","radius/md"],r:["Input field","حقل الإدخال"]}],
-  demo:{en:{t:"Rent a car",ti:"Toyota Camry 2024",sub:"Automatic · 5 seats · Riyadh",pr:"180",un:"SAR / day",bd:"Available",btn:"Book now",ph:"Pickup date"},ar:{t:"استأجر سيارة",ti:"تويوتا كامري 2024",sub:"أوتوماتيك · 5 مقاعد · الرياض",pr:"180",un:"ر.س / يوم",bd:"متاحة",btn:"احجز الآن",ph:"تاريخ الاستلام"}}},
- powerhives:{name:"Power Hives",
-  en:{line:"Power bank rental app for Saudi Arabia. Arabic first, light and dark, with a glass layer for sheets and chips.",
-   lead:"The system behind the Power Hives app and website. One primitive layer feeds the color roles, and the roles go beyond generic UI: station pins, inventory, data freshness and glass surfaces are named tokens too.",
-   lay:[["Primitives","Primitives","107 raw values: the green scale, neutrals and signal colors."],["Color roles","Color","44 roles in Light and Dark, including pin, inventory, freshness and glass."]],
-   other:[["Spacing",13],["Radius",6],["Size",12],["Effects",4],["Typography",3],["Prototype",1]],
-   semT:"Sizes and layout",why:"The product has its own vocabulary, so the tokens do too: a pin is available, limited, unavailable or a return point, and each has a role. Every spacing, radius and size value is even, so nothing ends up on an odd pixel.",
-   tsub:"The type styles are grouped as Display, Text, Numbers, Expressive and Web, with a parallel Currency set. Sizes below come from the app and website styles.",
-   fonts:"IBM Plex Sans Arabic for the whole system. The live demo uses the site fonts."},
-  ar:{line:"تطبيق تأجير شواحن في السعودية. العربية أولًا، وضعان فاتح وداكن، وطبقة زجاجية للأوراق والشارات.",
-   lead:"النظام خلف تطبيق Power Hives وموقعه. طبقة خام واحدة تغذّي أدوار الألوان، والأدوار تتجاوز الواجهة العامة: دبابيس المحطات والمخزون وحداثة البيانات والأسطح الزجاجية كلها tokens بأسماء.",
-   lay:[["أساسية","Primitives","١٠٧ قيم خام: تدرّج الأخضر والرماديات وألوان الإشارة."],["أدوار الألوان","Color","٤٤ دورًا في الوضعين الفاتح والداكن، تشمل الدبوس والمخزون والحداثة والزجاج."]],
-   other:[["Spacing",13],["Radius",6],["Size",12],["Effects",4],["Typography",3],["Prototype",1]],
-   semT:"المقاسات والتخطيط",why:"للمنتج مفرداته الخاصة، فللـ tokens مفرداتها: الدبوس متاح أو محدود أو غير متاح أو نقطة إرجاع، ولكل حالة دور. وكل قيم المسافات والزوايا والمقاسات زوجية، فلا شيء يقع على بكسل فردي.",
-   tsub:"أنماط النص مجمّعة في Display وText وNumbers وExpressive وWeb، مع مجموعة موازية للعملة. المقاسات أدناه من أنماط التطبيق والموقع.",
-   fonts:"خط IBM Plex Sans Arabic للنظام كله. العرض الحي يستخدم خطوط الموقع."},
-  stats:[190,8,60,55],variants:220,
-  colors:[
-   ["act",[["primary/default","#62A112","#80BA36"],["primary/pressed","#4F8A0E","#62A112"],["primary/subtle","#E8F3D9","#1E2C12"],["primary/on-subtle","#2F560D","#B3DD82"],["primary/on","#0A0A0A","#0A0A0A"],["text/link","#3F7310","#8FCB4E"]]],
-   ["sur",[["bg/default","#FFFFFF","#0B0D0A"],["surface/default","#FFFFFF","#151813"],["surface/subtle","#F4F6F1","#1C2019"],["surface/muted","#E9ECE5","#252A21"],["surface/inverse","#0A0A0A","#F2F4EF"],["glass/bg","#FFFFFF@0.62","#1C2019@0.62"],["glass/border","#FFFFFF@0.75","#FFFFFF@0.10"]]],
-   ["txt",[["text/primary","#0A0A0A","#F2F4EF"],["text/secondary","#4F574B","#AAB2A4"],["text/tertiary","#666E61","#8D9587"],["border/default","#E1E5DC","#2D3329"],["border/strong","#848C7F","#727B6C"],["border/focus","#1B64D0","#5A9BFF"]]],
-   ["sta",[["status/success","#0B7A55","#3CC48F"],["status/warning","#9A5200","#F2B24C"],["status/danger","#C42B1C","#FF7A6B"],["status/info","#1B64D0","#5A9BFF"],["pin/available","#62A112","#80BA36"],["pin/limited","#F5A524","#F5A524"],["pin/unavailable","#9AA294","#5E6658"],["pin/return","#1B64D0","#5A9BFF"],["inventory/banks","#3F7310","#8FCB4E"],["inventory/slots","#1B64D0","#5A9BFF"]]]],
-  type:[["Web/Hero",88],["Web/H1",56],["Numbers/amount-hero",48],["Display/display",32],["Display/title-1",24],["Display/title-2",20],["Text/body-lg",16],["Text/body",14],["Text/button",16],["Text/caption",12]],
-  space:[["space/0-5",2],["space/1",4],["space/2",8],["space/3",12],["space/4",16],["space/5",20],["space/6",24],["space/8",32],["space/10",40],["space/12",48],["space/16",64]],
-  semsp:[["size/touch-min",44],["size/button-sm",40],["size/button",52],["size/nav-bar",56],["size/bottom-nav",64],["space/safe-bottom",34],["space/tab-bar-clearance",120]],
-  radius:[["xs",6],["sm",10],["md",14],["lg",20],["xl",28],["full",9999]],
-  extra:{k:"effects",t:[["blur/glass",22],["blur/sheet",30],["opacity/disabled",40],["opacity/pressed",88]]},
-  tv:{"radius/md":"14","size/button":"52","space/4":"16"},
-  parts:[
-   {id:"bg",ks:["bg/default"],r:["App background","خلفية التطبيق"]},
-   {id:"card",ks:["surface/default","border/default","radius/md","space/4"],r:["Station card","بطاقة المحطة"]},
-   {id:"title",ks:["text/primary"],r:["Station name","اسم المحطة"]},
-   {id:"sub",ks:["text/secondary"],r:["Supporting text","النص المساعد"]},
-   {id:"badge",ks:["pin/available","primary/subtle"],r:["Availability, same role as the map pin","التوفّر، بنفس دور دبوس الخريطة"]},
-   {id:"bar",ks:["inventory/slots","surface/muted"],r:["Free slots meter","مؤشر الفتحات الفارغة"]},
-   {id:"glass",ks:["glass/bg","glass/border"],r:["Glass chip","شارة زجاجية"]},
-   {id:"btn",ks:["primary/default","primary/on","radius/md","size/button"],r:["Primary button","الزر الأساسي"]}],
-  demo:{en:{ti:"Mall station · Level 1",sub:"120 m away",bd:"Available",sl:"7 of 12 slots free",gl:"Return here",btn:"Rent a charger",hd:"Nearby stations"},ar:{ti:"محطة المول · الدور الأول",sub:"على بعد ١٢٠ م",bd:"متاحة",sl:"٧ من ١٢ فتحة فارغة",gl:"يمكن الإرجاع هنا",btn:"استأجر شاحنًا",hd:"المحطات القريبة"}}}
-};
+const DSD={"img":{"res_ar_l":["assets/eeeb8cf8d7c8.webp",780,1688],"fil_ar_l":["assets/3c5f2b67796f.webp",780,1688],"emp_en_l":["assets/16a7f1f43548.webp",780,1688],"res_ar_d":["assets/2fccccf87e1e.webp",780,1688],"fil_ar_d":["assets/aa632c3fca1a.webp",780,1688],"emp_en_d":["assets/78c1b0cb0b69.webp",780,1688],"emp_ar_l":["assets/00729a403876.webp",780,1688],"emp_ar_d":["assets/408c98508f0e.webp",780,1688],"hom_en_l":["assets/1e5bce4f922e.webp",470,1017],"hom_ar_l":["assets/cd1bef0dace8.webp",470,1017],"hom_en_d":["assets/3f8381740795.webp",470,1017],"hom_ar_d":["assets/cea756e26bd4.webp",470,1017],"car_101":["assets/2952cd3d84ce.webp",722,670],"car_100":["assets/adfeb45b73e4.webp",722,670],"car_111":["assets/f3215eb4375b.webp",722,670],"car_110":["assets/1a8dd5bc8570.webp",722,670],"car_001":["assets/367d6def80e3.webp",722,670],"car_000":["assets/527ae78cc626.webp",722,670],"car_011":["assets/5ee609e0ff03.webp",722,670],"car_010":["assets/e7025e149bd9.webp",722,670],"ph_sta":["assets/695e596fd566.webp",624,1351],"ph_home":["assets/f585459f2e14.webp",624,1351],"ph_ret":["assets/a33eadf57f92.webp",624,1351],"ph_act":["assets/b388d7c7ee05.webp",624,1431],"ph_ord":["assets/a892dab96bd5.webp",624,1351],"ph_web":["assets/91ca32308bf2.webp",1296,828],"wd0":["assets/1c9902708d27.webp",716,544],"wd1":["assets/1a47e6be0c6b.webp",716,544],"wd2":["assets/1698968ead40.webp",716,544],"wd3":["assets/3b887886b3f6.webp",716,544],"wd4":["assets/3a926e114f4d.webp",716,544],"wd5":["assets/47945fe608eb.webp",716,552],"wd6":["assets/c89d272a06ac.webp",716,544],"wd7":["assets/c98253c144bd.webp",716,544],"pin_av":["assets/05e7f98864be.webp",328,370],"pin_li":["assets/6edbcf3a93c9.webp",328,370],"pin_un":["assets/66f9651e5b9b.webp",328,370],"pin_re":["assets/ad2840649388.webp",328,370],"row_av":["assets/8c07fc36761f.webp",716,133],"row_li":["assets/b1d32c14765d.webp",716,133],"row_un":["assets/e330a3865e84.webp",716,133],"row_re":["assets/1d5911c374e2.webp",716,133],"btns":["assets/e897d4fb2af7.webp",1840,880],"da_l":["assets/6dc9339101ea.webp",1876,1223],"da_d":["assets/ba74fd9839ce.webp",1876,1223],"fu_l":["assets/571c43e5d0fe.webp",1080,790],"fu_d":["assets/8552d9f03c27.webp",1080,790]},"lay":{"sta":[[0,152,390,698,"","F",{"f":"glass/bg-strong","r":"radius/xl","px":"space/4","py":"space/3","g":"space/4"}],[177,164,36,4,"","R",{"f":"border/default","r":"radius/full"}],[16,184,358,48,"","F",{"g":"space/2"}],[16,188,40,40,"Icon Button","I",{"f":"surface/default","s":"border/default","r":"radius/full"}],[31,203,10,10,"Icon/close","V",{"s":"text/primary"}],[64,188,40,40,"Icon Button","I",{"f":"surface/default","s":"border/default","r":"radius/full"}],[76,200,16,16,"export","V",{"s":"text/primary"}],[112,188,40,40,"Icon Button","I",{"f":"surface/default","s":"border/default","r":"radius/full"}],[124,201,17,15,"heart","V",{"s":"text/primary"}],[160,184,214,30,"","T",{"f":"text/primary","t":"Display/title-2"}],[160,214,214,18,"","T",{"f":"text/secondary","t":"Text/caption"}],[16,248,358,112,"","F",{"g":"space/2"}],[-122,248,160,112,"","F",{"r":"radius/lg"}],[46,248,160,112,"","F",{"r":"radius/lg"}],[214,248,160,112,"","F",{"r":"radius/lg"}],[222,326,63,26,"","F",{"f":"surface/scrim","r":"radius/full","px":"space/2","py":"space/1","g":"space/1"}],[230,330,29,18,"","T",{"f":"text/inverse","t":"Text/caption"}],[264,333,12,12,"gallery","V",{"s":"text/inverse"}],[16,376,358,28,"","F",{"g":"space/3"}],[92,381,126,18,"","F",{"g":"space/2"}],[92,381,102,18,"","T",{"f":"text/secondary","t":"Text/caption"}],[206,384,8,12,"Icon/walk","V",{"s":"text/secondary"}],[230,376,144,28,"Pill","I",{"f":"status/success-subtle","r":"radius/full","px":"space/3","g":"space/2"}],[242,381,104,18,"Pill","T",{"f":"status/success","t":"Text/label"}],[354,386,8,8,"Pill","E",{"f":"status/success"}],[16,420,358,138,"","F",{"g":"space/3"}],[16,420,173,138,"Inventory Tile","I",{"f":"status/info-subtle","r":"radius/lg","px":"space/4","py":"space/4","g":"space/2"}],[141,436,32,32,"Inventory Tile","F",{"f":"status/info","r":"radius/sm"}],[151,445,11,13,"Icon/slot","V",{"s":"text/inverse"}],[153,476,20,40,"Inventory Tile","T",{"f":"status/info","t":"Numbers/amount-lg"}],[87,524,86,18,"Inventory Tile","T",{"f":"status/info","t":"Text/label"}],[201,420,173,138,"Inventory Tile","I",{"f":"primary/subtle","r":"radius/lg","px":"space/4","py":"space/4","g":"space/2"}],[326,436,32,32,"Inventory Tile","F",{"f":"primary/default","r":"radius/sm"}],[338,445,8,14,"Icon/powerbank","V",{"s":"primary/on"}],[338,476,20,40,"Inventory Tile","T",{"f":"primary/on-subtle","t":"Numbers/amount-lg"}],[291,524,67,18,"Inventory Tile","T",{"f":"primary/on-subtle","t":"Text/label"}],[16,574,167,18,"","F",{"g":"space/1"}],[17,576,13,13,"copy","V",{"s":"text/secondary"}],[36,574,72,18,"","T",{"f":"text/primary","t":"Text/label-strong"}],[112,574,71,18,"","T",{"f":"text/secondary","t":"Text/caption"}],[278,574,96,18,"Freshness","I",{"g":"space/2"}],[278,574,80,18,"Freshness","T",{"f":"text/secondary","t":"Text/caption"}],[366,579,8,8,"Freshness","E",{"f":"freshness/fresh"}],[16,608,358,72,"","F",{"f":"surface/default","s":"border/default","r":"radius/lg","px":"space/4","py":"space/3","g":"space/3"}],[224,621,133,28,"","F",{"g":"space/2"}],[224,626,68,22,"","T",{"f":"text/primary","t":"Text/body"}],[300,621,57,28,"Money","I",{"g":"space/1"}],[300,626,11,22,"Money","T",{"f":"text/primary","t":"Currency/body-strong"}],[315,621,42,28,"Money","T",{"f":"text/primary","t":"Numbers/amount"}],[33,649,324,18,"","T",{"f":"text/secondary","t":"Text/caption"}],[16,696,358,120,"","F",{"g":"space/2"}],[16,696,358,56,"Button","I",{"f":"primary/default","r":"radius/lg","px":"space/4","g":"space/2"}],[99,712,164,24,"Button","T",{"f":"primary/on","t":"Text/button-strong"}],[273,716,17,17,"scan-barcode","V",{"s":"primary/on"}],[16,760,358,56,"Button","I",{"f":"surface/muted","r":"radius/lg","px":"space/4","g":"space/2"}],[151,776,61,24,"Button","T",{"f":"text/primary","t":"Text/button"}],[221,780,17,17,"routing-2","V",{"s":"text/primary"}]],"act":[[0,56,390,56,"Top Bar","I",{"f":"glass/bg-strong","px":"space/4","py":"space/1","g":"space/3"}],[72,69,246,26,"Top Bar","T",{"f":"text/primary","t":"Display/title-3-strong"}],[330,60,44,44,"Icon Button","I",{"f":"surface/default","s":"border/default","r":"radius/full"}],[349,75,6,13,"arrow-right","V",{"s":"text/primary"}],[0,112,390,782,"","F",{"px":"space/4","py":"space/2","g":"space/3"}],[16,120,358,272,"Rental Widget","I",{"f":"surface/inverse","r":"radius/xl","px":"space/5","py":"space/5"}],[36,140,60,28,"Rental Widget","F",{"f":"alpha/white-10","r":"radius/full","px":"space/3","g":"space/2"}],[48,145,36,18,"Rental Widget","T",{"f":"border/default","t":"Text/label-strong"}],[218,140,136,28,"Rental Widget","F",{"g":"space/2"}],[218,145,64,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[290,140,64,28,"Rental Widget","F",{"f":"alpha/green-18","r":"radius/full","px":"space/3","g":"space/2"}],[302,145,24,18,"Rental Widget","T",{"f":"green/250","t":"Text/label-strong"}],[334,150,8,8,"Rental Widget","E",{"f":"green/400"}],[36,222,52,44,"Rental Widget","F",{"g":"space/1"}],[36,222,28,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[36,244,52,22,"Rental Widget","T",{"f":"text/inverse"}],[150,188,204,78,"Rental Widget","F",{"g":"space/1"}],[296,188,58,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[150,210,204,56,"Rental Widget","T",{"f":"text/inverse","t":"Numbers/amount-hero"}],[36,294,318,8,"Rental Widget","R",{"f":"alpha/white-12"}],[130,294,224,8,"Rental Widget","R",{"f":"green/400"}],[194,294,2,8,"Rental Widget","R",{"f":"surface/inverse"}],[122,290,16,16,"Rental Widget","E",{"f":"text/inverse","s":"green/400"}],[304,312,50,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[178,312,35,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[36,312,65,18,"Rental Widget","T",{"f":"neutral/50","t":"Text/label-strong"}],[36,354,318,18,"Rental Widget","F",{"g":"space/2"}],[36,354,56,18,"Rental Widget","T",{"f":"neutral/300","t":"Text/caption"}],[207,354,147,18,"Rental Widget","F",{"g":"space/1"}],[207,354,129,18,"Rental Widget","T",{"f":"neutral/300"}],[341,357,12,12,"info-circle","V",{"s":"neutral/300"}],[16,404,358,56,"","F",{"g":"space/3"}],[16,404,120,56,"Button","I",{"f":"surface/default","s":"border/default","r":"radius/lg","px":"space/4","g":"space/2"}],[38,420,77,24,"Button","T",{"f":"text/primary","t":"Text/button"}],[148,404,226,56,"Button","I",{"f":"primary/default","r":"radius/lg","px":"space/4","g":"space/2"}],[203,420,88,24,"Button","T",{"f":"primary/on","t":"Text/button-strong"}],[301,424,16,16,"import","V",{"s":"primary/on"}],[16,472,358,30,"","F",{"px":"space/1","py":"space/1"}],[20,482,38,18,"","T",{"f":"status/info","t":"Text/label"}],[240,476,130,26,"","T",{"f":"text/primary","t":"Display/title-3-strong"}],[16,514,358,206,"","F",{"f":"surface/default","s":"border/default","r":"radius/lg"}],[17,515,356,68,"Station Row","I",{"f":"surface/default","px":"space/4","py":"space/3","g":"space/3"}],[33,540,69,18,"Station Row","F",{"g":"space/0-5"}],[33,540,69,18,"Station Row","T",{"f":"status/info","t":"Text/label"}],[114,529,187,22,"Station Row","T",{"f":"text/primary","t":"Text/body-strong"}],[114,551,187,18,"Station Row","T",{"f":"text/secondary","t":"Text/caption"}],[313,527,44,44,"Brand / Hex","V",{"f":"status/info-subtle","s":"status/info"}],[330,537,11,24,"Station Row","T",{"f":"status/info","t":"Numbers/count"}],[17,583,356,68,"Station Row","I",{"f":"surface/default","px":"space/4","py":"space/3","g":"space/3"}],[33,608,69,18,"Station Row","F",{"g":"space/0-5"}],[33,608,69,18,"Station Row","T",{"f":"status/info","t":"Text/label"}],[114,597,187,22,"Station Row","T",{"f":"text/primary","t":"Text/body-strong"}],[114,619,187,18,"Station Row","T",{"f":"text/secondary","t":"Text/caption"}],[313,595,44,44,"Brand / Hex","V",{"f":"status/info-subtle","s":"status/info"}],[330,605,11,24,"Station Row","T",{"f":"status/info","t":"Numbers/count"}],[17,583,356,1,"Station Row","R",{"f":"border/default"}],[17,651,356,68,"Station Row","I",{"f":"surface/default","px":"space/4","py":"space/3","g":"space/3"}],[33,676,69,18,"Station Row","F",{"g":"space/0-5"}],[33,676,69,18,"Station Row","T",{"f":"status/info","t":"Text/label"}],[114,665,187,22,"Station Row","T",{"f":"text/primary","t":"Text/body-strong"}],[114,687,187,18,"Station Row","T",{"f":"text/secondary","t":"Text/caption"}],[313,663,44,44,"Brand / Hex","V",{"f":"status/info-subtle","s":"status/info"}],[330,673,11,24,"Station Row","T",{"f":"status/info","t":"Numbers/count"}],[17,651,356,1,"Station Row","R",{"f":"border/default"}],[16,732,358,18,"","F",{"g":"space/2"}],[52,732,263,18,"","T",{"f":"text/secondary","t":"Text/caption"}],[326,735,10,13,"Icon/cabinet","V",{"s":"text/secondary"}],[16,762,358,44,"Button","I",{"r":"radius/lg","px":"space/4","g":"space/2"}],[127,772,136,24,"Button","T",{"f":"text/link","t":"Text/button"}],[16,818,358,44,"Button","I",{"r":"radius/lg","px":"space/4","g":"space/2"}],[129,828,132,24,"Button","T",{"f":"text/link","t":"Text/button"}]],"home":[[170,400,56,56,"","E",{"f":"alpha/blue-14"}],[188,418,20,20,"","E",{"f":"status/info","s":"bg/default"}],[76,262,40,48,"Map Pin v2","V",{"f":"pin/available","s":"surface/default"}],[82,268,28,28,"Map Pin v2","E",{"f":"surface/default"}],[89,274,14,16,"Logo / Icon","V",{"f":"surface/inverse"}],[102,256,20,20,"Map Pin v2","F",{"f":"pin/available","s":"surface/default"}],[108,257,8,18,"Map Pin v2","T",{"f":"surface/default","t":"Text/label-strong"}],[70,258,18,18,"Map Pin v2","F",{"f":"surface/default"}],[74,263,10,9,"heart","V",{"f":"status/danger","s":"status/danger"}],[266,212,40,48,"Map Pin v2","V",{"f":"pin/available","s":"surface/default"}],[272,218,28,28,"Map Pin v2","E",{"f":"surface/default"}],[279,224,14,16,"Logo / Icon","V",{"f":"surface/inverse"}],[292,206,20,20,"Map Pin v2","F",{"f":"pin/available","s":"surface/default"}],[298,207,8,18,"Map Pin v2","T",{"f":"surface/default","t":"Text/label-strong"}],[260,208,18,18,"Map Pin v2","F",{"f":"surface/default"}],[264,213,10,9,"heart","V",{"f":"status/danger","s":"status/danger"}],[306,446,40,48,"Map Pin v2","V",{"f":"pin/limited","s":"surface/default"}],[312,452,28,28,"Map Pin v2","E",{"f":"surface/default"}],[319,458,14,16,"Logo / Icon","V",{"f":"surface/inverse"}],[332,440,20,20,"Map Pin v2","F",{"f":"pin/limited","s":"surface/default"}],[338,441,8,18,"Map Pin v2","T",{"f":"surface/default","t":"Text/label-strong"}],[300,442,18,18,"Map Pin v2","F",{"f":"surface/default"}],[304,447,10,9,"heart","V",{"f":"status/danger","s":"status/danger"}],[42,504,40,48,"Map Pin v2","V",{"f":"pin/unavailable","s":"surface/default"}],[48,510,28,28,"Map Pin v2","E",{"f":"surface/default"}],[55,516,14,16,"Logo / Icon","V",{"f":"surface/inverse"}],[150,572,40,48,"Map Pin v2","V",{"f":"pin/available","s":"surface/default"}],[156,578,28,28,"Map Pin v2","E",{"f":"surface/default"}],[163,584,14,16,"Logo / Icon","V",{"f":"primary/default"}],[176,566,20,20,"Map Pin v2","F",{"f":"pin/available","s":"surface/default"}],[182,567,8,18,"Map Pin v2","T",{"f":"surface/default","t":"Text/label-strong"}],[16,60,358,52,"","F",{"g":"space/3"}],[16,60,52,52,"Icon Button","I",{"f":"glass/bg","s":"glass/border","r":"radius/full"}],[35,77,15,18,"notification","V",{"s":"text/primary"}],[46,74,8,8,"Icon Button","E",{"f":"primary/default","s":"surface/default"}],[80,60,294,52,"Search Field","I",{"f":"glass/bg","s":"glass/border","r":"radius/full","px":"space/4","g":"space/3"}],[97,75,228,22,"Search Field","T",{"f":"text/tertiary","t":"Text/body"}],[339,78,17,17,"search-normal","V",{"s":"text/primary"}],[50,124,324,36,"","F",{"g":"space/2"}],[50,124,67,36,"Chip","I",{"f":"glass/bg","s":"glass/border","r":"radius/full","px":"space/4"}],[67,133,33,18,"Chip","T",{"f":"text/primary","t":"Text/label"}],[125,124,89,36,"Chip","I",{"f":"glass/bg","s":"glass/border","r":"radius/full","px":"space/4"}],[142,133,55,18,"Chip","T",{"f":"text/primary","t":"Text/label"}],[222,124,83,36,"Chip","I",{"f":"glass/bg","s":"glass/border","r":"radius/full","px":"space/4"}],[239,133,49,18,"Chip","T",{"f":"text/primary","t":"Text/label"}],[313,124,61,36,"Chip","I",{"f":"surface/inverse","r":"radius/full","px":"space/4"}],[329,133,29,18,"Chip","T",{"f":"text/inverse","t":"Text/label"}],[16,612,52,116,"","F",{"g":"space/3"}],[16,612,52,52,"Icon Button","I",{"f":"glass/bg","s":"glass/border","r":"radius/full"}],[36,629,12,17,"Icon/flash","V",{"s":"text/primary"}],[16,676,52,52,"Icon Button","I",{"f":"glass/bg","s":"glass/border","r":"radius/full"}],[33,693,18,18,"gps","V",{"s":"status/info"}],[84,670,222,60,"Scan Pill","I",{"f":"primary/default","r":"radius/full","g":"space/3"}],[123,687,110,26,"Scan Pill","T",{"f":"primary/on","t":"Display/title-3-strong"}],[247,691,19,19,"scan-barcode","V",{"s":"primary/on"}],[16,746,358,68,"Bottom Nav","I",{"f":"glass/bg","s":"glass/border","r":"radius/full","px":"space/2","py":"space/2","g":"space/1"}],[25,755,82,50,"Bottom Nav","F",{"r":"radius/full","g":"space/0-5"}],[58,761,16,18,"user","V",{"s":"text/secondary"}],[51,783,31,18,"Bottom Nav","T",{"f":"text/secondary","t":"Text/label"}],[111,755,82,50,"Bottom Nav","F",{"r":"radius/full","g":"space/0-5"}],[143,761,18,18,"message-question","V",{"s":"text/secondary"}],[133,783,38,18,"Bottom Nav","T",{"f":"text/secondary","t":"Text/label"}],[197,755,82,50,"Bottom Nav","F",{"r":"radius/full","g":"space/0-5"}],[229,761,19,19,"receipt-item","V",{"s":"text/secondary"}],[222,783,33,18,"Bottom Nav","T",{"f":"text/secondary","t":"Text/label"}],[283,755,82,50,"Bottom Nav","F",{"f":"primary/subtle","r":"radius/full","g":"space/0-5"}],[315,761,18,18,"home-2","V",{"s":"primary/on-subtle"}],[305,783,39,18,"Bottom Nav","T",{"f":"primary/on-subtle","t":"Text/label-strong"}],[16,600,358,56,"Active Rental","I",{"f":"alpha/ink-88","r":"radius/full","px":"space/2","g":"space/3"}],[24,608,96,40,"Active Rental","F",{"f":"alpha/white-12","r":"radius/full","px":"space/4","g":"space/1"}],[46,624,4,8,"Icon/forward","V",{"s":"text/inverse"}],[60,617,44,22,"Active Rental","T",{"f":"text/inverse"}],[194,616,77,24,"Active Rental","T",{"f":"text/inverse","t":"Numbers/count"}],[283,617,53,22,"Active Rental","T",{"f":"neutral/200","t":"Text/body"}],[348,623,10,10,"Active Rental","E",{"f":"green/400"}]]},"tok":{"bg/default":["#FFFFFF","neutral/0","#0B0D0A","neutral/950"],"surface/default":["#FFFFFF","neutral/0","#151813","neutral/925"],"surface/subtle":["#F4F6F1","neutral/25","#1C2019","neutral/900"],"surface/muted":["#E9ECE5","neutral/100","#252A21","neutral/850"],"surface/inverse":["#0A0A0A","neutral/1000","#F2F4EF","neutral/50"],"surface/scrim":["#0A0A0A@0.48","alpha/ink-48","#000000@0.64","alpha/black-64"],"border/default":["#E1E5DC","neutral/150","#2D3329","neutral/800"],"border/strong":["#848C7F","neutral/500","#727B6C","neutral/550"],"border/focus":["#1B64D0","blue/600","#5A9BFF","blue/300"],"text/primary":["#0A0A0A","neutral/1000","#F2F4EF","neutral/50"],"text/secondary":["#4F574B","neutral/750","#AAB2A4","neutral/300"],"text/tertiary":["#666E61","neutral/600","#8D9587","neutral/450"],"text/disabled":["#A3AA9E","neutral/350","#5B6356","neutral/700"],"text/inverse":["#FFFFFF","neutral/0","#0A0A0A","neutral/1000"],"text/link":["#3F7310","green/700","#8FCB4E","green/350"],"primary/default":["#62A112","green/500","#80BA36","green/400"],"primary/pressed":["#4F8A0E","green/600","#62A112","green/500"],"primary/on":["#0A0A0A","neutral/1000","#0A0A0A","neutral/1000"],"primary/subtle":["#E8F3D9","green/150","#1E2C12","green/950"],"primary/on-subtle":["#2F560D","green/800","#B3DD82","green/250"],"primary/glow":["#4F8A0E@0.32","alpha/green-glow","#80BA36@0.28","alpha/green-glow-dark"],"status/success":["#0B7A55","teal/700","#3CC48F","teal/400"],"status/success-subtle":["#E2F4EC","teal/50","#11291F","teal/950"],"status/warning":["#9A5200","amber/800","#F2B24C","amber/300"],"status/warning-fill":["#F5A524","amber/400","#F5A524","amber/400"],"status/warning-subtle":["#FDF1DE","amber/50","#2E2210","amber/950"],"status/danger":["#C42B1C","red/700","#FF7A6B","red/300"],"status/danger-fill":["#C42B1C","red/700","#E5483A","red/500"],"status/danger-subtle":["#FCE8E5","red/50","#33140F","red/950"],"status/info":["#1B64D0","blue/600","#5A9BFF","blue/300"],"status/info-subtle":["#E5EEFB","blue/50","#0F1F38","blue/950"],"inventory/banks":["#3F7310","text/link","#8FCB4E","text/link"],"inventory/slots":["#1B64D0","status/info","#5A9BFF","status/info"],"freshness/fresh":["#0B7A55","status/success","#3CC48F","status/success"],"freshness/stale":["#9A5200","status/warning","#F2B24C","status/warning"],"freshness/unknown":["#666E61","text/tertiary","#8D9587","text/tertiary"],"pin/available":["#62A112","primary/default","#80BA36","primary/default"],"pin/limited":["#F5A524","status/warning-fill","#F5A524","status/warning-fill"],"pin/unavailable":["#9AA294","neutral/400","#5E6658","neutral/650"],"pin/return":["#1B64D0","status/info","#5A9BFF","status/info"],"glass/bg":["#FFFFFF@0.62","alpha/white-62","#1C2019@0.62","alpha/night-62"],"glass/bg-strong":["#FFFFFF@0.92","alpha/white-92","#151813@0.92","alpha/night-92"],"glass/border":["#FFFFFF@0.75","alpha/white-75","#FFFFFF@0.10","alpha/white-10"],"glass/highlight":["#FFFFFF@0.90","alpha/white-90","#FFFFFF@0.08","alpha/white-08"]},"prim":{"green/50":"#F2F8EA","green/100":"#E3F0D0","green/150":"#E8F3D9","green/200":"#C6E2A0","green/250":"#B3DD82","green/300":"#A3CF6A","green/350":"#8FCB4E","green/400":"#80BA36","green/500":"#62A112","green/600":"#4F8A0E","green/700":"#3F7310","green/800":"#2F560D","green/900":"#1E380A","green/950":"#1E2C12","neutral/0":"#FFFFFF","neutral/25":"#F4F6F1","neutral/50":"#F2F4EF","neutral/100":"#E9ECE5","neutral/150":"#E1E5DC","neutral/300":"#AAB2A4","neutral/350":"#A3AA9E","neutral/400":"#9AA294","neutral/450":"#8D9587","neutral/500":"#848C7F","neutral/550":"#727B6C","neutral/600":"#666E61","neutral/650":"#5E6658","neutral/700":"#5B6356","neutral/750":"#4F574B","neutral/800":"#2D3329","neutral/850":"#252A21","neutral/900":"#1C2019","neutral/925":"#151813","neutral/950":"#0B0D0A","neutral/1000":"#0A0A0A","blue/50":"#E5EEFB","blue/300":"#5A9BFF","blue/600":"#1B64D0","blue/950":"#0F1F38","teal/50":"#E2F4EC","teal/400":"#3CC48F","teal/700":"#0B7A55","teal/950":"#11291F","amber/50":"#FDF1DE","amber/300":"#F2B24C","amber/400":"#F5A524","amber/800":"#9A5200","amber/950":"#2E2210","red/50":"#FCE8E5","red/300":"#FF7A6B","red/500":"#E5483A","red/700":"#C42B1C","red/950":"#33140F","alpha/ink-48":"#0A0A0A@0.48","alpha/black-64":"#000000@0.64","alpha/white-62":"#FFFFFF@0.62","alpha/white-92":"#FFFFFF@0.92","alpha/white-75":"#FFFFFF@0.75","alpha/white-90":"#FFFFFF@0.90","alpha/white-10":"#FFFFFF@0.10","alpha/white-08":"#FFFFFF@0.08","alpha/night-62":"#1C2019@0.62","alpha/night-92":"#151813@0.92","alpha/green-glow":"#4F8A0E@0.32","alpha/green-glow-dark":"#80BA36@0.28","alpha/black-10":"#000000@0.10","alpha/white-14":"#FFFFFF@0.14","alpha/ink-88":"#0A0A0A@0.88","alpha/white-12":"#FFFFFF@0.12","neutral/200":"#C9D1C4","neutral/black":"#000000","green/125":"#D6E7C4","blue/100":"#C9DCEE","neutral/175":"#DCDFD7","neutral/180":"#D8DBD3","brand/logo-light":"#EEEEEE","alpha/blue-14":"#1B64D0@0.14","brand/visa":"#1A1F71","alpha/green-18":"#80BA36@0.18","alpha/red-18":"#FF7A6B@0.18","red/200":"#FF9A8E","alpha/amber-18":"#F2B24C@0.18","amber/200":"#F2C877","neutral/185":"#D5DAD0","neutral/275":"#B6BDB1","alpha/black-08":"#000000@0.08","alpha/green-400-16":"#80BA36@0.16","alpha/white-06":"#FFFFFF@0.06","alpha/green-24":"#61A112@0.24","alpha/green-0":"#61A112@0.00","alpha/ink-25":"#0A0A0A@0.25","alpha/ink-18":"#0A0A0A@0.18","alpha/ink-28":"#0A0A0A@0.28","neutral/875":"#2A2F27","alpha/ink-22":"#0A0A0A@0.22","placeholder/photo-light":"#8F9E8C","placeholder/photo-dark":"#4D574A","alpha/ink-20":"#0A0A0A@0.20","placeholder/sky":"#8FA6B8","placeholder/sand":"#C99978","alpha/ink-8":"#0A0A0A@0.08","alpha/ink-12":"#0A0A0A@0.12","alpha/ink-14":"#0A0A0A@0.14","alpha/ink-10":"#0A0A0A@0.10","alpha/white-35":"#FFFFFF@0.35","alpha/green-28":"#61A112@0.28","brand/stc-pay":"#4F008C"},"num":{"space/0-5":2,"space/1":4,"space/2":8,"space/3":12,"space/4":16,"space/5":20,"space/6":24,"space/8":32,"space/10":40,"space/12":48,"space/16":64,"space/safe-bottom":34,"space/tab-bar-clearance":120,"radius/xs":6,"radius/sm":10,"radius/md":14,"radius/lg":20,"radius/xl":28,"radius/full":9999,"size/touch-min":44,"size/button":52,"size/button-sm":40,"size/input":52,"size/otp-cell":52,"size/nav-bar":56,"size/bottom-nav":64,"size/scan-button":64,"size/pin":40,"size/pin-selected":52,"size/icon":24,"size/icon-sm":20}};
+const DS={werent:{name:"WeRent",stats:[268,11,50,68]},powerhives:{name:"Power Hives",stats:[190,8,60,55]}};
 const DSK=["werent","powerhives"];
+const WT={"color/background/default":["#FFFFFF","#0A0F1A"],"color/background/subtle":["#F9FAFB","#111827"],"color/surface/default":["#FFFFFF","#111827"],"color/surface/elevated":["#FFFFFF","#1F2937"],"color/surface/brand":["#F7F5FA","#1F0E3A"],"color/text/primary":["#111827","#F9FAFB"],"color/text/secondary":["#4B5565","#9CA3AF"],"color/text/brand":["#4C2588","#B197D8"],"color/border/default":["#E5E7EB","#374151"],"color/action/primary":["#5C2FA2","#885ECA"],"color/action/secondary":["#00D5C1","#1DEDD9"],"color/status/success":["#16A34A","#16A34A"],"color/status/success-subtle":["#ECFDF5","#156534"],"color/status/warning":["#D97706","#D97706"],"color/status/error":["#DC2626","#DC2626"]};
 const DST={
- en:{ttlE:"systems",sub:"How I structure tokens, components and modes so a product can grow without drifting. Two systems from my own projects, with the real token names and values from Figma.",
-  vars:"Variables",cols:"Collections",txs:"Text styles",cmp:"Component sets",open:"Open the system",arch:"How it is layered",archD:"Each layer only reads from the one before it.",
-  clr:"Color",clrD:"Every token below is a role, not a raw value. Each swatch is split: the light value on top, the dark value below.",
-  grp:{act:"Brand and action",sur:"Surfaces",txt:"Text and borders",sta:"Status and product roles"},
-  typ:"Type",spc:"Spacing and shape",spcD:"The spacing scale, then the radius scale, straight from the variable collections.",
-  sp:"Spacing",rd:"Radius",demo:"Live demo",demoD:"A real component built from these tokens. It follows the site's light and dark switch and its language. Turn Inspect on, then tap a part of the phone, or pick one below, to see the tokens behind it.",
-  insp:"Inspect",hint:"Pick a part of the phone, or turn Inspect on and tap it.",light:"Light",dark:"Dark",tokens:"Parts",
-  home:"Home",sys:"Systems",other:"See",all:"All systems",vr:"variants",mot:"Motion",eff:"Effects",touch:"Sizes and layout",lay:"Other collections",aria:"Phone demo"},
- ar:{ttlE:"التصميم",sub:"كيف أنظّم الـ tokens والمكوّنات والأوضاع حتى ينمو المنتج دون أن يفقد اتساقه. نظامان من مشاريعي، بأسماء وقيم الـ tokens الحقيقية من Figma.",
-  vars:"متغيّر",cols:"مجموعة",txs:"نمط نص",cmp:"مجموعة مكوّنات",open:"افتح النظام",arch:"كيف هو مبني",archD:"كل طبقة تقرأ من التي قبلها فقط.",
-  clr:"الألوان",clrD:"كل token هنا دور وليس قيمة خام. كل عيّنة مقسومة: القيمة الفاتحة في الأعلى والداكنة في الأسفل.",
-  grp:{act:"الهوية والإجراءات",sur:"الأسطح",txt:"النصوص والحدود",sta:"الحالات وأدوار المنتج"},
-  typ:"الخطوط",spc:"المسافات والأشكال",spcD:"مقياس المسافات ثم مقياس الزوايا، مباشرة من مجموعات المتغيّرات.",
-  sp:"المسافات",rd:"الزوايا",demo:"عرض حي",demoD:"مكوّن حقيقي مبني من هذه الـ tokens. يتبع مفتاح الفاتح والداكن في الموقع ولغته. فعّل الفحص ثم المس جزءًا من الهاتف، أو اختر من الأزرار أدناه، لترى الـ tokens خلفه.",
-  insp:"فحص",hint:"اختر جزءًا من الهاتف، أو فعّل الفحص ثم المسه.",light:"فاتح",dark:"داكن",tokens:"الأجزاء",
-  home:"الرئيسية",sys:"الأنظمة",other:"شاهد",all:"كل الأنظمة",vr:"متغيّر",mot:"الحركة",eff:"التأثيرات",touch:"المقاسات والتخطيط",lay:"مجموعات أخرى",aria:"عرض الهاتف"}};
+en:{home:"Home",sys:"Systems",title:"Design systems",lead:"I build the tokens before the screens, so dark mode and Arabic come out of the system. These are two of them, shown on the real product.",
+ vars:"variables",cols:"collections",txs:"text styles",cmp:"component sets",open:"Open the system",light:"Light",dark:"Dark",mode:"Mode",lang:"Language",screen:"Screen",next:"Next: ",all:"All systems",
+ drag:"Drag to compare light and dark",
+ we:{line:"A car rental app that has to work in Arabic and English, in light and dark, with one library behind all four.",
+  lead:"WeRent is a car rental app for Saudi Arabia. Dark is a mode on the color variables and Arabic is a variant on the components, so all four versions come from one library.",
+  s1:["One screen, four versions","Switch the mode and the language. The color values on the side move with the screen."],
+  tabs:{hom:"Home",emp:"No results"},
+  s2:["The layout stays, the values move","49 semantic and 38 component color roles carry a light and a dark value. Drag across the results and the filters to see them swap."],
+  c1:"Search results",c2:"Filters",
+  s3:["One car card, 32 variants","The same card runs on home and in search results. Five properties cover every case: discount, size, real photo, agency badge and language."],
+  t:["Discount","Real photo","Agency badge"],
+  s4:["The rules I handed to developers","The library comes with a short handoff page, so nobody has to guess."],
+  ru:[["Right to left first","Arabic is the primary language. Mirror the layout, but keep icons that carry meaning as they are."],["Prices use the riyal symbol","It is a component of its own. The text “SAR” is never typed next to a number."],["Components never read raw colors","They take semantic or component tokens only, so a mode change reaches everything."],["Private parts start with an underscore","A calendar cell or a toggle base is a building block. Only the finished component gets built."]],
+  s5:["The same roles in both modes","A role keeps its name. Only the value behind it changes."]},
+ ph:{line:"One system for an app, a website and an admin dashboard, where every station state has its own color.",
+  lead:"Power Hives rents power banks from stations in malls and cafés. The same tokens run the mobile app, the website and the admin dashboard, and they name things from the product itself: a pin, a slot, a reading that has gone stale.",
+  s1:["Point at anything","This is the app itself. Pick any part of the screen to see its component, its tokens and the raw value they end at."],
+  tabs:{sta:"Station",home:"Map",act:"Active rental"},prev:"Previous layer",nxt:"Next layer",
+  kind:{T:"Text",F:"Frame",I:"Component",V:"Icon",R:"Shape",E:"Shape"},inside:"Inside",
+  k:{f:"Fill",s:"Stroke",t:"Text style",r:"Radius",px:"Horizontal padding",py:"Vertical padding",g:"Gap"},
+  s2:["A color means one thing","Green has a power bank, orange is running low, grey is out, blue takes a return. The map pin and the station row agree on every state."],
+  pn:{av:"Available",li:"Running low",un:"Unavailable",re:"Accepts returns"},
+  s3:["One card for the whole rental","Eight states of a single component, from the first minute to a late return. One look at the pill, the clock and the track tells you which one you are in."],
+  st:[["Active","Time left, what was paid, and what a late hour costs."],["Just started","The full booking is still ahead, so the marker sits at the start of the track."],["Ending soon","The pill, the clock and the track turn amber together."],["Late","The clock counts up. The fee so far and the automatic purchase date come forward."],["Late, fee paused","No free slot nearby means no extra fee, and the card says so."],["Weekly pass","Days replace minutes, with one segment for each day."],["Offline","The last update time takes the place of the battery number."],["Checking the return","The clock stops while the return is confirmed."]],
+  s4:["Dark mode on the hardest screen","The dashboard is the densest screen in the product. Drag across it: the charts keep their shape and every color finds its dark pair."],
+  s5:["The website speaks the same language","It is louder than the app, with outlines, hexagons and bigger type. The greens, the typeface and the rental card come straight from the product."],
+  s6:["Five kinds of button","Primary, secondary, quiet, ghost and danger. Each comes in two sizes and has a disabled state."],
+  s7:["The raw scale underneath","Screens read roles, and roles read these. A dot marks the steps a color role points to."],
+  rn:{green:"Green",neutral:"Neutral",blue:"Blue",teal:"Teal",amber:"Amber",red:"Red"}}},
+ar:{home:"الرئيسية",sys:"الأنظمة",title:"أنظمة التصميم",lead:"أبني الـ tokens قبل الشاشات، فيخرج الوضع الداكن والنسخة العربية من النظام نفسه. هذان نظامان منها، معروضان على المنتج الحقيقي.",
+ vars:"متغيّر",cols:"مجموعة",txs:"نمط نص",cmp:"مجموعة مكوّنات",open:"افتح النظام",light:"فاتح",dark:"داكن",mode:"الوضع",lang:"اللغة",screen:"الشاشة",next:"التالي: ",all:"كل الأنظمة",
+ drag:"اسحب للمقارنة بين الفاتح والداكن",
+ we:{line:"تطبيق لتأجير السيارات يعمل بالعربية والإنجليزية، وبالوضعين الفاتح والداكن، ومكتبة واحدة خلف النسخ الأربع.",
+  lead:"WeRent تطبيق لتأجير السيارات في السعودية. الوضع الداكن قيمة ثانية في متغيّرات الألوان، والعربية نسخة من المكوّنات نفسها، فتخرج النسخ الأربع من مكتبة واحدة.",
+  s1:["شاشة واحدة بأربع نسخ","بدّل الوضع واللغة، وستتغيّر قيم الألوان المجاورة مع الشاشة."],
+  tabs:{hom:"الرئيسية",emp:"لا توجد نتائج"},
+  s2:["التخطيط ثابت والقيم تتغيّر","49 دورًا دلاليًا و38 دورًا للمكوّنات، ولكل دور قيمة فاتحة وأخرى داكنة. اسحب فوق النتائج والتصفية لترى التبديل."],
+  c1:"نتائج البحث",c2:"التصفية",
+  s3:["بطاقة سيارة واحدة و32 نسخة","البطاقة نفسها في الرئيسية وفي نتائج البحث. خمس خصائص تغطي كل الحالات: الخصم والحجم والصورة الحقيقية وشارة الوكالة واللغة."],
+  t:["الخصم","صورة حقيقية","شارة الوكالة"],
+  s4:["القواعد التي سلّمتها للمطوّرين","مع المكتبة صفحة تسليم قصيرة، حتى لا يضطر أحد إلى التخمين."],
+  ru:[["من اليمين إلى اليسار أولًا","العربية هي اللغة الأساسية. نعكس التخطيط، ونترك الأيقونات التي يتغيّر معناها كما هي."],["الأسعار برمز الريال","الرمز مكوّن مستقل، ولا نكتب SAR بجانب أي رقم."],["المكوّنات لا تقرأ الألوان الخام","تأخذ من الأدوار الدلالية أو أدوار المكوّنات فقط، فيصل تغيير الوضع إلى كل شيء."],["الأجزاء الداخلية تبدأ بشرطة سفلية","خلية التقويم أو قاعدة المفتاح جزء من مكوّن أكبر، والمكوّن المكتمل وحده هو الذي يُبنى."]],
+  s5:["الأدوار نفسها في الوضعين","اسم الدور ثابت، والقيمة خلفه هي التي تتغيّر."]},
+ ph:{line:"نظام واحد للتطبيق والموقع ولوحة التحكم، ولكل حالة من حالات المحطة لونها.",
+  lead:"Power Hives خدمة لتأجير الشواحن من محطات في المولات والمقاهي. الـ tokens نفسها تخدم التطبيق والموقع ولوحة التحكم، وأسماؤها من المنتج: دبوس، وفتحة، وقراءة لم تعد حديثة.",
+  s1:["أشر إلى أي شيء","هذه شاشة التطبيق نفسها. اختر أي جزء منها لترى المكوّن والـ tokens والقيمة الخام التي تنتهي إليها."],
+  tabs:{sta:"المحطة",home:"الخريطة",act:"الإيجار الحالي"},prev:"العنصر السابق",nxt:"العنصر التالي",
+  kind:{T:"نص",F:"إطار",I:"مكوّن",V:"أيقونة",R:"شكل",E:"شكل"},inside:"داخل",
+  k:{f:"التعبئة",s:"الحد",t:"نمط النص",r:"الزوايا",px:"الحشو الأفقي",py:"الحشو الرأسي",g:"المسافة بين العناصر"},
+  s2:["لكل لون معنى واحد","الأخضر فيه شاحن، والبرتقالي قارب على النفاد، والرمادي غير متاح، والأزرق يقبل الإرجاع. ودبوس الخريطة وبطاقة المحطة متفقان في كل حالة."],
+  pn:{av:"متاحة",li:"قاربت على النفاد",un:"غير متاحة",re:"تقبل الإرجاع"},
+  s3:["بطاقة واحدة للإيجار كله","ثماني حالات لمكوّن واحد، من الدقيقة الأولى حتى التأخر في الإرجاع. نظرة واحدة إلى الشارة والعداد والشريط تكفي لمعرفة الحالة."],
+  st:[["نشط","الوقت المتبقي وما دُفع وتكلفة كل ساعة تأخير."],["بدأ للتو","الحجز كله لا يزال أمامك، فيقف المؤشر عند بداية الشريط."],["ينتهي قريبًا","تتحوّل الشارة والعداد والشريط إلى الكهرماني معًا."],["متأخر","يعدّ الوقت تصاعديًا، وتظهر الغرامة وموعد الشراء التلقائي."],["متأخر والغرامة متوقفة","لا توجد فتحة فارغة قريبة، فلا غرامة إضافية، والبطاقة توضّح ذلك."],["باقة الأسبوع","الأيام بدل الدقائق، وجزء من الشريط لكل يوم."],["دون اتصال","يظهر وقت آخر تحديث مكان رقم البطارية."],["التحقق من الإرجاع","يتوقف العداد حتى يتأكد الإرجاع."]],
+  s4:["الوضع الداكن على أصعب شاشة","لوحة التحكم أكثر شاشات المنتج ازدحامًا. اسحب فوقها: تبقى الرسوم كما هي، وينتقل كل لون إلى قيمته الداكنة."],
+  s5:["الموقع يتكلم اللغة نفسها","هو أكثر حيوية من التطبيق، بحدود واضحة وأشكال سداسية وخط أكبر. أما الأخضر والخط وبطاقة الإيجار فمن المنتج نفسه."],
+  s6:["خمسة أنواع من الأزرار","أساسي وثانوي وهادئ وشفاف وتحذيري. لكل نوع مقاسان وحالة تعطيل."],
+  s7:["المقياس الخام في الأسفل","الشاشات تقرأ الأدوار، والأدوار تقرأ من هنا. النقطة تحدد الدرجات التي يشير إليها دور لوني."],
+  rn:{green:"الأخضر",neutral:"المحايد",blue:"الأزرق",teal:"الفيروزي",amber:"الكهرماني",red:"الأحمر"}}}};
 const DSARR='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const DSN=n=>lang==="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(n);
-const dsCC=s=>{const m=String(s).split("@");if(m.length<2)return m[0];const h=m[0].replace("#","");return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${m[1]})`};
-const dsAt=s=>String(s).replace("@"," @");
-let dsInsp=false,dsPart=null;
-function dsFind(sy,k){for(const g of sy.colors)for(const r of g[1])if(r[0]===k)return r;return null}
-function dsCar(){return '<svg viewBox="0 0 96 48" fill="none" aria-hidden="true"><path d="M8 34v-8c0-3 2-5 5-6l10-3 9-8c1-1 3-2 5-2h20c3 0 5 1 7 3l8 8 9 2c3 1 5 3 5 6v8c0 2-1 3-3 3h-5a9 9 0 0 1-18 0H35a9 9 0 0 1-18 0h-6c-2 0-3-1-3-3Z" fill="currentColor" opacity=".16"/><path d="M8 34v-8c0-3 2-5 5-6l10-3 9-8c1-1 3-2 5-2h20c3 0 5 1 7 3l8 8 9 2c3 1 5 3 5 6v8c0 2-1 3-3 3h-5M17 37h-6c-2 0-3-1-3-3M35 37h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="38" r="6.5" stroke="currentColor" stroke-width="2.4"/><circle cx="70" cy="38" r="6.5" stroke="currentColor" stroke-width="2.4"/></svg>'}
-function dsPhone(key){const sy=DS[key],d=sy.demo[lang],ar=lang==="ar";
- const bar='<div class="dm-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>';
- const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
- const cal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
- const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
- const lab=DST[lang].aria;
- if(key==="werent")return `<div class="dm dm-w" data-p="bg" role="img" aria-label="${lab}">${bar}<div class="dm-hd"><span style="display:flex;transform:${ar?"scaleX(-1)":"none"}">${chev}</span><b style="font-size:17px">${d.t}</b><span style="width:20px"></span></div>
-  <div class="dm-card" data-p="card"><div class="dm-img" data-p="img">${dsCar()}</div><div class="dm-row"><p class="dm-ti" data-p="title">${d.ti}</p><span class="dm-bd" data-p="badge">${d.bd}</span></div><p class="dm-sub" data-p="sub">${d.sub}</p><div class="dm-row"><span class="dm-pr" data-p="price">${DSN(d.pr)} <small>${d.un}</small></span></div></div>
-  <div class="dm-in" data-p="in"><span>${d.ph}</span>${cal}</div><div class="dm-btn" data-p="btn">${d.btn}</div></div>`;
- return `<div class="dm dm-p" data-p="bg" role="img" aria-label="${lab}">${bar}<div class="dm-hd"><b style="font-size:17px">${d.hd}</b><span style="width:20px"></span></div>
-  <div class="dm-card" data-p="card"><div class="dm-row"><p class="dm-ti" data-p="title">${d.ti}</p><span class="dm-bd" data-p="badge">${d.bd}</span></div><p class="dm-sub" data-p="sub">${d.sub}</p>
-  <div class="dm-bar2" data-p="bar"><i></i></div><p class="dm-sub" data-p="sub">${d.sl}</p></div>
-  <div class="dm-glass" data-p="glass">${pin}<span>${d.gl}</span></div><div class="dm-btn" data-p="btn" style="margin-top:auto">${d.btn}</div></div>`}
-function dsRead(key,id){const sy=DS[key],T=DST[lang],p=sy.parts.find(x=>x.id===id);if(!p)return `<p class="e">${T.hint}</p>`;
- const dk=document.documentElement.dataset.theme==="dark";
- const rows=p.ks.map(k=>{const c=dsFind(sy,k);let v;
-  if(c){v=`<span class="sq" style="background:${dsCC(dk?c[2]:c[1])}"></span>${T.light} <bdi dir="ltr">${dsAt(c[1])}</bdi> · ${T.dark} <bdi dir="ltr">${dsAt(c[2])}</bdi>`}
-  else{v=sy.tv[k]||"—"}
-  return `<dt><bdi dir="ltr">${k}</bdi></dt><dd>${v}</dd>`}).join("");
- return `<h5>${p.r[ar_()]}</h5><dl>${rows}</dl>`}
-const ar_=()=>lang==="ar"?1:0;
-function dsDemo(key){const sy=DS[key],T=DST[lang];
- const chips=sy.parts.map(p=>`<button type="button" data-pp="${p.id}" aria-pressed="${p.id===dsPart}">${p.r[ar_()]}</button>`).join("");
- return `<div class="sp-demo${dsInsp?" on":""}" data-ds="${key}"><div>${dsPhone(key)}</div><div class="sp-ins"><button type="button" class="sp-tg" aria-pressed="${dsInsp}" data-insp><i></i>${T.insp}</button><div class="sp-pt" role="group" aria-label="${T.tokens}">${chips}</div><div class="sp-rd2" id="dsRd" aria-live="polite">${dsRead(key,dsPart)}</div></div></div>`}
-function dsSel(w,key,id){dsPart=id===dsPart?null:id;w.querySelectorAll(".dm.sel,.dm .sel").forEach(e=>e.classList.remove("sel"));
- if(dsPart)w.querySelectorAll(`.dm[data-p="${dsPart}"],.dm [data-p="${dsPart}"]`).forEach(e=>e.classList.add("sel"));
- w.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pp===dsPart));
- w.querySelector("#dsRd").innerHTML=dsRead(key,dsPart)}
-function dsIndex(){const T=DST[lang],ar=lang==="ar";
- const cards=DSK.map(k=>{const s=DS[k],d=s[lang];const sw=s.colors[0][1].concat(s.colors[1][1]).slice(0,8).map(c=>`<i style="background:linear-gradient(135deg,${dsCC(c[1])} 50%,${dsCC(c[2])} 50%)"></i>`).join("");
-  return `<a class="sp-card" href="#/systems/${k}"><h3 class="nm">${s.name}</h3><p class="ln">${d.line}</p><div class="sp-strip" aria-hidden="true">${sw}</div>
-  <div class="sp-mini"><span><b>${DSN(s.stats[0])}</b> ${T.vars}</span><span><b>${DSN(s.stats[1])}</b> ${T.cols}</span><span><b>${DSN(s.stats[2])}</b> ${T.txs}</span><span><b>${DSN(s.stats[3])}</b> ${T.cmp}</span></div><span class="sp-go">${T.open}${DSARR}</span></a>`}).join("");
- return `<nav class="cs-bc" aria-label="${ar?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><span aria-current="page">${T.sys}</span></nav>
- <h2 class="sp-h" id="spTitle">${ar?`أنظمة <em>${T.ttlE}</em>`:`Design <em>${T.ttlE}</em>`}</h2><p class="sp-lead">${T.sub}</p><div class="sp-grid">${cards}</div>
- <section class="sp-sec"><h3>${T.demo} · <bdi dir="ltr">WeRent</bdi></h3><p class="d">${T.demoD}</p>${dsDemo("werent")}</section>`}
-function dsDetail(key){const s=DS[key],d=s[lang],T=DST[lang],ar=lang==="ar",ok=DSK.find(x=>x!==key),o=DS[ok];
- const lay=d.lay.map(l=>`<div class="b"><small>${l[0]}</small><strong><bdi dir="ltr">${l[1]}</bdi></strong><span>${l[2]}</span></div>`).join(`<span class="a">${DSARR}</span>`);
- const oth=d.other.map(c=>`<span><b>${c[0]}</b> ${DSN(c[1])}</span>`).join("");
- const stat=[[s.stats[0],T.vars],[s.stats[1],T.cols],[s.stats[2],T.txs],[s.stats[3],T.cmp+" · "+DSN(s.variants)+" "+T.vr]].map(x=>`<div><b>${DSN(x[0])}</b><span>${x[1]}</span></div>`).join("");
- const sw=s.colors.map(g=>`<div class="sp-sg"><h4>${T.grp[g[0]]}</h4><div class="sp-sw">${g[1].map(c=>`<div><div class="c" style="--l:${dsCC(c[1])};--d:${dsCC(c[2])}"></div><div class="t"><b><bdi dir="ltr">${c[0]}</bdi></b><span>${T.light} <bdi dir="ltr">${dsAt(c[1])}</bdi></span><span>${T.dark} <bdi dir="ltr">${dsAt(c[2])}</bdi></span></div></div>`).join("")}</div></div>`).join("");
- const sample=key==="powerhives"?(ar?"استأجر شاحنًا":"Rent a charger"):(ar?"احجز سيارتك":"Book your car");
- const bar=(t,w)=>`<div><span class="n">${t[0]}</span><i style="width:${w}%"></i><span class="v">${t[1]}</span></div>`;
- const tr=s.type.map(t=>`<div><span class="n">${t[0]}</span><span class="s" style="font-size:min(${t[1]}px,9vw)">${sample}</span><span class="v">${t[1]}px</span></div>`).join("");
- const mx=a=>Math.max(...a.map(t=>t[1])),sp=s.space.map(t=>bar(t,Math.max(t[1]/mx(s.space)*100,1.5))).join(""),sp2=s.semsp.map(t=>bar(t,Math.max(t[1]/mx(s.semsp)*100,1.5))).join("");
- const rd=s.radius.map(t=>`<div><i style="border-radius:${Math.min(t[1],32)}px"></i><span>${t[0]}</span><em>${t[1]>200?"full":t[1]}</em></div>`).join("");
- const ex=s.extra.t.map(t=>bar([t[0],t[1]+(s.extra.k==="motion"?"ms":"")],t[1]/mx(s.extra.t)*100)).join("");
- return `<nav class="cs-bc" aria-label="${ar?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><a href="#/systems">${T.sys}</a><span aria-hidden="true">/</span><span aria-current="page">${s.name}</span></nav>
- <h2 class="sp-h" id="spTitle">${s.name}</h2><p class="sp-lead">${d.lead}</p><div class="sp-stats">${stat}</div>
- <section class="sp-sec"><h3>${T.arch}</h3><p class="d">${T.archD} ${d.why}</p><div class="sp-lay">${lay}</div><div class="sp-cols" aria-label="${T.lay}">${oth}</div></section>
- <section class="sp-sec"><h3>${T.demo}</h3><p class="d">${T.demoD}</p>${dsDemo(key)}</section>
- <section class="sp-sec"><h3>${T.clr}</h3><p class="d">${T.clrD}</p>${sw}</section>
- <section class="sp-sec"><h3>${T.typ}</h3><p class="d">${d.tsub} ${d.fonts}</p><div class="sp-tr">${tr}</div></section>
- <section class="sp-sec"><h3>${T.spc}</h3><p class="d">${T.spcD}</p><div class="sp-two"><div><div class="sp-sg"><h4>${T.sp}</h4><div class="sp-sp">${sp}</div></div><div class="sp-sg"><h4>${d.semT}</h4><div class="sp-sp">${sp2}</div></div></div><div><div class="sp-sg"><h4>${T.rd}</h4><div class="sp-rd">${rd}</div></div><div class="sp-sg"><h4>${s.extra.k==="motion"?T.mot:T.eff}</h4><div class="sp-sp">${ex}</div></div></div></div></section>
- <section class="sp-sec"><div class="sp-nx"><a class="cs-btn" href="#/systems/${ok}">${T.other} <bdi dir="ltr">${o.name}</bdi></a><a class="cs-btn ghost" href="#/systems">${T.all}</a></div></section>`}
-function dsRender(){if(!root.classList.contains("route-sys"))return;const k=location.hash.replace(/\/$/,"").split("/")[2];const body=DS[k]?dsDetail(k):dsIndex();
- $("#dspIn").innerHTML=body+`<div class="ct-ft" style="margin-top:var(--s12)"><p style="margin:0">${I18N[lang].ftMade}<br>${$("#ftY2").textContent}</p><a href="#" data-top>${I18N[lang].ftTop}</a></div>`;
- {const w=document.querySelector("#dspIn .sp-demo");if(w&&dsPart)w.querySelectorAll(`.dm[data-p="${dsPart}"],.dm [data-p="${dsPart}"]`).forEach(e=>e.classList.add("sel"))}
- document.title=(DS[k]?DS[k].name:(lang==="ar"?"أنظمة التصميم":"Design systems"))+" — "+(lang==="ar"?"عبدالرحمن العفيفي":"Abdelrahman Elafifey")}
-function dsHdr(on){document.querySelectorAll('header a[href="#/systems"]').forEach(a=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+const DSGRIP='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.500 4.500 2.500 9l4 4.500M11.500 4.500l4 4.500-4 4.500" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const dsCC=s=>{const m=String(s).split("@");if(m.length<2)return m[0];const h=m[0].slice(1);return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${m[1]})`};
+const dsImg=(n,alt="",ex="")=>{const i=DSD.img[n];return `<img src="${i[0]}" width="${i[1]}" height="${i[2]}" alt="${alt}" loading="lazy" decoding="async" ${ex}>`};
+const dsPh=(n,alt="",c="")=>`<div class="ph-i ${c}">${dsImg(n,alt)}</div>`;
+const dsSg=(k,opts,cur,lab)=>`<div class="sg" role="group" aria-label="${lab}">${opts.map(o=>`<button type="button" data-ds="${k}" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join("")}</div>`;
+const dsHd=a=>`<div class="hd"><h3>${a[0]}</h3><p>${a[1]}</p></div>`;
+const dsCmp=(a,b,cls,lab)=>`<div class="cp ${cls}">${dsImg(a,"",'draggable="false"')}${dsImg(b,"",'draggable="false"').replace("<img ",'<img class="b" ')}<input type="range" min="0" max="100" value="50" aria-label="${lab}"><span class="bar"><i>${DSGRIP}</i></span></div>`;
+let dsS=null;
+const dsReset=()=>{dsS={scr:"hom",mode:document.documentElement.dataset.theme==="dark"?"d":"l",lg:lang,d:1,p:0,b:1,st:0,tab:"sta",lay:-1}};
+/* token → chain of names down to the raw value */
+function dsChain(n){const o=[];let c=n,g=0;while(c&&g++<6){if(DSD.tok[c]){o.push([c,DSD.tok[c][0]]);c=DSD.tok[c][1]}else{const p=DSD.prim[c]||DSD.prim[c.toLowerCase()];o.push([c,p]);c=null}}return o}
+const dsTs={"Text/caption":"Regular 12","Text/label":"Medium 12","Text/label-strong":"Bold 12","Text/body":"Regular 14","Text/body-strong":"Medium 14","Text/button":"Medium 16","Text/button-strong":"Bold 16","Display/title-2":"Bold 20","Display/title-3-strong":"Bold 18","Numbers/amount-lg":"Bold 32","Numbers/amount":"SemiBold 20","Numbers/amount-hero":"SemiBold 48","Numbers/count":"SemiBold 18","Currency/body-strong":"Roboto Medium 14"};
+function dsRead(){const P=DST[lang].ph,r=DSD.lay[dsS.tab][dsS.lay];if(!r)return "";const [,, , ,c,t,k]=r;
+ const ch=["f","s","t","r","px","py","g"].filter(x=>k[x]).map(x=>{const n=k[x];let ln;
+  if(x==="f"||x==="s"){const cs=dsChain(n);const val=cs[cs.length-1][1]||cs[0][1]||"";ln=cs.map((q,i)=>`${i?DSARR:""}<span class="tk p">${i?"":`<i class="sq" style="background:${dsCC(val)}"></i>`}${q[0]}</span>`).join("")+`${DSARR}<span class="tk v">${String(val).replace("@"," · ")}</span>`}
+  else ln=`<span class="tk p">${n}</span>${DSARR}<span class="tk v">${x==="t"?(dsTs[n]||""):(DSD.num[n]===9999?"full":DSD.num[n])}</span>`;
+  return `<div class="ch"><small>${P.k[x]}</small><div class="ln">${ln}</div></div>`}).join("");
+ const comp=c.replace(/^export$/,"share");const own=t==="I"||(t==="V"&&c);
+ return `<h4><bdi>${own?comp:P.kind[t]}</bdi></h4><p class="sb">${own?P.kind[t]:c?`${P.inside} <bdi>${comp}</bdi>`:"&nbsp;"}</p>${ch}`}
+const dsSize=()=>dsS.tab==="act"?894:844;
+function dsOl(){const f=$("#dspIn .ins .ol");if(!f)return;const r=DSD.lay[dsS.tab][dsS.lay],H=dsSize();if(!r){f.hidden=true;return}f.hidden=false;
+ const x=Math.max(0,r[0]),y=Math.max(0,r[1]),w=Math.min(390,r[0]+r[2])-x,h=Math.min(H,r[1]+r[3])-y;
+ f.style.cssText=`left:${x/3.9}%;top:${y/H*100}%;width:${w/3.9}%;height:${h/H*100}%`;f.classList.toggle("lo",y<40);f.classList.toggle("ri",x+w/2>200);
+ f.innerHTML=`<b>${r[4]||DST.en.ph.kind[r[5]]}</b>`;$("#dspIn .rd").innerHTML=dsRead()}
+const dsFirst=()=>{const L=DSD.lay[dsS.tab],n={sta:"Button",home:"Scan Pill",act:"Rental Widget"}[dsS.tab];dsS.lay=Math.max(0,L.findIndex(r=>r[4]===n&&r[5]==="I"))};
+function dsHit(e,box){const b=box.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*390,y=(e.clientY-b.top)/b.height*dsSize();let best=-1,ar=1e9;
+ DSD.lay[dsS.tab].forEach((r,i)=>{const p=r[5]==="V"?4:0;if(x>=r[0]-p&&x<=r[0]+r[2]+p&&y>=r[1]-p&&y<=r[1]+r[3]+p){const a=Math.max(1,r[2]*r[3]);if(a<=ar){ar=a;best=i}}});return best}
+const dsVals=()=>["color/background/default","color/surface/default","color/text/primary","color/text/secondary","color/border/default","color/action/primary"].map(n=>{const v=WT[n][dsS.mode==="d"?1:0];return `<div><i class="sq" style="background:${v}"></i><dt class="tk">${n}</dt><dd class="tk">${v}</dd></div>`}).join("");
+const dsShot=()=>dsImg(`${dsS.scr}_${dsS.lg}_${dsS.mode}`,`WeRent, ${DST[lang].we.tabs[dsS.scr]}`);
+const dsCar=()=>dsImg(`car_${dsS.d}${dsS.p}${dsS.b}`,DST[lang].we.s3[0]);
+const dsCarN=()=>`Discount=${dsS.d?"Yes":"No"}, Real Pic=${dsS.p?"Yes":"No"}, Agency badge=${dsS.b?"Yes":"No"}`;
+const dsStage={werent:()=>`<div class="sp-st we"><div class="sp-four">${["hom_en_l","res_ar_d","res_ar_l","hom_en_d"].map(n=>dsPh(n,"","rise")).join("")}</div></div>`,
+ powerhives:()=>`<div class="sp-st ph sp-duo"><div class="scr"><div class="th-l">${dsImg("fu_l")}</div><div class="th-d">${dsImg("fu_d")}</div></div>${dsPh("ph_act","","rise")}</div>`};
+const dsStat=s=>{const T=DST[lang];return [T.vars,T.cols,T.txs,T.cmp].map((l,i)=>[s[i],l])};
+function dsIndex(){const T=DST[lang];
+ return `<nav class="cs-bc" aria-label="${lang==="ar"?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><span aria-current="page">${T.sys}</span></nav>
+ <h2 class="sp-h" id="spTitle">${T.title}</h2><p class="sp-lead">${T.lead}</p><div class="sp-list">${DSK.map(k=>`<a class="sp-it" href="#/systems/${k}">${dsStage[k]()}<div class="ft"><h3>${DS[k].name}</h3><span class="go">${T.open}${DSARR}</span><p>${T[k==="werent"?"we":"ph"].line}</p></div></a>`).join("")}</div>`}
+function dsWe(){const T=DST[lang],W=T.we;
+ return `<section class="sp-sec">${dsHd(W.s1)}<div class="pl"><div class="sp-st we"><div class="ph-i" id="dsShot">${dsShot()}</div></div><div class="ct-g">
+  <div class="f"><span>${T.screen}</span>${dsSg("scr",[["hom",W.tabs.hom],["emp",W.tabs.emp]],dsS.scr,T.screen)}</div>
+  <div class="f"><span>${T.mode}</span>${dsSg("mode",[["l",T.light],["d",T.dark]],dsS.mode,T.mode)}</div>
+  <div class="f"><span>${T.lang}</span>${dsSg("lg",[["en","English"],["ar","العربية"]],dsS.lg,T.lang)}</div><dl class="vals" id="dsVals">${dsVals()}</dl></div></div></section>
+ <section class="sp-sec">${dsHd(W.s2)}<div class="cmp2">${[["res",W.c1],["fil",W.c2]].map(a=>`<figure style="margin:0"><div class="sp-st we">${dsCmp(a[0]+"_ar_l",a[0]+"_ar_d","ph-i",T.drag+" — "+a[1])}</div><figcaption class="cap">${a[1]}</figcaption></figure>`).join("")}</div></section>
+ <section class="sp-sec">${dsHd(W.s3)}<div class="pl flp"><div class="ct-g"><div style="border-top:1px solid var(--line)">${["d","p","b"].map((k,i)=>`<button type="button" class="sw" role="switch" data-car="${k}" aria-checked="${!!dsS[k]}">${W.t[i]}<i></i></button>`).join("")}</div><p class="tk" id="dsCarN" style="margin:0;color:var(--ink-3)">${dsCarN()}</p></div><div class="sp-st we"><div class="cv" id="dsCar">${dsCar()}</div></div></div></section>
+ <section class="sp-sec">${dsHd(W.s5)}<div class="md">${[0,1].map(m=>`<div style="background:${WT["color/background/default"][m]};color:${WT["color/text/primary"][m]}"><h4>${m?T.dark:T.light}</h4>${Object.keys(WT).map(n=>`<div class="r"><i class="sq" style="background:${WT[n][m]}"></i><span class="tk">${n.replace("color/","")}</span><span class="tk">${WT[n][m]}</span></div>`).join("")}</div>`).join("")}</div></section>
+ <section class="sp-sec">${dsHd(W.s4)}<div class="ru">${W.ru.map(r=>`<div><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join("")}</div></section>`}
+function dsPhv(){const T=DST[lang],P=T.ph;
+ const used=new Set();Object.values(DSD.tok).forEach(t=>{used.add(t[1]);used.add(t[3])});
+ const ramp=c=>Object.keys(DSD.prim).filter(n=>n.startsWith(c+"/")&&/\d$/.test(n)).sort((a,b)=>+a.split("/")[1]-+b.split("/")[1]);
+ const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return (v[0]*.3+v[1]*.6+v[2]*.1)>140};
+ return `<section class="sp-sec">${dsHd(P.s1)}<div class="pl ins"><div class="sp-st ph"><div class="ph-i" id="dsBox" tabindex="0" role="application" aria-label="${P.s1[0]}">${dsImg({sta:"ph_sta",home:"ph_home",act:"ph_act"}[dsS.tab],"Power Hives")}<span class="ol"></span></div></div>
+  <div>${dsSg("tab",Object.entries(P.tabs),dsS.tab,T.screen)}<div class="rd" style="margin-top:var(--s8)" aria-live="polite"></div><div class="nv"><button type="button" data-lay="-1">${P.prev}</button><button type="button" data-lay="1">${P.nxt}</button></div></div></div></section>
+ <section class="sp-sec">${dsHd(P.s2)}<div class="pn">${[["av","pin/available"],["li","pin/limited"],["un","pin/unavailable"],["re","pin/return"]].map(([k,t])=>{const c=dsChain(t);return `<div><div class="bx">${dsImg("pin_"+k,P.pn[k]).replace("<img ",'<img class="p" ')}${dsImg("row_"+k).replace("<img ",'<img class="w" ')}</div><h4>${P.pn[k]}</h4><div class="ln">${c.map((q,i)=>`<span class="tk">${i?"":`<i class="sq" style="background:${c[0][1]}"></i>`}${i?"← ":""}${q[0]}</span>`).join("")}</div></div>`}).join("")}</div></section>
+ <section class="sp-sec">${dsHd(P.s3)}<div class="pl"><div class="sp-st ph"><div class="wg" id="dsWg">${dsImg("wd"+dsS.st,P.st[dsS.st][0])}</div></div><div class="ss">${P.st.map((s,i)=>`<button type="button" data-st="${i}" aria-pressed="${i===dsS.st}">${s[0]}<span><i>${s[1]}</i></span></button>`).join("")}</div></div></section>
+ <section class="sp-sec">${dsHd(P.s4)}${dsCmp("da_l","da_d","wd",T.drag)}</section>
+ <section class="sp-sec">${dsHd(P.s5)}<div class="tp"><div class="w1">${dsImg("ph_web","Power Hives website")}</div><div class="sp-st ph">${dsPh("ph_home","Power Hives app")}</div></div></section>
+ <section class="sp-sec">${dsHd(P.s6)}<div class="bt">${dsImg("btns",P.s6[0])}</div></section>
+ <section class="sp-sec">${dsHd(P.s7)}<div class="rp">${Object.keys(P.rn).map(c=>`<div><span>${P.rn[c]}</span><div class="rw">${ramp(c).map(n=>{const h=DSD.prim[n];return `<i title="${n} ${h}" class="${used.has(n)?"u":""}" style="background:${h};--o:${lum(h)?"#1A1917":"#fff"}"></i>`}).join("")}</div></div>`).join("")}</div></section>`}
+function dsDetail(k){const T=DST[lang],s=DS[k],L=T[k==="werent"?"we":"ph"],o=DSK.find(x=>x!==k);
+ return `<nav class="cs-bc" aria-label="${lang==="ar"?"مسار التنقل":"Breadcrumb"}"><a href="#top" data-bc="home">${T.home}</a><span aria-hidden="true">/</span><a href="#/systems">${T.sys}</a><span aria-hidden="true">/</span><span aria-current="page">${s.name}</span></nav>
+ <h2 class="sp-h" id="spTitle">${s.name}</h2><p class="sp-lead">${L.lead}</p><div class="sp-stats">${dsStat(s.stats).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>${dsStage[k]()}
+ ${k==="werent"?dsWe():dsPhv()}<div class="sp-nx"><a class="cs-btn" href="#/systems/${o}">${T.next}&nbsp;<bdi>${DS[o].name}</bdi></a><a class="cs-btn ghost" href="#/systems">${T.all}</a></div>`}
+function dsRender(){if(!root.classList.contains("route-sys"))return;const k=location.hash.replace(/\/$/,"").split("/")[2];
+ $("#dspIn").innerHTML=(DS[k]?dsDetail(k):dsIndex())+`<div class="ct-ft" style="margin-top:var(--s12)"><p style="margin:0">${I18N[lang].ftMade}<br>${$("#ftY2").textContent}</p><a href="#" data-top>${I18N[lang].ftTop}</a></div>`;
+ if(k==="powerhives"){if(dsS.lay<0)dsFirst();dsOl()}
+ document.title=(DS[k]?DS[k].name:DST[lang].title)+" — "+(lang==="ar"?"عبدالرحمن العفيفي":"Abdelrahman Elafifey")}
+function dsHdr(on){document.querySelectorAll('a[data-i18n="systems"]').forEach(a=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+let dsAtH="";
 function enterSys(h,push){if(root.classList.contains("route-case"))leaveCase();if(root.classList.contains("route-work"))leaveWork(null,false);
- const was=root.classList.contains("route-sys");if(!was||location.hash!==h)dsPart=null;root.classList.add("route-sys");if(push&&location.hash!==h)history.pushState({r:"sys"},"",h);
+ const was=root.classList.contains("route-sys");if(!was||dsAtH!==h)dsReset();dsAtH=h;root.classList.add("route-sys");if(push&&location.hash!==h)history.pushState({r:"sys"},"",h);
  dsHdr(true);dsRender();if(!was&&SFX.whoosh)SFX.whoosh(.45);scrollTo(0,0)}
 function leaveSys(){if(!root.classList.contains("route-sys"))return;root.classList.remove("route-sys");dsHdr(false);document.title=DOC_TITLE}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const h=a.getAttribute("href");
- if(h&&h.startsWith("#/systems")){e.preventDefault();enterSys(h,true);return}
- if(root.classList.contains("route-sys")&&h&&h[0]==="#")leaveSys()},true);
+ if(h.startsWith("#/systems")){e.preventDefault();enterSys(h,true);return}
+ if(root.classList.contains("route-sys")&&h[0]==="#"&&!a.hasAttribute("data-top"))leaveSys()},true);
 addEventListener("popstate",()=>{const h=location.hash;if(h.startsWith("#/systems"))enterSys(h,false);else leaveSys()});
-{const p=$("#dspIn");p.addEventListener("click",e=>{const w=e.target.closest(".sp-demo");if(!w)return;const key=w.dataset.ds;
- if(e.target.closest("[data-insp]")){dsInsp=!dsInsp;document.querySelectorAll(".sp-demo").forEach(x=>x.classList.toggle("on",dsInsp));document.querySelectorAll("[data-insp]").forEach(b=>b.setAttribute("aria-pressed",dsInsp));return}
- const b=e.target.closest("[data-pp]");if(b){dsSel(w,key,b.dataset.pp);return}
- if(dsInsp){const el=e.target.closest(".dm [data-p]")||e.target.closest(".dm");if(el)dsSel(w,key,el.dataset.p)}});
- new MutationObserver(()=>{if(root.classList.contains("route-sys")){const r=document.getElementById("dsRd");const w=r&&r.closest(".sp-demo");if(w)r.innerHTML=dsRead(w.dataset.ds,dsPart)}}).observe(root,{attributes:true,attributeFilter:["data-theme"]})}
+{const p=$("#dspIn");const tick=()=>SFX.tick&&SFX.tick();
+ const mark=(q,f)=>p.querySelectorAll(q).forEach(b=>b.setAttribute("aria-pressed",f(b)));
+ p.addEventListener("click",e=>{const b=e.target.closest("button");
+  if(b){tick();const d=b.dataset;
+   if(d.ds){dsS[d.ds]=d.v;mark(`[data-ds="${d.ds}"]`,x=>x.dataset.v===d.v);
+    if(d.ds==="tab"){dsFirst();$("#dsBox img").outerHTML=dsImg({sta:"ph_sta",home:"ph_home",act:"ph_act"}[dsS.tab],"Power Hives");dsOl()}
+    else{$("#dsShot").innerHTML=dsShot();$("#dsVals").innerHTML=dsVals()}}
+   else if(d.car){dsS[d.car]=dsS[d.car]?0:1;b.setAttribute("aria-checked",!!dsS[d.car]);$("#dsCar").innerHTML=dsCar();$("#dsCarN").textContent=dsCarN()}
+   else if(d.st){dsS.st=+d.st;mark("[data-st]",x=>x===b);$("#dsWg").innerHTML=dsImg("wd"+dsS.st,DST[lang].ph.st[dsS.st][0])}
+   else if(d.lay){const n=DSD.lay[dsS.tab].length;dsS.lay=(dsS.lay+ +d.lay+n)%n;dsOl()}
+   return}
+  const x=e.target.closest("#dsBox");if(x){const i=dsHit(e,x);if(i>=0){dsS.lay=i;dsOl();tick()}}});
+ p.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const x=e.target.closest("#dsBox");if(!x)return;const i=dsHit(e,x);if(i>=0&&i!==dsS.lay){dsS.lay=i;dsOl()}});
+ p.addEventListener("keydown",e=>{if(e.target.id!=="dsBox"||!/^Arrow/.test(e.key))return;e.preventDefault();const n=DSD.lay[dsS.tab].length;dsS.lay=(dsS.lay+(/Down|Right/.test(e.key)?1:n-1))%n;dsOl()});
+ p.addEventListener("input",e=>{const c=e.target.closest(".cp");if(c)c.style.setProperty("--p",e.target.value+"%")})}
 
 /* reveal on scroll */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{threshold:.05,rootMargin:"0px 0px -2% 0px"});
